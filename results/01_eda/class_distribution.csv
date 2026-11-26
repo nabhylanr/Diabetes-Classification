@@ -1,0 +1,5 @@
+PGclass3,all records,known diabetes (DMhis = 1),screening population (DMhis = 0),all records %,known diabetes (DMhis = 1) %,screening population (DMhis = 0) %
+NGR,4444,0,4444,75.0,0.0,75.7
+Prediabetes,1121,0,1121,18.9,0.0,19.1
+DM,357,49,308,6.0,100.0,5.2
+total,5922,49,5873,,,

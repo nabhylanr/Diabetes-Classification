@@ -1,0 +1,13 @@
+,t1,t1,t1,t1,t1,t1,t2,t2,t2
+,dm,dm,dm,pre,pre,pre,dm,dm,dm
+,LR,RF,XGBoost,LR,RF,XGBoost,LR,RF,XGBoost
+1,GGT,GGT,Age,Tea,Age,GGT,GGT,GGT,Age
+2,NEUT,Bpsys,GGT,Smoking,GGT,Age,Age,Bpsys,GGT
+3,Age,Age,Bpsys,GFR,TG,Tea,NEUT,Age,Bpsys
+4,Waist2,WHR,DrinkYears,MPV,NEUT,EO,MONO,WHR,LYMPH
+5,AST,NEUT,LYMPH,HDL,BMI,MPV,Bpdia,NEUT,MONO
+6,MONO,LYMPH,WHR,history_missing,GFR,UMAUCR,Waist2,waist1,NEUT
+7,Bpsys,Bpdia,MONO,TBIL,Bpsys,BMI,FIB4,AST,DrinkYears
+8,WHR,FIB4,NEUT,hip,WHR,NEUT,Bpsys,DrinkYears,WHR
+9,Bpdia,ALT,EO,Age,UMAUCR,TG,WHR,LYMPH,EO
+10,UmALB,AST,waist1,RDWCV,waist1,LYMPH,ALT,Waist2,SUA

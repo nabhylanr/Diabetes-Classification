@@ -1,0 +1,191 @@
+column,group,reason,use
+NO,meta,id and survey date,kept as id
+Data,meta,id and survey date,kept as id
+Gender,A,demographics,"f1, f2, f3"
+Age,A,demographics,"f1, f2, f3"
+Height,A,anthropometry,"f1, f2, f3"
+Weight,A,anthropometry,"f1, f2, f3"
+BMI,A,anthropometry,"f1, f2, f3"
+waist1,A,anthropometry,"f1, f2, f3"
+Waist2,A,anthropometry,"f1, f2, f3"
+hip,A,anthropometry,"f1, f2, f3"
+WHR,A,anthropometry,"f1, f2, f3"
+leg,A,anthropometry,"f1, f2, f3"
+Fat,A,anthropometry,"f1, f2, f3"
+Bpsys,A,blood pressure and heart rate,"f1, f2, f3"
+Bpdia,A,blood pressure and heart rate,"f1, f2, f3"
+HR,A,blood pressure and heart rate,"f1, f2, f3"
+Smoking,A,lifestyle,"f1, f2, f3"
+SmokingRange,A,lifestyle,"f1, f2, f3"
+Drinking,A,lifestyle,"f1, f2, f3"
+DrinkYears,A,lifestyle,"f1, f2, f3"
+Drink50g,A,lifestyle,"f1, f2, f3"
+Tea,A,lifestyle,"f1, f2, f3"
+Angina,A,self-reported disease history,"f1, f2, f3"
+Arrhythmia,A,self-reported disease history,"f1, f2, f3"
+PAD,A,self-reported disease history,"f1, f2, f3"
+Hyper16,A,self-reported disease history,"f1, f2, f3"
+Hyper13,A,self-reported disease history,"f1, f2, f3"
+Blind,A,self-reported disease history,"f1, f2, f3"
+CerebralHe,A,self-reported disease history,"f1, f2, f3"
+CerebralIn,A,self-reported disease history,"f1, f2, f3"
+TIA,A,self-reported disease history,"f1, f2, f3"
+MI,A,self-reported disease history,"f1, f2, f3"
+HF,A,self-reported disease history,"f1, f2, f3"
+CAP,A,self-reported disease history,"f1, f2, f3"
+Hypo14,A,self-reported disease history,"f1, f2, f3"
+RF,A,self-reported disease history,"f1, f2, f3"
+Amputation,A,self-reported disease history,"f1, f2, f3"
+HypertenHis,A,self-reported disease history,"f1, f2, f3"
+DyslipideHis,A,self-reported disease history,"f1, f2, f3"
+WeightLoss,A,self-reported disease history,"f1, f2, f3"
+Cancer,A,self-reported disease history,"f1, f2, f3"
+cataract,A,self-reported disease history,"f1, f2, f3"
+DMfamilyHistory,A,family history of diabetes (summary of the four relatives),"f1, f2, f3"
+ALT,B,liver function and fib-4,"f2, f3"
+AST,B,liver function and fib-4,"f2, f3"
+ASTALT,B,liver function and fib-4,"f2, f3"
+GGT,B,liver function and fib-4,"f2, f3"
+ALP,B,liver function and fib-4,"f2, f3"
+TBIL,B,liver function and fib-4,"f2, f3"
+DBIL,B,liver function and fib-4,"f2, f3"
+TP,B,liver function and fib-4,"f2, f3"
+ALB,B,liver function and fib-4,"f2, f3"
+FIB4,B,liver function and fib-4,"f2, f3"
+HbsAg,B,hepatitis markers,"f2, f3"
+HCVAb,B,hepatitis markers,"f2, f3"
+CHOL,B,lipids,"f2, f3"
+TG,B,lipids,"f2, f3"
+HDL,B,lipids,"f2, f3"
+LDL,B,lipids,"f2, f3"
+BUN,B,kidney function and egfr,"f2, f3"
+SCRE,B,kidney function and egfr,"f2, f3"
+SUA,B,kidney function and egfr,"f2, f3"
+GFR,B,kidney function and egfr,"f2, f3"
+UCRE,B,urine albumin,"f2, f3"
+UmALB,B,urine albumin,"f2, f3"
+UMAUCR,B,urine albumin,"f2, f3"
+WBC,B,complete blood count,"f2, f3"
+LC,B,complete blood count,"f2, f3"
+ALY,B,complete blood count,"f2, f3"
+RBC,B,complete blood count,"f2, f3"
+RDWCV,B,complete blood count,"f2, f3"
+RDWSD,B,complete blood count,"f2, f3"
+MCV,B,complete blood count,"f2, f3"
+HCT,B,complete blood count,"f2, f3"
+LYMPH,B,complete blood count,"f2, f3"
+MCH,B,complete blood count,"f2, f3"
+MCHC,B,complete blood count,"f2, f3"
+MPV,B,complete blood count,"f2, f3"
+BASO,B,complete blood count,"f2, f3"
+EO,B,complete blood count,"f2, f3"
+HGB,B,complete blood count,"f2, f3"
+PLT,B,complete blood count,"f2, f3"
+PDW,B,complete blood count,"f2, f3"
+PCT,B,complete blood count,"f2, f3"
+MONO,B,complete blood count,"f2, f3"
+NEUT,B,complete blood count,"f2, f3"
+PLCR,B,complete blood count,"f2, f3"
+LYMPHcount,B,complete blood count,"f2, f3"
+MONOcount,B,complete blood count,"f2, f3"
+NEUTcount,B,complete blood count,"f2, f3"
+EOcount,B,complete blood count,"f2, f3"
+BASOcount,B,complete blood count,"f2, f3"
+LCcount,B,complete blood count,"f2, f3"
+ALYcount,B,complete blood count,"f2, f3"
+HbA1c,C,glycemic test outside the who 1999 label rule,f3 only
+HPLC,C,glycemic test outside the who 1999 label rule,f3 only
+GA,C,glycemic test outside the who 1999 label rule,f3 only
+FINS,C,"fasting insulin and c-peptide (separate measurements, not glucose)",f3 only
+FCP,C,"fasting insulin and c-peptide (separate measurements, not glucose)",f3 only
+FPG,D,label-defining glucose,never used
+PG2h,D,label-defining glucose,never used
+GLU,D,label-defining glucose,never used
+FPGover7,D,glucose cut-off flags,never used
+P2PGover11,D,glucose cut-off flags,never used
+HomaIR,D,computed from fasting glucose,never used
+Homaβ,D,computed from fasting glucose,never used
+ISIGutt,D,computed from fasting glucose,never used
+INS2h,D,measured during the ogtt,never used
+CP2h,D,measured during the ogtt,never used
+DM,E,label versions,never used
+DMnew3class,E,label versions,never used
+PGclass3,E,label versions,never used
+PGclass6,E,label versions,never used
+DMhis,E,label versions,never used
+VAR00001,E,label-derived leak (VAR00001 = 9 only when fpg >= 6.1),never used
+ThalussemiaAND,E,"label-derived leak (1 when mcv < 80 and glucose abnormal, 99.7% match)",never used
+ThalussemiaOR,E,"suspicious, undefined in the dictionary, ablation shows no gain",never used
+ThalussemiaHPLC,E,"suspicious, undefined in the dictionary, ablation shows no gain",never used
+DMhighrisk,E,"suspicious, undefined in the dictionary, ablation shows no gain",never used
+filter,E,study markers defined with glucose or diagnosis,never used
+GAstudy,E,study markers defined with glucose or diagnosis,never used
+GAnum,E,study markers defined with glucose or diagnosis,never used
+DF,F,post-diagnosis complications,never used
+MADPN,F,post-diagnosis complications,never used
+TFDPN,F,post-diagnosis complications,never used
+DR,F,post-diagnosis complications,never used
+DRyd,F,post-diagnosis complications,never used
+EyeDia,F,post-diagnosis complications,never used
+Known,F,diabetes awareness questionnaire,never used
+OPD,F,diabetes awareness questionnaire,never used
+ToChilren,F,diabetes awareness questionnaire,never used
+DietExcise,F,diabetes awareness questionnaire,never used
+Compl,F,diabetes awareness questionnaire,never used
+Check,F,diabetes awareness questionnaire,never used
+GlucoseLev,F,diabetes awareness questionnaire,never used
+Age3Group,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+AgeGroup,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+BMI4Class,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+overweight,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+obesity,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+WGOCobBMI,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+BMI25,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+WC9085,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+WC8580,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+WC9080,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+BP13085,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+WHO1999hbp,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+Fat2Class,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+Fat3Class,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+ALTn,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+TBILn,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+FIB4n,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+TGdis,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+DysHDLIDFNCEP,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+JCDHDLdis,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+CDSdyelip,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+highCr,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+HighUA,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+HighUmALB,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+ACR3degree,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+HighACR,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+Hb4per,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+Anemia,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+GFR5lev,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+GFR6levG5,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+EUGFRabACR012,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+EUGFR90UACR01,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+EUGFR60abACR012,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+UACRGFR,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+DN,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+Smoking2,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+Drinking2,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+A1cover6575,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+CDSMS,G,categorical cut-off of a numeric column,"dropped, numeric originals kept"
+ALT.1,G,"arithmetic duplicate (ALT.1 = sqrt ALT, GLO = TP - ALB, AG = ALB / GLO, IDBIL = TBIL - DBIL)","dropped, numeric originals kept"
+GLO,G,"arithmetic duplicate (ALT.1 = sqrt ALT, GLO = TP - ALB, AG = ALB / GLO, IDBIL = TBIL - DBIL)","dropped, numeric originals kept"
+AG,G,"arithmetic duplicate (ALT.1 = sqrt ALT, GLO = TP - ALB, AG = ALB / GLO, IDBIL = TBIL - DBIL)","dropped, numeric originals kept"
+IDBIL,G,"arithmetic duplicate (ALT.1 = sqrt ALT, GLO = TP - ALB, AG = ALB / GLO, IDBIL = TBIL - DBIL)","dropped, numeric originals kept"
+FatherDM,G,"per-relative answers, summarised by DMfamilyHistory","dropped, numeric originals kept"
+MotherDM,G,"per-relative answers, summarised by DMfamilyHistory","dropped, numeric originals kept"
+BSDM,G,"per-relative answers, summarised by DMfamilyHistory","dropped, numeric originals kept"
+ChildDM,G,"per-relative answers, summarised by DMfamilyHistory","dropped, numeric originals kept"
+SmokingAge,G,"follow-up questions asked only to smokers or drinkers, mostly blank","dropped, numeric originals kept"
+DrinkingAge,G,"follow-up questions asked only to smokers or drinkers, mostly blank","dropped, numeric originals kept"
+EscDrink,G,"follow-up questions asked only to smokers or drinkers, mostly blank","dropped, numeric originals kept"
+EscDrinkM,G,"follow-up questions asked only to smokers or drinkers, mostly blank","dropped, numeric originals kept"
+EscDrinkT,G,"follow-up questions asked only to smokers or drinkers, mostly blank","dropped, numeric originals kept"
+EscDrinkR,G,"follow-up questions asked only to smokers or drinkers, mostly blank","dropped, numeric originals kept"
+EscDrinkO,G,"follow-up questions asked only to smokers or drinkers, mostly blank","dropped, numeric originals kept"
+EscDrinkD,G,"follow-up questions asked only to smokers or drinkers, mostly blank","dropped, numeric originals kept"

@@ -1,0 +1,8 @@
+,mean,mean,std,std
+model,lr,xgb,lr,xgb
+variant,,,,
+f2,0.719,0.716,0.015,0.012
++ ThalussemiaAND,0.819,0.825,0.014,0.012
++ VAR00001,0.83,0.828,0.009,0.014
++ 3 suspicious,0.719,0.713,0.016,0.012
+"+ FPG, PG2h (label-defining)",0.956,1.0,0.004,0.0

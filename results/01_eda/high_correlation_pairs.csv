@@ -1,0 +1,8 @@
+a,b,rho
+Drinking,Drink50g,0.988
+LC,LCcount,0.981
+DrinkYears,Drink50g,0.953
+EO,EOcount,0.944
+Smoking,SmokingRange,0.939
+Drinking,DrinkYears,0.913
+ALY,ALYcount,0.913

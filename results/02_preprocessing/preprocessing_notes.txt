@@ -1,0 +1,14 @@
+screening population: 5922 -> 5873 people (DMhis = 1 excluded)
+history_missing: 689 people answered 9 on all 15 history items
+16689 answers of 9 (unknown) in the history items, WeightLoss and Cancer set to missing
+HypertenHis: 5681 blanks read as 0 (flag holds only 1 or blank)
+DyslipideHis: 5833 blanks read as 0 (flag holds only 1 or blank)
+SmokingRange: 2856 blanks of people with Smoking = 1 (never) set to 0
+DrinkYears: 2494 blanks of people with Drinking = 1 (never) set to 0
+Drink50g: 2530 blanks of people with Drinking = 1 (never) set to 0
+implausible, creatinine < 35 umol/l (SCRE and the GFR computed from it): 327 rows set to missing
+implausible, egfr > 200: 374 rows set to missing
+implausible, height < 120 cm (Height and BMI): 2 rows set to missing
+implausible, systolic <= diastolic pressure: 2 rows set to missing
+implausible, ldl > total cholesterol: 3 rows set to missing
+kept 98 feature columns from groups A, B and C; groups D to G dropped

@@ -1,0 +1,50 @@
+setting,column,reason
+f1,Drink50g,52% missing
+f1,Cancer,100% missing
+f1,PAD,binary with 7 minority cases
+f1,CerebralHe,binary with 4 minority cases
+f1,TIA,binary with 6 minority cases
+f1,MI,binary with 2 minority cases
+f1,HF,binary with 5 minority cases
+f1,CAP,binary with 3 minority cases
+f1,Hypo14,binary with 8 minority cases
+f1,Amputation,binary with 3 minority cases
+f2,LYMPHcount,white-cell count (percentage kept)
+f2,MONOcount,white-cell count (percentage kept)
+f2,NEUTcount,white-cell count (percentage kept)
+f2,EOcount,white-cell count (percentage kept)
+f2,BASOcount,white-cell count (percentage kept)
+f2,LCcount,white-cell count (percentage kept)
+f2,ALYcount,white-cell count (percentage kept)
+f2,Drink50g,52% missing
+f2,Cancer,100% missing
+f2,PLCR,78% missing
+f2,PAD,binary with 7 minority cases
+f2,CerebralHe,binary with 4 minority cases
+f2,TIA,binary with 6 minority cases
+f2,MI,binary with 2 minority cases
+f2,HF,binary with 5 minority cases
+f2,CAP,binary with 3 minority cases
+f2,Hypo14,binary with 8 minority cases
+f2,Amputation,binary with 3 minority cases
+f2,HCVAb,binary with 6 minority cases
+f3,LYMPHcount,white-cell count (percentage kept)
+f3,MONOcount,white-cell count (percentage kept)
+f3,NEUTcount,white-cell count (percentage kept)
+f3,EOcount,white-cell count (percentage kept)
+f3,BASOcount,white-cell count (percentage kept)
+f3,LCcount,white-cell count (percentage kept)
+f3,ALYcount,white-cell count (percentage kept)
+f3,Drink50g,52% missing
+f3,Cancer,100% missing
+f3,PLCR,78% missing
+f3,HPLC,91% missing
+f3,PAD,binary with 7 minority cases
+f3,CerebralHe,binary with 4 minority cases
+f3,TIA,binary with 6 minority cases
+f3,MI,binary with 2 minority cases
+f3,HF,binary with 5 minority cases
+f3,CAP,binary with 3 minority cases
+f3,Hypo14,binary with 8 minority cases
+f3,Amputation,binary with 3 minority cases
+f3,HCVAb,binary with 6 minority cases
