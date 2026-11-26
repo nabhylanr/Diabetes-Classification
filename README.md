@@ -39,8 +39,9 @@ Finished folds are loaded from `results/checkpoints/`, so a rerun only computes 
 1.5 hours on a 10-core laptop with `N_TRIALS = 30`.
 
 **TabPFN.** The weights need a one-time licence: accept it at <https://ux.priorlabs.ai>, then
-`export TABPFN_TOKEN=<api key>` and rerun notebooks 03 to 08. Until then every TabPFN run is skipped with a message,
-so the current results cover CDRS, LR, RF and XGBoost only.
+`export TABPFN_TOKEN=<api key>` and rerun notebooks 03 to 08. Without the token every TabPFN run is skipped with a
+message. TabPFN (v3.5, tabpfn 10.2.0) ran on an RTX 3060 with CUDA torch, using `N_TRIALS_TABPFN = 30`, the same tuning
+budget as the other models. Notebooks 03 to 08 took about 8 hours, most of it in stage 5.
 
 ## Protocol in short
 
@@ -51,43 +52,60 @@ so the current results cover CDRS, LR, RF and XGBoost only.
 - decision metrics use a rule chosen on inner validation folds (f1 macro); `d_` columns are argmax / 0.5
 - random oversampling for i1 (SMOTE-NC cannot handle the missing values that XGBoost and TabPFN keep)
 
-## Results so far (without TabPFN)
+## Results so far
 
-Development set, mean over 15 folds, tuned models (stage 5):
+TabPFN was added after the other models had already been evaluated on the locked test block. The configurations of
+CDRS, LR, RF and XGBoost were not changed (their checkpoints were reused, and their development and test numbers
+below are identical to the run without TabPFN). The test block has therefore been used once per model, but not once in
+total. Holm-corrected p values now include the TabPFN comparisons, so some of them moved slightly.
 
-| Task | Setting | LR | RF | XGBoost | CDRS |
-| --- | --- | --- | --- | --- | --- |
-| t1 macro auroc | f2 | 0.730 | 0.726 | 0.736 | - |
-| t1 macro auroc | f3 | 0.761 | 0.757 | 0.766 | - |
-| t2 auroc | f2 | 0.808 | 0.819 | 0.818 | 0.768 |
-| t2 auroc | f3 | 0.852 | 0.853 | 0.869 | - |
+Development set, mean over 15 folds, tuned models (stage 5). The best imbalance strategy for TabPFN is i0 on both tasks.
+
+| Task | Setting | LR | RF | XGBoost | TabPFN | CDRS |
+| --- | --- | --- | --- | --- | --- | --- |
+| t1 macro auroc | f2 | 0.730 | 0.726 | 0.736 | 0.750 | - |
+| t1 macro auroc | f3 | 0.761 | 0.757 | 0.766 | 0.785 | - |
+| t2 auroc | f2 | 0.808 | 0.819 | 0.818 | 0.837 | 0.768 |
+| t2 auroc | f3 | 0.852 | 0.853 | 0.869 | 0.884 | - |
 
 Locked test block (stage 8, bootstrap 95% ci):
 
-| Task | Setting | LR | RF | XGBoost | CDRS |
-| --- | --- | --- | --- | --- | --- |
-| t1 macro auroc | f2 | 0.690 (0.66-0.72) | 0.688 (0.66-0.72) | 0.686 (0.66-0.72) | - |
-| t1 DM-vs-rest auroc | f2 | 0.800 (0.75-0.85) | 0.780 (0.73-0.83) | 0.788 (0.73-0.84) | - |
-| t1 prediabetes-vs-rest auroc | f2 | 0.608 | 0.616 | 0.609 | - |
-| t2 auroc | f2 | 0.788 (0.74-0.84) | 0.753 (0.69-0.81) | 0.738 (0.68-0.80) | 0.712 (0.65-0.78) |
-| t2 auroc | f3 | 0.836 (0.78-0.89) | 0.807 (0.75-0.87) | 0.822 (0.76-0.88) | - |
+| Task | Setting | LR | RF | XGBoost | TabPFN | CDRS |
+| --- | --- | --- | --- | --- | --- | --- |
+| t1 macro auroc | f2 | 0.690 (0.66-0.72) | 0.688 (0.66-0.72) | 0.686 (0.66-0.72) | 0.693 (0.66-0.73) | - |
+| t1 macro auroc | f3 | 0.708 (0.68-0.74) | 0.705 (0.68-0.74) | 0.703 (0.68-0.73) | 0.714 (0.68-0.74) | - |
+| t1 DM-vs-rest auroc | f2 | 0.800 (0.75-0.85) | 0.780 (0.73-0.83) | 0.788 (0.73-0.84) | 0.789 (0.73-0.84) | - |
+| t1 prediabetes-vs-rest auroc | f2 | 0.608 | 0.616 | 0.609 | 0.619 | - |
+| t2 auroc | f2 | 0.788 (0.74-0.84) | 0.753 (0.69-0.81) | 0.738 (0.68-0.80) | 0.790 (0.74-0.84) | 0.712 (0.65-0.78) |
+| t2 auroc | f3 | 0.836 (0.78-0.89) | 0.807 (0.75-0.87) | 0.822 (0.76-0.88) | 0.838 (0.78-0.89) | - |
 
 - **Leakage.** WHO 1999 rules reproduce the label for 5,922 / 5,922 records. Adding `VAR00001` or `ThalussemiaAND`
   raises macro auroc by 0.10 to 0.11; the three suspicious columns change it by at most 0.003. No group A/B feature
   exceeds a single-feature auroc of 0.75 (highest: GGT, 0.65 for t3 and 0.73 for t2).
 - **RQ1.** Routine labs add 0.02 to 0.06 auroc over f1. HbA1c, glycated albumin and fasting insulin (f3) add a further
   0.03 (t1) to 0.05 (t2), significant on development and test.
-- **RQ2.** No model beats LR significantly after Holm correction, on development or test. On test, LR with routine labs
-  beats CDRS for DM (+0.076, DeLong p_holm = 0.006); RF and XGBoost do not. Tuning helps LR and XGBoost slightly
-  (+0.01 to 0.02), not RF.
-- **RQ3.** With 100 to 1,000 training people RF and XGBoost rank better than LR; the auroc gap closes at the full
-  fold, while RF keeps a small auprc advantage for DM.
-- **Prediabetes** stays barely separable without glucose (test auroc about 0.61). Most three-class errors (24-28%)
-  are between neighbouring classes; 1-3% skip a class.
+- **RQ2.** On development, TabPFN is the only model that beats LR after Holm correction: +0.019 macro auroc on t1
+  (better in 15/15 folds, p_holm = 0.001) and +0.029 auroc on t2 (15/15, p_holm = 0.017). It also has a higher DM auprc
+  on t1 (+0.051, p_holm = 0.019) and a lower log loss. RF and XGBoost do not beat LR. On test, none of the gaps to LR is
+  significant: TabPFN - LR is +0.003 (t1 macro auroc, bootstrap p_holm = 1.0), -0.012 (t1 DM-vs-rest, DeLong
+  p_holm = 0.92) and +0.002 (t2, p_holm = 1.0). On test, LR and TabPFN with routine labs beat CDRS for DM (+0.076,
+  p_holm = 0.008, and +0.078, p_holm = 0.001); RF and XGBoost do not. Tuning helps LR and XGBoost slightly
+  (+0.01 to 0.02). It does not help RF, and does not help TabPFN at all (diff at most 0.001, p_holm = 1.0).
+- **RQ3.** TabPFN (default, i0, f2) ranks better than every baseline at every training size from 100 to the full fold.
+  The gap to LR shrinks as the training set grows: macro auroc on t1 goes from +0.073 at 100 people (+0.078 at 250)
+  to +0.029 at the full fold, and auroc on t2 from +0.078 to +0.050 (peak +0.096 at 250). The gap to RF stays about
+  constant (+0.015 to +0.029) and the gap to XGBoost shrinks only slightly (t1 +0.046 to +0.034). For DM auprc, TabPFN
+  is level with RF at 100 to 250 people (t2: -0.001 and +0.011) and pulls ahead with more data (+0.048 at the full
+  fold). The full-fold point uses 5 folds of repeat 0; the subsample sizes use 5 folds x 3 seeds.
+- **Dev vs test for TabPFN.** TabPFN loses the most auroc of all models on t1 (-0.057 for f2, -0.071 for f3). On t2 its
+  loss (-0.047) is similar to the trees' and larger than LR's (-0.020), so its development advantage over LR does not
+  carry over to the later time block.
+- **Prediabetes** stays barely separable without glucose (test auroc about 0.61). Most three-class errors (21-28%)
+  are between neighbouring classes; 1-4% skip a class.
 - The test block has lower prevalence (DM 3.9% vs 5.8%), and test auroc drops by 0.04 to 0.05 (t1) and up to 0.08 (t2, trees).
 
 ## Open items
 
-- run TabPFN (needs `TABPFN_TOKEN`)
+- interpret the TabPFN dev/test gap (largest dev-to-test drop on t1; check calibration in `results/08_final_evaluation/`)
 - verify the CDRS points line by line against Zhou et al. (2013); `waist1` is undocumented in the dictionary
 - optional: raise `N_TRIALS` to 50 as in the design, add a second dataset

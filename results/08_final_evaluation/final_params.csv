@@ -12,3 +12,7 @@ t2__f3__rf__i0__tuned,"{""n_estimators"": 150, ""max_depth"": 11, ""min_samples_
 t2__f2__xgb__i1__tuned,"{""learning_rate"": 0.052778532138867316, ""max_depth"": 8, ""n_estimators"": 400, ""subsample"": 0.8754952287525523, ""colsample_bytree"": 0.5037003751552831, ""min_child_weight"": 2.8841224899538718, ""reg_lambda"": 21.954976776638343}","{""threshold"": 0.22621867433190346}"
 t2__f3__xgb__i1__tuned,"{""learning_rate"": 0.0615378324241769, ""max_depth"": 8, ""n_estimators"": 150, ""subsample"": 0.9302191177939165, ""colsample_bytree"": 0.4093323341221149, ""min_child_weight"": 6.67259928823071, ""reg_lambda"": 3.3065513058562224}","{""threshold"": 0.40415319949388506}"
 t2__cdrs__cdrs__i0__default,{},"{""threshold"": 0.5686274509803921}"
+t1__f2__tabpfn__i0__tuned,"{""n_estimators"": 8, ""softmax_temperature"": 0.9973589741056751}","{""weights"": [1.0, 2.378414230005442, 4.0]}"
+t1__f3__tabpfn__i0__tuned,"{""n_estimators"": 8, ""softmax_temperature"": 0.9918516269197638}","{""weights"": [1.0, 1.9999999999999998, 2.378414230005442]}"
+t2__f2__tabpfn__i0__tuned,"{""n_estimators"": 8, ""softmax_temperature"": 0.9973589741056751}","{""threshold"": 0.21145784258842468}"
+t2__f3__tabpfn__i0__tuned,"{""n_estimators"": 8, ""softmax_temperature"": 0.9807027860152934}","{""threshold"": 0.2996195375919351}"

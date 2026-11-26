@@ -11,6 +11,12 @@ true DM,0.42,0.319,0.261,t1__f2__rf__i1__tuned,,
 true NGR,0.854,0.13,0.016,t1__f3__rf__i1__tuned,,
 true Prediabetes,0.703,0.242,0.056,t1__f3__rf__i1__tuned,,
 true DM,0.319,0.304,0.377,t1__f3__rf__i1__tuned,,
+true NGR,0.836,0.137,0.027,t1__f2__tabpfn__i0__tuned,,
+true Prediabetes,0.68,0.234,0.086,t1__f2__tabpfn__i0__tuned,,
+true DM,0.391,0.29,0.319,t1__f2__tabpfn__i0__tuned,,
+true NGR,0.899,0.094,0.007,t1__f3__tabpfn__i0__tuned,,
+true Prediabetes,0.758,0.186,0.056,t1__f3__tabpfn__i0__tuned,,
+true DM,0.391,0.232,0.377,t1__f3__tabpfn__i0__tuned,,
 true NGR,0.779,0.2,0.021,t1__f2__xgb__i0__tuned,,
 true Prediabetes,0.636,0.301,0.063,t1__f2__xgb__i0__tuned,,
 true DM,0.391,0.333,0.275,t1__f2__xgb__i0__tuned,,
@@ -25,6 +31,10 @@ true negative,,,,t2__f2__rf__i0__tuned,0.939,0.061
 true positive,,,,t2__f2__rf__i0__tuned,0.623,0.377
 true negative,,,,t2__f3__rf__i0__tuned,0.976,0.024
 true positive,,,,t2__f3__rf__i0__tuned,0.565,0.435
+true negative,,,,t2__f2__tabpfn__i0__tuned,0.96,0.04
+true positive,,,,t2__f2__tabpfn__i0__tuned,0.696,0.304
+true negative,,,,t2__f3__tabpfn__i0__tuned,0.982,0.018
+true positive,,,,t2__f3__tabpfn__i0__tuned,0.623,0.377
 true negative,,,,t2__f2__xgb__i1__tuned,0.963,0.037
 true positive,,,,t2__f2__xgb__i1__tuned,0.725,0.275
 true negative,,,,t2__f3__xgb__i1__tuned,0.98,0.02
