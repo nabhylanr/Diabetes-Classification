@@ -63,7 +63,7 @@ Development set, mean over 15 folds, tuned models (stage 5). The best imbalance 
 
 | Task | Setting | LR | RF | XGBoost | TabPFN | CDRS |
 | --- | --- | --- | --- | --- | --- | --- |
-| t1 macro auroc | f2 | 0.730 | 0.726 | 0.736 | 0.750 | - |
+| t1 macro auroc | f2 | 0.730 | 0.726 | 0.736 | 0.749 | - |
 | t1 macro auroc | f3 | 0.761 | 0.757 | 0.766 | 0.785 | - |
 | t2 auroc | f2 | 0.808 | 0.819 | 0.818 | 0.837 | 0.768 |
 | t2 auroc | f3 | 0.852 | 0.853 | 0.869 | 0.884 | - |
@@ -73,7 +73,7 @@ Locked test block (stage 8, bootstrap 95% ci):
 | Task | Setting | LR | RF | XGBoost | TabPFN | CDRS |
 | --- | --- | --- | --- | --- | --- | --- |
 | t1 macro auroc | f2 | 0.690 (0.66-0.72) | 0.688 (0.66-0.72) | 0.686 (0.66-0.72) | 0.693 (0.66-0.73) | - |
-| t1 macro auroc | f3 | 0.708 (0.68-0.74) | 0.705 (0.68-0.74) | 0.703 (0.68-0.73) | 0.714 (0.68-0.74) | - |
+| t1 macro auroc | f3 | 0.708 (0.68-0.74) | 0.705 (0.67-0.74) | 0.703 (0.67-0.73) | 0.714 (0.68-0.74) | - |
 | t1 DM-vs-rest auroc | f2 | 0.800 (0.75-0.85) | 0.780 (0.73-0.83) | 0.788 (0.73-0.84) | 0.789 (0.73-0.84) | - |
 | t1 prediabetes-vs-rest auroc | f2 | 0.608 | 0.616 | 0.609 | 0.619 | - |
 | t2 auroc | f2 | 0.788 (0.74-0.84) | 0.753 (0.69-0.81) | 0.738 (0.68-0.80) | 0.790 (0.74-0.84) | 0.712 (0.65-0.78) |
@@ -93,7 +93,7 @@ Locked test block (stage 8, bootstrap 95% ci):
   (+0.01 to 0.02). It does not help RF, and does not help TabPFN at all (diff at most 0.001, p_holm = 1.0).
 - **RQ3.** TabPFN (default, i0, f2) ranks better than every baseline at every training size from 100 to the full fold.
   The gap to LR shrinks as the training set grows: macro auroc on t1 goes from +0.073 at 100 people (+0.078 at 250)
-  to +0.029 at the full fold, and auroc on t2 from +0.078 to +0.050 (peak +0.096 at 250). The gap to RF stays about
+  to +0.028 at the full fold, and auroc on t2 from +0.078 to +0.050 (peak +0.096 at 250). The gap to RF stays about
   constant (+0.015 to +0.029) and the gap to XGBoost shrinks only slightly (t1 +0.046 to +0.034). For DM auprc, TabPFN
   is level with RF at 100 to 250 people (t2: -0.001 and +0.011) and pulls ahead with more data (+0.048 at the full
   fold). The full-fold point uses 5 folds of repeat 0; the subsample sizes use 5 folds x 3 seeds.
@@ -102,10 +102,10 @@ Locked test block (stage 8, bootstrap 95% ci):
   carry over to the later time block.
 - **Prediabetes** stays barely separable without glucose (test auroc about 0.61). Most three-class errors (21-28%)
   are between neighbouring classes; 1-4% skip a class.
-- The test block has lower prevalence (DM 3.9% vs 5.8%), and test auroc drops by 0.04 to 0.05 (t1) and up to 0.08 (t2, trees).
+- The test block has lower prevalence (DM 3.9% vs 5.8%), and test auroc drops by 0.04 to 0.07 (t1) and up to 0.08 (t2, trees).
 
 ## Open items
 
-- interpret the TabPFN dev/test gap (largest dev-to-test drop on t1; check calibration in `results/08_final_evaluation/`)
+- interpret the TabPFN dev/test gap (largest dev-to-test drop on t1). Calibration is not the cause: on test its Brier score and log loss are level with LR (t1 f2 0.312 vs 0.310, t2 f2 0.034 vs 0.033), so the loss is in ranking
 - verify the CDRS points line by line against Zhou et al. (2013); `waist1` is undocumented in the dictionary
 - optional: raise `N_TRIALS` to 50 as in the design, add a second dataset
