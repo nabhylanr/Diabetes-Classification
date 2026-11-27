@@ -1,12 +1,15 @@
 """Models, imbalance strategies, nested tuning and the cross-validation runner with checkpoints."""
 import json
 import os
+import sys
 import time
 import warnings
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 from pathlib import Path
 
+if sys.platform == "darwin":            # torch and xgboost each ship libomp; with more than one OpenMP thread they segfault
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
 try:                                    # torch must load its OpenMP runtime before xgboost on macOS, else tabpfn segfaults
     import torch  # noqa: F401
 except ImportError:
@@ -309,13 +312,14 @@ def _job(run, x, y, fold, n_trials, strata, path):
     tmp.replace(path)
 
 
-def run_experiment(runs, dev, settings, folds, n_jobs=-1, n_trials=30, n_trials_tabpfn=10, strata=None, verbose=True):
+def run_experiment(runs, dev, settings, folds, n_jobs=-1, n_trials=30, n_trials_tabpfn=10, strata=None, verbose=True,
+                   ckpt=None):
     """Run every (run, fold) pair, skipping finished checkpoints. Returns the list of fold results.
 
     checkpoints are shared by all notebooks (results/checkpoints/<run id>/), so a run that an earlier stage already
-    finished is loaded instead of recomputed.
+    finished is loaded instead of recomputed. Pass another `ckpt` folder for a different dataset.
     """
-    ckpt = CHECKPOINTS
+    ckpt = CHECKPOINTS if ckpt is None else Path(ckpt)
     ckpt.mkdir(parents=True, exist_ok=True)
     runs = [r for r in runs if r.model != "tabpfn" or tabpfn_available()]
     todo = {"cpu": [], "tabpfn": []}

@@ -11,8 +11,10 @@ Three-class classification (NGR / prediabetes / DM) of undiagnosed people from r
 | `src/modeling.py` | models (CDRS, LR, RF, XGBoost, TabPFN), imbalance strategies, Optuna tuning, cv runner with checkpoints |
 | `src/evaluation.py` | metrics, threshold rules, corrected resampled t-test, Holm, DeLong, bootstrap |
 | `src/plots.py` | shared figure style |
+| `src/nhanes.py` | second dataset: NHANES 2005-2016 OGTT subsample (download, WHO 1999 label, groups A/B/C, cycle split) |
 | `notebooks/01_eda.ipynb` ... `08_final_evaluation.ipynb` | one notebook per experiment stage |
 | `data/processed/` | prepared dataset with split and targets, feature settings, fold assignment (from notebook 02) |
+| `data/processed/nhanes*` | prepared NHANES data and feature settings (`python -c "from src import nhanes; nhanes.build()"`); raw XPT files in `data/raw/nhanes/` (git-ignored) |
 | `results/<stage>/` | every table (csv) and figure (png) of that stage |
 | `results/checkpoints/` | one file per run and fold, shared by all notebooks (git-ignored) |
 
@@ -26,6 +28,7 @@ Three-class classification (NGR / prediabetes / DM) of undiagnosed people from r
 | 6 | `06_data_efficiency` | learning curves 100 to full fold; RQ3 |
 | 7 | `07_explainability` | SHAP per class, permutation importance, fold stability, model agreement |
 | 8 | `08_final_evaluation` | locked test block, bootstrap ci, DeLong, calibration, confusion, dev vs test |
+| 9 | `09_nhanes` | stages 3, 5, 6 and 8 on NHANES 2005-2016 (dev 2005-2012, test 2013-2016); imbalance i0 vs i3 chosen from stage 3; `RUN_TABPFN=0` skips TabPFN |
 
 ## Setup and run
 
