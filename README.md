@@ -52,6 +52,49 @@ budget as the other models. Notebooks 03 to 08 took about 8 hours, most of it in
 - decision metrics use a rule chosen on inner validation folds (f1 macro); `d_` columns are argmax / 0.5
 - random oversampling for i1 (SMOTE-NC cannot handle the missing values that XGBoost and TabPFN keep)
 
+## Model configurations
+
+Codes: tasks t1 = NGR / prediabetes / DM, t2 = DM vs rest, t3 = prediabetes or DM vs NGR. Feature settings f1 = group A
+(non-lab, 42 columns), f2 = A + B (routine labs, 93), f3 = A + B + C (HbA1c, HPLC, glycated albumin, fasting insulin,
+fasting C-peptide, 98); counts are before the per-fold `Cleaner`, which leaves about 73 columns for f2. Imbalance
+i0 = none, i1 = random oversampling, i2 = random undersampling, i3 = balanced class or sample weights,
+i4 = i0 with the tuned decision rule.
+
+Final configurations (`results/05_model_tuning/final_configs.csv`, used in stages 5, 7 and 8). The imbalance strategy
+is the stage 4 winner on f2 by tuned macro f1.
+
+| Model | Imbalance t1 | Imbalance t2 | Tuning | Missing values | Other |
+| --- | --- | --- | --- | --- | --- |
+| LR | i0 | i0 | Optuna, 30 trials | median / mode imputation | standard scaling |
+| RF | i1 | i0 | Optuna, 30 trials | median / mode imputation | - |
+| XGBoost | i0 | i1 | Optuna, 30 trials | native | `tree_method="hist"` |
+| TabPFN | i0 | i0 | Optuna, 30 trials | native | v3.5; i3 not available (no class weights) |
+| CDRS | - | - | none (fixed points) | - | t2 only, 6 columns, default cut-off 25 |
+
+Every model runs behind the per-fold `Cleaner` (drops WBC counts, columns with > 50% missing, rare binaries and one of
+each Spearman >= 0.95 pair; log1p for skewed columns) and gets a decision rule tuned on inner folds (`t_` metrics).
+
+Tuning: Optuna TPE, nested on an inner 3-fold, objective log loss, near-default configuration as the first trial.
+Typical values are medians over the 60 tuned fits (`results/05_model_tuning/tuned_params.csv`).
+
+| Model | Search space | Default | Typical tuned value |
+| --- | --- | --- | --- |
+| LR | C 0.001-10 (log), penalty l1 / l2 / elasticnet (l1_ratio 0.1-0.9) | C = 1, l2 | C about 0.05; l1 24x, l2 19x, elasticnet 17x |
+| RF | n_estimators 100-600, max_depth 3-20, min_samples_leaf 1-50, max_features 0.05-0.8 | 500 trees | 500 trees, depth 18, leaf 1, max_features 0.18 |
+| XGBoost | learning_rate 0.01-0.3, max_depth 2-8, n_estimators 50-600, subsample 0.5-1, colsample_bytree 0.3-1, min_child_weight 1-50, reg_lambda 0.1-50 | library defaults | 350 trees, depth 5, learning_rate 0.027, subsample 0.69, colsample 0.62 |
+| TabPFN | n_estimators 1 / 2 / 4 / 8, softmax_temperature 0.5-1.5 | v3.5 defaults | 4 to 8 estimators, temperature about 1.0 |
+
+Configurations in the other stages:
+
+| Stage | Features | Imbalance | Tuning |
+| --- | --- | --- | --- |
+| 3 task x feature | f1, f2, f3 (t1, t2, t3; CDRS on t2, t3) | i0 and i3 (TabPFN i0 only) | default |
+| 4 imbalance | f2 | i0 to i4 (TabPFN i0, i1, i2, i4) | default |
+| 5 tuning | f2, f3 | stage 4 winner | default and tuned |
+| 6 data efficiency | f2, 5 folds of repeat 0, no decision rule | i0 | default |
+| 7 explainability | f2, 5 folds of repeat 0 | final configuration | tuned |
+| 8 final evaluation | f2, f3 | final configuration | tuned, refit on the whole development set |
+
 ## Results so far
 
 TabPFN was added after the other models had already been evaluated on the locked test block. The configurations of
