@@ -1,0 +1,87 @@
+column,source,group,description
+age,RIDAGEYR,A,age in years
+male,RIAGENDR,A,1 = male
+race_mexican,RIDRETH1,A,Mexican American
+race_other_hispanic,RIDRETH1,A,other Hispanic
+race_black,RIDRETH1,A,non-Hispanic Black
+race_other,RIDRETH1,A,other race or multiracial (reference: non-Hispanic White)
+income_poverty_ratio,INDFMPIR,A,family income to poverty ratio
+weight,BMXWT,A,"weight, kg"
+height,BMXHT,A,"standing height, cm"
+bmi,BMXBMI,A,"body mass index, kg/m2"
+waist,BMXWAIST,A,"waist circumference, cm"
+leg_length,BMXLEG,A,"upper leg length, cm"
+arm_length,BMXARML,A,"upper arm length, cm"
+arm_circumference,BMXARMC,A,"arm circumference, cm"
+sbp,BPXSY1-4,A,"systolic blood pressure, mean of readings, mmHg"
+dbp,BPXDI1-4,A,"diastolic blood pressure, mean of non-zero readings, mmHg"
+pulse,BPXPLS,A,60-second pulse
+smoked_100,SMQ020,A,smoked at least 100 cigarettes in life
+smoker_now,SMQ040,A,smokes every day or some days (0 if never smoked)
+drinker,ALQ101,A,at least 12 alcoholic drinks in the past year
+drinks_per_day,ALQ130,A,"average drinks per drinking day, past year (0 if not a drinker)"
+family_diabetes,MCQ300C,A,close relative with diabetes
+hypertension_history,BPQ020,A,ever told high blood pressure
+cholesterol_history,BPQ080,A,ever told high cholesterol
+heart_failure,MCQ160B,A,ever told congestive heart failure
+coronary_disease,MCQ160C,A,ever told coronary heart disease
+angina,MCQ160D,A,ever told angina
+heart_attack,MCQ160E,A,ever told heart attack
+stroke,MCQ160F,A,ever told stroke
+cancer,MCQ220,A,ever told cancer
+albumin,LBXSAL,B,"albumin, g/dL"
+alt,LBXSATSI,B,"alanine aminotransferase, U/L"
+ast,LBXSASSI,B,"aspartate aminotransferase, U/L"
+alp,LBXSAPSI,B,"alkaline phosphatase, U/L"
+ggt,LBXSGTSI,B,"gamma glutamyl transferase, U/L"
+ldh,LBXSLDSI,B,"lactate dehydrogenase, U/L"
+total_bilirubin,LBXSTB,B,"total bilirubin, mg/dL"
+total_protein,LBXSTP,B,"total protein, g/dL"
+globulin,LBXSGB,B,"globulin, g/dL"
+bun,LBXSBU,B,"blood urea nitrogen, mg/dL"
+creatinine,LBXSCR,B,"serum creatinine, mg/dL"
+uric_acid,LBXSUA,B,"uric acid, mg/dL"
+calcium,LBXSCA,B,"total calcium, mg/dL"
+phosphorus,LBXSPH,B,"phosphorus, mg/dL"
+iron,LBXSIR,B,"iron, ug/dL"
+sodium,LBXSNASI,B,"sodium, mmol/L"
+potassium,LBXSKSI,B,"potassium, mmol/L"
+chloride,LBXSCLSI,B,"chloride, mmol/L"
+bicarbonate,LBXSC3SI,B,"bicarbonate, mmol/L"
+cpk,LBXSCK,B,"creatine phosphokinase, U/L (2011 onwards)"
+total_cholesterol,LBXTC,B,"total cholesterol, mg/dL"
+hdl,LBDHDD,B,"HDL cholesterol, mg/dL"
+ldl,LBDLDL,B,"LDL cholesterol (Friedewald), mg/dL"
+triglycerides,LBXTR,B,"fasting triglycerides, mg/dL"
+wbc,LBXWBCSI,B,"white blood cells, 1000 cells/uL"
+lymph_pct,LBXLYPCT,B,"lymphocytes, %"
+mono_pct,LBXMOPCT,B,"monocytes, %"
+neut_pct,LBXNEPCT,B,"segmented neutrophils, %"
+eos_pct,LBXEOPCT,B,"eosinophils, %"
+baso_pct,LBXBAPCT,B,"basophils, %"
+rbc,LBXRBCSI,B,"red blood cells, million cells/uL"
+hgb,LBXHGB,B,"hemoglobin, g/dL"
+hct,LBXHCT,B,"hematocrit, %"
+mcv,LBXMCVSI,B,"mean cell volume, fL"
+mch,LBXMCHSI,B,"mean cell hemoglobin, pg"
+mchc,LBXMC,B,"mean cell hemoglobin concentration, g/dL"
+rdw,LBXRDW,B,"red cell distribution width, %"
+platelets,LBXPLTSI,B,"platelets, 1000 cells/uL"
+mpv,LBXMPSI,B,"mean platelet volume, fL"
+urine_albumin,URXUMA,B,"urine albumin, ug/mL"
+urine_creatinine,URXUCR,B,"urine creatinine, mg/dL"
+uacr,URXUMA/URXUCR,B,"urine albumin to creatinine ratio, mg/g"
+hba1c,LBXGH,C,"glycohemoglobin, %"
+fasting_insulin,LBXIN,C,"fasting insulin, uU/mL"
+SEQN,SEQN,meta,"id / survey / label input, not a feature"
+cycle,cycle,meta,"id / survey / label input, not a feature"
+survey_years,survey_years,meta,"id / survey / label input, not a feature"
+weight_ogtt,weight_ogtt,meta,"id / survey / label input, not a feature"
+fpg,fpg,meta,"id / survey / label input, not a feature"
+pg2h,pg2h,meta,"id / survey / label input, not a feature"
+LBXGLU / LBDGLUSI,LBXGLU / LBDGLUSI,D,fasting plasma glucose (label input)
+LBXGLT / LBDGLTSI,LBXGLT / LBDGLTSI,D,2-hour OGTT glucose (label input)
+LBXSGL / LBDSGLSI,LBXSGL / LBDSGLSI,D,serum glucose in the biochemistry profile
+LBXSOSSI,LBXSOSSI,D,"osmolality, calculated from glucose"
+"DIQ010 = 3, DIQ160","DIQ010 = 3, DIQ160",D,told borderline diabetes or prediabetes (result of an earlier glucose test)
+"DIQ050, DIQ070","DIQ050, DIQ070",D,insulin or diabetes pills

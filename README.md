@@ -150,8 +150,83 @@ Locked test block (stage 8, bootstrap 95% ci):
   are between neighbouring classes; 1-4% skip a class.
 - The test block has lower prevalence (DM 3.9% vs 5.8%), and test auroc drops by 0.04 to 0.07 (t1) and up to 0.08 (t2, trees).
 
+## NHANES results (stage 9)
+
+Stages 3, 5, 6 and 8 repeated on NHANES 2005-2016 (`notebooks/09_nhanes.ipynb`, outputs in `results/09_nhanes/`), with
+the same protocol, `N_TRIALS = N_TRIALS_TABPFN = 30` and TabPFN on the RTX 3060. The run took about 22 hours (a TabPFN
+fold is about 5x slower than on the main dataset). The label of each cycle uses that cycle's own fasting and 2-hour
+glucose values. The CDC regression equations that align glucose between cycles are not applied.
+
+Population (`population.txt`): 18,267 people in the OGTT subsample, 13,836 with OGTT and fasting glucose, 11,587 aged
+18+, 11,556 not pregnant, 11,431 without diabetes diagnosis, insulin or pills. WHO 1999: NGR 8,008, prediabetes 2,516,
+DM 907. Feature settings: f1 30 columns, f2 72, f3 74 (f3 adds only HbA1c and fasting insulin).
+
+| Split | Cycles | NGR | Prediabetes | DM | All |
+| --- | --- | --- | --- | --- | --- |
+| development | 2005-2012 | 5,421 | 1,661 | 632 (8.2%) | 7,714 |
+| test | 2013-2016 | 2,587 | 855 | 275 (7.4%) | 3,717 |
+
+Imbalance strategy (`best_imbalance.csv`, stage 3, f2, default, by tuned macro f1): LR, RF and XGBoost use i3 on t1
+and i0 on t2; TabPFN uses i0 on both.
+
+Development set, mean over 15 folds, tuned models (stage 5):
+
+| Task | Setting | LR | RF | XGBoost | TabPFN | CDRS |
+| --- | --- | --- | --- | --- | --- | --- |
+| t1 macro auroc | f2 | 0.784 | 0.784 | 0.787 | 0.809 | - |
+| t1 macro auroc | f3 | 0.818 | 0.822 | 0.826 | 0.846 | - |
+| t2 auroc | f2 | 0.851 | 0.839 | 0.846 | 0.858 | 0.778 |
+| t2 auroc | f3 | 0.904 | 0.898 | 0.905 | 0.913 | - |
+
+Test block (stage 8, bootstrap 95% ci):
+
+| Task | Setting | LR | RF | XGBoost | TabPFN | CDRS |
+| --- | --- | --- | --- | --- | --- | --- |
+| t1 macro auroc | f2 | 0.747 (0.73-0.76) | 0.751 (0.74-0.77) | 0.754 (0.74-0.77) | 0.776 (0.76-0.79) | - |
+| t1 macro auroc | f3 | 0.799 (0.79-0.81) | 0.798 (0.78-0.81) | 0.808 (0.79-0.82) | 0.826 (0.81-0.84) | - |
+| t1 DM-vs-rest auroc | f2 | 0.799 (0.78-0.82) | 0.795 (0.77-0.82) | 0.792 (0.77-0.82) | 0.813 (0.79-0.84) | - |
+| t1 prediabetes-vs-rest auroc | f2 | 0.659 | 0.690 | 0.697 | 0.726 | - |
+| t2 auroc | f2 | 0.803 (0.78-0.83) | 0.784 (0.76-0.81) | 0.802 (0.78-0.83) | 0.809 (0.79-0.83) | 0.748 (0.72-0.78) |
+| t2 auroc | f3 | 0.881 (0.86-0.90) | 0.872 (0.85-0.89) | 0.884 (0.86-0.90) | 0.892 (0.87-0.91) | - |
+
+- **RQ1.** Routine labs add 0.024 to 0.040 macro auroc over f1 on t1 and 0.031 to 0.055 auroc on t2 (stage 3, default,
+  15/15 folds, p_holm <= 0.002). HbA1c and fasting insulin (f3) add a further 0.035 to 0.039 (t1) and 0.052 to 0.059
+  (t2) for the tuned models, and on test 0.047 to 0.054 macro auroc (t1) and 0.078 to 0.089 auroc (t2), all
+  p_holm < 0.001.
+- **RQ2.** On development, TabPFN is again the only model that beats LR on t1: +0.025 macro auroc (15/15 folds,
+  p_holm < 0.001), +0.040 DM auprc (15/15, p_holm = 0.003) and -0.200 log loss. On t2 the gap is smaller and not
+  significant: +0.007 auroc (13/15, p_holm = 0.32), +0.024 auprc (p_holm = 0.10); only its log loss is lower
+  (-0.006, p_holm = 0.017). RF and XGBoost do not beat LR. Unlike the main dataset, the t1 gap holds on test: TabPFN
+  - LR is +0.028 macro auroc (bootstrap ci 0.021-0.036, p_holm < 0.001) and +0.014 DM-vs-rest auroc (DeLong
+  p_holm = 0.016) with f2, and +0.027 and +0.017 (p_holm < 0.001 and 0.001) with f3. On t2 it is +0.006 (f2,
+  p_holm = 0.61) and +0.011 (f3, p_holm = 0.058). Every model with routine labs beats CDRS for DM, on development
+  (+0.061 to +0.080, p_holm < 0.001) and on test (+0.036 to +0.061, p_holm <= 0.036). Tuning helps XGBoost
+  (+0.015 to +0.029 auroc, p_holm <= 0.003) and LR slightly on t1 f2 (+0.003, p_holm = 0.010). It does not help RF,
+  and does not help TabPFN at all (auroc diff at most 0.0005, p_holm >= 0.91).
+- **RQ3.** TabPFN (default, i0, f2) ranks better than every baseline at every training size. The gap to LR shrinks
+  much more than on the main dataset: macro auroc on t1 goes from +0.075 at 100 people (+0.084 at 250) to +0.015 at
+  2,000 and +0.007 at the full fold (6,171 people), auroc on t2 from +0.061 (+0.085 at 250) to +0.010. The gap to
+  RF stays about constant (t1 +0.019 to +0.026, t2 +0.028 to +0.044) and the gap to XGBoost shrinks only slightly
+  (t1 +0.048 to +0.034). For DM auprc on t1 TabPFN leads LR by +0.069 to +0.091 up to 500 people and by +0.034 at the
+  full fold. Stage 6 uses i0 and default settings for every model, so the full-fold LR gap differs from stage 5 (i3).
+- **Dev vs test.** Every model loses auroc on the later cycles: t1 -0.033 to -0.036 (f2) and -0.018 to -0.024 (f3),
+  t2 -0.043 to -0.055 (f2) and -0.021 to -0.026 (f3), CDRS -0.030. TabPFN's loss is in that range (t1 -0.033, t2
+  -0.049 for f2), unlike the main dataset, where it lost the most on t1.
+- **Prediabetes** is easier to separate than in the main data (test auroc 0.66 to 0.73 for f2, TabPFN highest). Most
+  three-class errors (25-33%) are between neighbouring classes; 1-5% skip a class. Prevalence shifts little between
+  the blocks (DM 8.2% vs 7.4%, prediabetes 21.5% vs 23.0%).
+- **Compared with the main dataset.** The pattern is the same: routine labs and then f3 add auroc for every model,
+  tuning does not help TabPFN, RF and XGBoost do not beat LR, and TabPFN is the best model on development, with its
+  largest advantage at small training sizes. The differences: in NHANES, TabPFN's t1 lead over LR is larger on
+  development (+0.025 vs +0.019) and carries over to test (+0.028 vs +0.003), while its t2 lead is smaller (+0.007 vs
+  +0.029) and not significant on either block. RF and XGBoost also beat CDRS on test, which they did not on the main
+  dataset. With almost twice as much training data per fold (6,171 vs 3,289), the learning-curve gap to LR is almost
+  closed at the full fold. NHANES has a different population (United States,
+  higher prevalence, smaller f3) and a cycle split instead of a date split, so the two results do not test exactly the
+  same thing.
+
 ## Open items
 
 - interpret the TabPFN dev/test gap (largest dev-to-test drop on t1). Calibration is not the cause: on test its Brier score and log loss are level with LR (t1 f2 0.312 vs 0.310, t2 f2 0.034 vs 0.033), so the loss is in ranking
 - verify the CDRS points line by line against Zhou et al. (2013); `waist1` is undocumented in the dictionary
-- optional: raise `N_TRIALS` to 50 as in the design, add a second dataset
+- optional: raise `N_TRIALS` to 50 as in the design
