@@ -1,0 +1,34 @@
+{
+ "f1": [
+  "age",
+  "male",
+  "height",
+  "weight",
+  "bmi",
+  "sbp",
+  "dbp",
+  "family_diabetes",
+  "smoker_now",
+  "drinker_now"
+ ],
+ "f2": [
+  "age",
+  "male",
+  "height",
+  "weight",
+  "bmi",
+  "sbp",
+  "dbp",
+  "family_diabetes",
+  "smoker_now",
+  "drinker_now",
+  "total_cholesterol",
+  "triglycerides",
+  "hdl",
+  "ldl",
+  "alt",
+  "ast",
+  "bun",
+  "creatinine"
+ ]
+}

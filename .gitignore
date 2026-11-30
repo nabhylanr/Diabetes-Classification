@@ -11,3 +11,6 @@ __pycache__/
 results/run_*.log
 
 data/raw/
+
+# local secrets (e.g. TABPFN_TOKEN)
+.env

@@ -1,0 +1,19 @@
+{
+ "f1": [
+  "age",
+  "male",
+  "bmi"
+ ],
+ "f2": [
+  "age",
+  "male",
+  "bmi",
+  "urea",
+  "creatinine",
+  "total_cholesterol",
+  "triglycerides",
+  "hdl",
+  "ldl",
+  "vldl"
+ ]
+}

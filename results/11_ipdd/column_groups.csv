@@ -1,0 +1,15 @@
+column,source,group,description
+age,AGE,A,age in years
+male,Gender,A,1 = male
+bmi,BMI,A,"body mass index, kg/m2"
+urea,Urea,B,"urea, mmol/l"
+creatinine,Cr,B,"creatinine, umol/l"
+total_cholesterol,Chol,B,"total cholesterol, mmol/l"
+triglycerides,TG,B,"triglycerides, mmol/l"
+hdl,HDL,B,"HDL cholesterol, mmol/l"
+ldl,LDL,B,"LDL cholesterol, mmol/l"
+vldl,VLDL,B,"VLDL cholesterol, mmol/l"
+NO,NO,meta,"row id / source ids, not a feature"
+source_id,source_id,meta,"row id / source ids, not a feature"
+No_Pation,No_Pation,meta,"row id / source ids, not a feature"
+HbA1c,HbA1c,D,glycated haemoglobin (defines N and P)

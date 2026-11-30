@@ -1,0 +1,5 @@
+Iraqi diabetes dataset: 1000 rows
+repeated records (same values on every clinical column and the class): 174 dropped -> 826 people
+label vs HbA1c rule (< 5.7 / 5.7-6.4 / >= 6.5): 761 of 826 agree; class Y with HbA1c < 6.5: 65
+classes: N 96, P 40, Y 690
+split: dev 578, test 248

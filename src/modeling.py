@@ -47,6 +47,29 @@ TABPFN_VERSION = "v3.5"                 # pinned so results do not change when t
 CHECKPOINTS = RESULTS / "checkpoints"
 
 
+def _load_dotenv():
+    """Read KEY=VALUE lines from a .env file in the repo or its parent folder into os.environ.
+
+    Lets TABPFN_TOKEN live in a local, git-ignored file instead of a system-wide variable. A variable that is already
+    set is never overwritten. The value is never printed.
+    """
+    root = RESULTS.parent
+    for path in [root / ".env", root.parent / ".env"]:
+        if not path.is_file():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key, value = key.strip(), value.strip().strip('"').strip("'")
+            if key and value:
+                os.environ.setdefault(key, value)
+
+
+_load_dotenv()
+
+
 # ---------------------------------------------------------------- clinical score
 def cdrs_points(x: pd.DataFrame) -> np.ndarray:
     """Chinese Diabetes Risk Score (Zhou et al., 2013). Range 0 to 51, cut-off 25."""
@@ -174,8 +197,16 @@ def fit_pipeline(pipe, model, imbalance, x, y):
     return pipe.fit(x, y)
 
 
+PREDICT_BATCH = 5000                    # tabpfn: larger inputs are predicted in batches to fit in gpu memory
+
+
 def predict(pipe, task, x):
-    p = pipe.predict_proba(x)
+    if isinstance(pipe.steps[-1][1], BaseEstimator) and type(pipe.steps[-1][1]).__name__ == "TabPFNClassifier" \
+            and len(x) > PREDICT_BATCH:
+        # each test row attends only to the training rows, so batching does not change the predictions
+        p = np.vstack([pipe.predict_proba(x.iloc[i:i + PREDICT_BATCH]) for i in range(0, len(x), PREDICT_BATCH)])
+    else:
+        p = pipe.predict_proba(x)
     return p if task == "t1" else p[:, 1]
 
 
@@ -333,7 +364,7 @@ def run_experiment(runs, dev, settings, folds, n_jobs=-1, n_trials=30, n_trials_
         print(f"{len(runs)} runs x {len(folds)} folds, {len(todo['cpu']) + len(todo['tabpfn'])} fold jobs to run")
     t0 = time.time()
     xs = {s: dev[cols] for s, cols in settings.items()}
-    ys = {t: dev[t].to_numpy() for t in ["t1", "t2", "t3"]}
+    ys = {t: dev[t].to_numpy() for t in ["t1", "t2", "t3"] if t in dev}     # some datasets have only some tasks
     if todo["cpu"]:
         joblib.Parallel(n_jobs=n_jobs, verbose=0)(
             joblib.delayed(_job)(r, xs[r.features], ys[r.task], f, n_trials, strata, p) for r, f, p in todo["cpu"])
