@@ -24,8 +24,9 @@ Model yang dibandingkan:
 |---|---|---|
 | **t1** | Tiga kelas | NGR, prediabetes, diabetes |
 | **t2** | Dua kelas | Diabetes vs bukan diabetes (NGR dan prediabetes digabung) |
+| **t3** | Dua kelas | Gula darah abnormal (prediabetes atau diabetes) vs NGR |
 
-t1 adalah task utama. t2 dipakai untuk melihat apakah diabetes saja sudah bisa dideteksi dengan baik, dan supaya bisa dibandingkan dengan CDRS.
+t1 adalah task utama. t2 dipakai untuk melihat apakah diabetes saja sudah bisa dideteksi dengan baik, dan supaya bisa dibandingkan dengan CDRS. t3 menjadi satu-satunya task yang bisa dibuat di dataset Chen (lihat bagian 3).
 
 ### Pertanyaan penelitian (RQ)
 
@@ -79,64 +80,79 @@ Itulah kenapa di penelitian ini **threshold juga dituning** (lihat bagian balanc
 
 ---
 
-## 3. Tiga dataset dan karakteristiknya
+## 3. Empat dataset dan karakteristiknya
 
-| | Shanghai | NHANES | Chen / Rich Healthcare |
-|---|---|---|---|
-| Sumber | Departemen Endokrinologi, RS Shanghai Sixth People's Hospital | Survei kesehatan nasional Amerika Serikat | Pusat medical check-up Rich Healthcare Group, 32 lokasi di 11 kota di Tiongkok |
-| Jenis populasi | Pasien rumah sakit, satu pusat | Masyarakat umum, multi-etnis | Orang dewasa yang ikut cek kesehatan rutin, umumnya relatif sehat |
-| Desain | Potong lintang (satu kali ukur) | Potong lintang | Kohort retrospektif (diukur minimal dua kali, median follow-up 3,1 tahun) |
-| Periode | Feb sampai Apr 2012 (sekitar 2 bulan) | 2005 sampai 2016 (11 tahun) | 2010 sampai 2016 |
-| Jumlah peserta | 5.873 | 11.431 | 211.833 di kohort asli (tanpa diabetes di awal) |
-| Proporsi NGR / prediabetes / diabetes | 75,7% / 19,1% / 5,2% | 70,1% / 22,0% / 7,9% | *(menunggu)*. |
-| Development set | 4.111 orang (10 Feb sampai 12 Mar 2012) | 7.714 orang (2005 sampai 2012) | *(menunggu)* |
-| Test set | 1.762 orang (12 Mar sampai 7 Apr 2012), hanya 69 diabetes | 3.717 orang (2013 sampai 2016), 275 diabetes | *(menunggu)* |
-| Perubahan proporsi dev ke test | Berubah cukup banyak (diabetes 5,8% jadi 3,9%) | Stabil (diabetes 8,2% jadi 7,4%) | *(menunggu)* |
-| Jumlah fitur f1 / f2 / f3 | 42 / 93 / 98 | 30 / 72 / 74 | Sekitar 10 / 18 / tidak ada |
-| Label | Aturan WHO 1999 dari FPG dan 2h-PG | Sama | Hanya FPG dan riwayat diabetes yang dilaporkan sendiri. Tidak ada OGTT |
+| | Shanghai | NHANES | Chen / Rich Healthcare | IPDD (Irak) |
+|---|---|---|---|---|
+| Sumber | Departemen Endokrinologi, RS Shanghai Sixth People's Hospital | Survei kesehatan nasional Amerika Serikat | Pusat medical check-up Rich Healthcare Group, 32 lokasi di 11 kota di Tiongkok (Dryad, 2018) | Laboratorium Medical City Hospital dan pusat diabetes Al-Kindy Teaching Hospital, Baghdad (Mendeley Data, 2020) |
+| Jenis populasi | Pasien rumah sakit, satu pusat | Masyarakat umum, multi-etnis | Orang dewasa yang ikut cek kesehatan rutin, umumnya relatif sehat | Pasien rumah sakit, sebagian besar sudah diketahui diabetes dan sebagian sudah diobati |
+| Periode | Feb sampai Apr 2012 (sekitar 2 bulan) | 2005 sampai 2016 (11 tahun) | 2010 sampai 2016 (yang dipakai hanya data kunjungan pertama) | Tidak ada tanggal |
+| Jumlah peserta | 5.873 | 11.431 | 211.833 | 826 (dari 1.000 baris, 174 baris duplikat dibuang) |
+| Task yang bisa dibuat | t1, t2, t3 | t1, t2, t3 | Hanya t3 | t1, t2, t3 |
+| Proporsi kelas | NGR 75,7% / prediabetes 19,1% / diabetes 5,2% | 70,1% / 22,0% / 7,9% | Normal 96,6% / IFG 3,4% / diabetes tidak ada | 11,6% / 4,8% / 83,5% |
+| Cara split | Temporal (urutan tanggal pemeriksaan) | Temporal (siklus survei) | Per lokasi: kode lokasi 8 ke atas jadi test (8 lokasi), sisanya development (7 lokasi) | Acak bertingkat 70/30, karena tidak ada tanggal maupun lokasi |
+| Development set | 4.111 orang (10 Feb sampai 12 Mar 2012) | 7.714 orang (2005 sampai 2012) | 147.290 orang, IFG 3,0% | 578 orang, 67 NGR, 28 prediabetes, 483 diabetes |
+| Test set | 1.762 orang (12 Mar sampai 7 Apr 2012), hanya 69 diabetes | 3.717 orang (2013 sampai 2016), 275 diabetes | 64.543 orang, IFG 4,2% | 248 orang, 29 NGR, 12 prediabetes, 207 diabetes |
+| Perubahan proporsi dev ke test | Berubah cukup banyak (diabetes 5,8% jadi 3,9%) | Stabil (diabetes 8,2% jadi 7,4%) | IFG naik dari 3,0% ke 4,2% | Sama persis (karena split acak bertingkat) |
+| Jumlah fitur f1 / f2 / f3 | 42 / 93 / 98 | 30 / 72 / 74 | 10 / 18 / tidak ada | 3 / 10 / tidak ada |
+| Label | Aturan WHO 1999 dari FPG dan 2h-PG | Sama | Hanya FPG awal: IFG kalau FPG 6,1 sampai 6,9 mmol/L. Tidak ada OGTT | Kelas bawaan dataset (N, P, Y). N dan P ditentukan dari HbA1c |
 
 ### Perbedaan profil antar kelas
 
-| Nilai median (NGR / prediabetes / diabetes) | Shanghai | NHANES | Chen / Rich Healthcare |
-|---|---|---|---|
-| Umur (tahun) | 38 / 43 / 47 | 40 / 55 / 63 | *(menunggu)*. Rata-rata seluruh kohort 42,1 tahun, BMI rata-rata 23,2, laki-laki 54,8% |
-| Lingkar pinggang (cm) | 74 / 77 / 80 | 93 / 101 / 105 | Tidak diukur |
-| GGT (U/L) | 27 / 38 / 68 | 18 / 22 / 27 | Tidak diukur |
-| HbA1c (%) | 5,5 / 5,7 / 5,9 | 5,3 / 5,6 / 6,0 | Tidak diukur |
+Angka di tabel ini adalah median per kelas dari seluruh data (development dan test digabung). Urutannya NGR / prediabetes / diabetes. Di Chen hanya ada dua kelas, normal / IFG.
 
-Dari tabel ini terlihat dua hal:
+| Median per kelas | Shanghai | NHANES | Chen | IPDD |
+|---|---|---|---|---|
+| Umur (tahun) | 38 / 43 / 47 | 40 / 55 / 63 | 38 / 53 | 44 / 47,5 / 55 |
+| BMI (kg/m²) | 21,7 / 22,6 / 23,1 | 26,6 / 29,1 / 29,6 | 22,9 / 25,4 | 22 / 24 / 30 |
+| Trigliserida (mmol/L) | 1,32 / 1,50 / 1,69 | 1,03 / 1,34 / 1,58 | 1,05 / 1,64 | 1,40 / 1,85 / 2,10 |
+| Lingkar pinggang (cm) | 73 / 76 / 79 | 93 / 101 / 105 | Tidak diukur | Tidak diukur |
+| GGT (U/L) | 24 / 34 / 61 | 18 / 22 / 27 | Tidak diukur | Tidak diukur |
+| HbA1c (%) | 5,5 / 5,6 / 5,9 | 5,3 / 5,6 / 6,0 | Tidak diukur | Dipakai untuk membuat label, jadi tidak boleh jadi fitur |
+| Laki-laki (%) | 43,6 / 52,5 / 69,5 | 48,3 / 54,3 / 53,9 | 54,3 / 70,8 | 39,6 / 67,5 / 57,7 |
+
+Yang terlihat dari tabel ini:
 
 - Di **NHANES**, orang dengan prediabetes dan diabetes jauh lebih tua dan lebih besar badannya dibanding NGR. Perbedaan antar kelas jelas, jadi sinyalnya lebih mudah ditangkap model.
-- Di **Shanghai**, umur dan lingkar pinggang antar kelas hanya beda sedikit. Yang beda tajam justru GGT (enzim hati). Prediabetes di Shanghai hampir tidak bisa dibedakan dari NGR.
+- Di **Shanghai**, umur, BMI, dan lingkar pinggang antar kelas hanya beda sedikit. Yang beda tajam justru GGT (enzim hati). Prediabetes di Shanghai hampir tidak bisa dibedakan dari NGR.
+- Di **Chen**, orang dengan IFG mediannya 15 tahun lebih tua, BMI-nya lebih tinggi, dan trigliseridanya lebih tinggi daripada orang normal. Bedanya cukup jelas. Tapi IFG hanya sekitar 3% dari data, jadi kelasnya sangat timpang.
+- Di **IPDD**, BMI diabetes (median 30) jauh di atas NGR (22). Hanya dengan BMI saja, AUROC diabetes vs bukan diabetes sudah 0,943, dan dengan umur saja 0,903. Ini bukan tanda bocor dari kolom tersembunyi. Ini karena kelas diabetes diambil dari pasien klinik diabetes, sedangkan kelas NGR orang yang badannya jauh lebih kurus. Jadi IPDD lebih mirip data kasus-kontrol daripada data skrining, dan AUROC-nya nanti kemungkinan besar sangat tinggi.
 
-Untuk **Chen**, profil per kelas belum bisa diisi. Yang sudah pasti, Chen tidak punya lingkar pinggang, GGT, maupun HbA1c. Padahal di Shanghai, GGT adalah salah satu fitur terpenting untuk diabetes. Jadi wajar kalau nanti AUROC Chen lebih rendah, atau kalau selisih f1 ke f2 lebih kecil.
+### Hal yang perlu diperhatikan di Chen dan IPDD
+
+**Chen.** Orang yang sudah diabetes di kunjungan pertama sudah dibuang dari kohort aslinya, dan tidak ada OGTT. Karena itu hanya t3 yang bisa dibuat, yaitu IFG (FPG 6,1 sampai 6,9 mmol/L) vs normal, dari data kunjungan pertama. Jadi Chen tetap memprediksi status saat ini, sama seperti Shanghai dan NHANES, tapi yang dideteksi hanya IFG. Orang yang hanya punya toleransi glukosa terganggu (ketahuan dari 2h-PG) masuk ke kelas normal karena OGTT tidak ada. Model dijalankan di seluruh data development (sekitar 147 ribu orang), jauh di atas ukuran data yang dipakai saat pre-training TabPFN, sehingga TabPFN harus dijalankan dengan `ignore_pretraining_limits=True`. Kondisi ini berbeda dari dataset lain.
+
+**IPDD.** Ada tiga hal yang perlu diperhatikan:
+1. Kelasnya terbalik. Diabetes adalah kelas mayoritas (83,5%), sedangkan prediabetes hanya 40 orang. Di test set hanya ada 12 prediabetes, jadi metrik untuk kelas ini sangat tidak stabil.
+2. Labelnya tidak sepenuhnya mengikuti satu aturan. 761 dari 826 orang cocok dengan aturan HbA1c (di bawah 5,7 / 5,7 sampai 6,4 / minimal 6,5), tapi 65 orang di kelas diabetes punya HbA1c di bawah 6,5%. Kemungkinan besar mereka pasien yang sudah diobati.
+3. Split-nya acak, jadi IPDD hanya validasi internal. Hasilnya tidak bisa dibandingkan langsung dengan split temporal atau split per lokasi di dataset lain.
 
 ### Data lab rutin (f2) itu apa saja?
 
 Lab rutin adalah tes darah dan urin yang biasa dilakukan saat cek kesehatan, **selain tes gula darah**.
 
-| Kelompok | Contoh di Shanghai | Contoh di NHANES | Contoh di Chen |
-|---|---|---|---|
-| Fungsi hati | ALT, AST, GGT, ALP, bilirubin, protein total, albumin, FIB-4 | ALT, AST, GGT, ALP, LDH, bilirubin, protein total, albumin, globulin | Hanya ALT dan AST |
-| Lemak darah | Kolesterol total, trigliserida, HDL, LDL | Sama | Sama |
-| Fungsi ginjal | BUN, kreatinin, asam urat, eGFR | BUN, kreatinin, asam urat | BUN, kreatinin, klirens kreatinin |
-| Urin | Albumin urin, kreatinin urin, rasio albumin-kreatinin | Sama | Tidak ada |
-| Darah lengkap | Leukosit, eritrosit, hemoglobin, hematokrit, trombosit, neutrofil, limfosit, dan lain-lain | Sama | Tidak ada |
-| Lainnya | Penanda hepatitis (HBsAg, anti-HCV) | Elektrolit (natrium, kalium, klorida, bikarbonat), kalsium, fosfor, zat besi, CPK | Tidak ada |
+| Kelompok | Contoh di Shanghai | Contoh di NHANES | Contoh di Chen | Contoh di IPDD |
+|---|---|---|---|---|
+| Fungsi hati | ALT, AST, GGT, ALP, bilirubin, protein total, albumin, FIB-4 | ALT, AST, GGT, ALP, LDH, bilirubin, protein total, albumin, globulin | Hanya ALT dan AST | Tidak ada |
+| Lemak darah | Kolesterol total, trigliserida, HDL, LDL | Sama | Sama | Sama, ditambah VLDL |
+| Fungsi ginjal | BUN, kreatinin, asam urat, eGFR | BUN, kreatinin, asam urat | BUN, kreatinin | Urea, kreatinin |
+| Urin | Albumin urin, kreatinin urin, rasio albumin-kreatinin | Sama | Tidak ada | Tidak ada |
+| Darah lengkap | Leukosit, eritrosit, hemoglobin, hematokrit, trombosit, neutrofil, limfosit, dan lain-lain | Sama | Tidak ada | Tidak ada |
+| Lainnya | Penanda hepatitis (HBsAg, anti-HCV) | Elektrolit (natrium, kalium, klorida, bikarbonat), kalsium, fosfor, zat besi, CPK | Tidak ada | Tidak ada |
 
-Panel lab Chen paling sempit. Di beberapa studi lain yang memakai data ini, ALT, AST, LDL, dan BUN cukup sering kosong (BUN misalnya kosong di sekitar 21 ribu orang), jadi pola nilai kosongnya perlu dicek sebelum dibandingkan.
+Chen dan IPDD punya panel lab yang jauh lebih sempit, kira-kira hanya lemak darah dan fungsi ginjal, ditambah ALT dan AST di Chen. Di Chen banyak nilai yang kosong di data development: AST kosong 55,6%, HDL 42,6%, LDL 42,4%, BUN 9,6%. Di IPDD tidak ada nilai kosong sama sekali.
 
 ### Feature setting
 
-| Kode | Isi | Shanghai | NHANES | Chen |
-|---|---|---|---|---|
-| **f1** | Data non-lab | Umur, jenis kelamin, berat, tinggi, BMI, lingkar pinggang dan pinggul, lemak tubuh, tekanan darah, detak jantung, merokok, alkohol, teh, riwayat penyakit, riwayat diabetes keluarga | Mirip, ditambah ras dan rasio pendapatan | Umur, jenis kelamin, tinggi, berat, BMI, tekanan darah sistolik dan diastolik, merokok, alkohol, riwayat diabetes keluarga |
-| **f2** | f1 + lab rutin | Lihat tabel lab rutin di atas | Lihat tabel lab rutin di atas | Lihat tabel lab rutin di atas |
-| **f3** | f2 + tes glikemik non-puasa | HbA1c, HPLC-HbA1c, glycated albumin, insulin puasa, C-peptide puasa | Hanya HbA1c dan insulin puasa | Tidak bisa dibuat, karena tidak ada tes glikemik selain FPG |
+| Kode | Isi | Shanghai | NHANES | Chen | IPDD |
+|---|---|---|---|---|---|
+| **f1** | Data non-lab | Umur, jenis kelamin, berat, tinggi, BMI, lingkar pinggang dan pinggul, lemak tubuh, tekanan darah, detak jantung, merokok, alkohol, teh, riwayat penyakit, riwayat diabetes keluarga | Mirip, ditambah ras dan rasio pendapatan | Umur, jenis kelamin, tinggi, berat, BMI, tekanan darah sistolik dan diastolik, merokok, alkohol, riwayat diabetes keluarga | Hanya umur, jenis kelamin, BMI |
+| **f2** | f1 + lab rutin | Lihat tabel lab rutin di atas | Lihat tabel lab rutin di atas | Lihat tabel lab rutin di atas | Lihat tabel lab rutin di atas |
+| **f3** | f2 + tes glikemik non-puasa | HbA1c, HPLC-HbA1c, glycated albumin, insulin puasa, C-peptide puasa | Hanya HbA1c dan insulin puasa | Tidak ada, karena tidak ada tes glikemik selain FPG | Tidak ada, karena HbA1c dipakai untuk membuat label |
 
-f3 sudah memakai tes yang berhubungan dengan gula darah, jadi f3 **bukan lagi skrining tanpa glukosa**. f3 dipakai sebagai pembanding: seberapa besar tambahan informasi kalau satu tes glikemik tersedia. Di Chen hanya f1 dan f2 yang bisa dibandingkan.
+f3 sudah memakai tes yang berhubungan dengan gula darah, jadi f3 **bukan lagi skrining tanpa glukosa**. f3 dipakai sebagai pembanding: seberapa besar tambahan informasi kalau satu tes glikemik tersedia. Di Chen dan IPDD hanya f1 dan f2 yang bisa dibandingkan.
 
-Karena Chen punya sebagian besar variabel CDRS kecuali lingkar pinggang, CDRS di Chen tidak bisa dihitung persis sesuai aslinya. Perlu dicek apakah temanmu mengganti lingkar pinggang dengan sesuatu atau tidak memakai CDRS sama sekali.
+CDRS tidak dijalankan di Chen maupun IPDD, karena keduanya tidak punya lingkar pinggang. IPDD juga tidak punya tekanan darah.
 
 ---
 
@@ -157,13 +173,15 @@ Shanghai juga punya **dua kolom tersembunyi** yang ternyata turunan label:
 
 Kalau kedua kolom ini tidak dibuang, hasil penelitian akan tampak bagus padahal sebenarnya bocor. NHANES tidak punya masalah ini, karena semua kolomnya berasal dari file survei yang punya dokumentasi resmi.
 
-Di Chen, kolom yang berisiko bocor adalah kolom hasil follow-up: FPG kunjungan terakhir, status diabetes saat follow-up, status sensor, dan lama follow-up. Kalau label diambil dari kunjungan terakhir, FPG kunjungan pertama juga perlu dikeluarkan, karena nilainya sangat berkorelasi dengan FPG berikutnya.
+Di Chen, label dibuat dari FPG kunjungan pertama, jadi kolom itu dibuang. Kolom hasil follow-up juga dibuang semua (FPG kunjungan terakhir, diagnosis diabetes saat follow-up, status sensor, dan lama follow-up), karena isinya kejadian setelah pemeriksaan pertama.
+
+Di IPDD, HbA1c dibuang karena kelas NGR dan prediabetes ditentukan dari HbA1c. Pengecekan per fitur di data development tidak menemukan kolom tersembunyi, tapi BMI dan umur masing-masing sudah memberi AUROC di atas 0,9 untuk t2. Penyebabnya adalah cara pasien dikumpulkan (lihat bagian 3), bukan kebocoran label.
 
 ---
 
 ## 5. Alur proses
 
-1. **Split temporal.** Data lama untuk development, data baru untuk test. Test set dikunci dan baru dipakai di akhir.
+1. **Split.** Shanghai dan NHANES dipisah berdasarkan waktu: data lama untuk development, data baru untuk test. Chen dipisah per lokasi pemeriksaan, dan IPDD dipisah acak 70/30. Test set dikunci dan baru dipakai di akhir.
 2. **Cross-validation di development set.** Stratified 5-fold, diulang 3 kali, jadi ada 15 fold.
 3. **Preprocessing per fold.** Semua langkah yang belajar dari data (membuang kolom, transformasi, imputasi nilai kosong) hanya dihitung dari training fold, supaya tidak bocor ke validation fold.
 4. **Feature setting** (f1, f2, f3).
@@ -176,7 +194,7 @@ Di Chen, kolom yang berisiko bocor adalah kolom hasil follow-up: FPG kunjungan t
 
 ## 6. Tahap 1: Feature setting (RQ1)
 
-Bagian 6 sampai 12 baru berisi hasil Shanghai dan NHANES. Hasil Chen ditambahkan setelah run temanmu selesai.
+Bagian 6 sampai 12 baru berisi hasil Shanghai dan NHANES. Hasil Chen dan IPDD ditambahkan setelah run-nya selesai.
 
 Setelan: model default, tanpa balancing. Angka adalah macro AUROC t1 di development set.
 
@@ -193,7 +211,7 @@ Setelan: model default, tanpa balancing. Angka adalah macro AUROC t1 di developm
 - NHANES secara umum punya AUROC lebih tinggi daripada Shanghai, karena perbedaan profil antar kelasnya lebih jelas (lihat tabel median di bagian 3).
 
 **Kenapa di Shanghai model pohon lebih diuntungkan oleh f2?**
-Di Shanghai, LR hanya naik 0,024 dari f1 ke f2 dan tidak signifikan. RF, XGBoost, dan TabPFN naik 0,038 sampai 0,056. Kemungkinan karena GGT di Shanghai naik sangat tajam dan tidak merata antar kelas (27, 38, 68). Pola seperti ini lebih mudah ditangkap model fleksibel daripada model linear. Di NHANES, GGT naik landai (18, 22, 27), dan semua model naik dengan besar yang mirip.
+Di Shanghai, LR hanya naik 0,024 dari f1 ke f2 dan tidak signifikan. RF, XGBoost, dan TabPFN naik 0,038 sampai 0,056. Kemungkinan karena GGT di Shanghai naik sangat tajam dan tidak merata antar kelas (24, 34, 61). Pola seperti ini lebih mudah ditangkap model fleksibel daripada model linear. Di NHANES, GGT naik landai (18, 22, 27), dan semua model naik dengan besar yang mirip.
 
 **Bagaimana dibanding CDRS (t2)?**
 Dengan f1, beberapa model tidak lebih baik dari CDRS. Dengan f2, semua model di atas CDRS. Jadi keunggulan atas skor klinis datang dari data lab.
