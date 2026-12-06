@@ -1,0 +1,6 @@
+Rich Healthcare check-up data: 211833 people, 15 site codes
+smoking and drinking status: 1 (current) -> 1, 2 (ever) or 3 (never) -> 0, blank -> missing
+label (WHO 1999 fasting glucose only): normal 204640, IFG 7193
+dev: 147290 people, sites [0, 2, 3, 4, 5, 6, 7], IFG 3.0%
+test: 64543 people, sites [8, 9, 10, 11, 12, 13, 14, 16], IFG 4.2%
+development used for modelling: 147290 people (whole development block), IFG 3.0%

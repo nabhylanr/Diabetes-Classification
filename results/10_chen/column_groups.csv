@@ -1,0 +1,27 @@
+column,source,group,description
+age,Age (y),A,age in years
+male,"Gender(1, male; 2, female)",A,1 = male
+height,height(cm),A,"height, cm"
+weight,weight(kg),A,"weight, kg"
+bmi,BMI(kg/m2),A,"body mass index, kg/m2"
+sbp,SBP(mmHg),A,"systolic blood pressure, mmHg"
+dbp,DBP(mmHg),A,"diastolic blood pressure, mmHg"
+family_diabetes,"family histroy of diabetes(1,Yes;0,No)",A,family history of diabetes
+smoker_now,"smoking status(1,current smoker;2, ever smoker;3,never smoker)",A,current smoker (0 = ever or never)
+drinker_now,"drinking status(1,current drinker;2, ever drinker;3,never drinker)",A,current drinker (0 = ever or never)
+total_cholesterol,Cholesterol(mmol/L),B,"total cholesterol, mmol/l"
+triglycerides,Triglyceride(mmol/L),B,"triglycerides, mmol/l"
+hdl,HDL-c(mmol/L),B,"HDL cholesterol, mmol/l"
+ldl,LDL(mmol/L),B,"LDL cholesterol, mmol/l"
+alt,ALT(U/L),B,"alanine aminotransferase, U/l"
+ast,AST(U/L),B,"aspartate aminotransferase, U/l"
+bun,BUN(mmol/L),B,"blood urea nitrogen, mmol/l"
+creatinine,CCR(umol/L),B,"serum creatinine, umol/l"
+id,id,meta,"id / site / label input, not a feature"
+site,site,meta,"id / site / label input, not a feature"
+fpg,fpg,meta,"id / site / label input, not a feature"
+FPG (mmol/L),FPG (mmol/L),D,baseline fasting plasma glucose (label input)
+FPG of final visit(mmol/L),FPG of final visit(mmol/L),D,follow-up glucose (outcome)
+"Diabetes diagnosed during followup（1,Yes）","Diabetes diagnosed during followup（1,Yes）",D,follow-up diagnosis (outcome)
+"censor of diabetes at followup(1, Yes; 0, No)","censor of diabetes at followup(1, Yes; 0, No)",D,incident diabetes (outcome)
+year of followup,year of followup,D,follow-up time (outcome)

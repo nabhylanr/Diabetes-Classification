@@ -1,0 +1,21 @@
+,pred NGR,pred Prediabetes,pred DM,run_id,pred negative,pred positive
+true NGR,0.724,0.138,0.138,t1__f2__lr__i0__tuned,,
+true Prediabetes,0.333,0.417,0.25,t1__f2__lr__i0__tuned,,
+true DM,0.019,0.058,0.923,t1__f2__lr__i0__tuned,,
+true NGR,0.759,0.207,0.034,t1__f2__rf__i0__tuned,,
+true Prediabetes,0.333,0.333,0.333,t1__f2__rf__i0__tuned,,
+true DM,0.005,0.024,0.971,t1__f2__rf__i0__tuned,,
+true NGR,0.897,0.069,0.034,t1__f2__tabpfn__i0__tuned,,
+true Prediabetes,0.25,0.5,0.25,t1__f2__tabpfn__i0__tuned,,
+true DM,0.029,0.039,0.932,t1__f2__tabpfn__i0__tuned,,
+true NGR,0.621,0.138,0.241,t1__f2__xgb__i0__tuned,,
+true Prediabetes,0.25,0.5,0.25,t1__f2__xgb__i0__tuned,,
+true DM,0.0,0.019,0.981,t1__f2__xgb__i0__tuned,,
+true negative,,,,t2__f2__lr__i3__tuned,0.854,0.146
+true positive,,,,t2__f2__lr__i3__tuned,0.101,0.899
+true negative,,,,t2__f2__rf__i0__tuned,0.878,0.122
+true positive,,,,t2__f2__rf__i0__tuned,0.039,0.961
+true negative,,,,t2__f2__tabpfn__i0__tuned,0.878,0.122
+true positive,,,,t2__f2__tabpfn__i0__tuned,0.048,0.952
+true negative,,,,t2__f2__xgb__i3__tuned,0.854,0.146
+true positive,,,,t2__f2__xgb__i3__tuned,0.034,0.966
