@@ -1,0 +1,4 @@
+run_id,repeat,fold,C,penalty,n_estimators,max_depth,min_samples_leaf,max_features,learning_rate,subsample,colsample_bytree,min_child_weight,reg_lambda
+t3__f2__lr__i0__tuned,0,0,0.023954968982870233,l2,,,,,,,,,
+t3__f2__rf__i0__tuned,0,0,,,250.0,9.0,20.0,0.4198301918311772,,,,,
+t3__f2__xgb__i0__tuned,0,0,,,400.0,3.0,,,0.0486931919953254,0.7245370466096362,0.8139206255277328,1.5686420054411712,28.282192859401345

@@ -14,3 +14,5 @@ data/raw/
 
 # local secrets (e.g. TABPFN_TOKEN)
 .env
+
+results/checkpoints/

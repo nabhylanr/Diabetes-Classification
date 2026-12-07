@@ -1,0 +1,5 @@
+task,features,model,imbalance,tuning,run_id,auroc_mean,auroc_std,t_f1_macro_mean,log_loss_mean
+t3,f2,lr,i0,tuned,t3__f2__lr__i0__tuned,0.8114594084584561,,0.5817791257461112,0.11637363809194817
+t3,f2,rf,i0,tuned,t3__f2__rf__i0__tuned,0.8169039252054217,,0.5817039895146651,0.11507645855503613
+t3,f2,tabpfn,i0,default,t3__f2__tabpfn__i0__default,0.8202218090090766,,0.5787114316803876,0.11457726964813272
+t3,f2,xgb,i0,tuned,t3__f2__xgb__i0__tuned,0.8201093847824773,,0.5833354302270306,0.1145908460021019

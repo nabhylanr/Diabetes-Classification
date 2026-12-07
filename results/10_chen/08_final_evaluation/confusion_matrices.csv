@@ -1,0 +1,9 @@
+,pred negative,pred positive,run_id
+true negative,0.962,0.038,t3__f2__lr__i0__tuned
+true positive,0.798,0.202,t3__f2__lr__i0__tuned
+true negative,0.965,0.035,t3__f2__rf__i0__tuned
+true positive,0.81,0.19,t3__f2__rf__i0__tuned
+true negative,0.957,0.043,t3__f2__tabpfn__i0__default
+true positive,0.768,0.232,t3__f2__tabpfn__i0__default
+true negative,0.967,0.033,t3__f2__xgb__i0__tuned
+true positive,0.823,0.177,t3__f2__xgb__i0__tuned

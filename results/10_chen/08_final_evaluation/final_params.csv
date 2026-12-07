@@ -1,0 +1,5 @@
+run_id,params,rule_tuned
+t3__f2__lr__i0__tuned,"{""C"": 0.0541751429696316, ""penalty"": ""l2""}","{""threshold"": 0.11259870292095739}"
+t3__f2__rf__i0__tuned,"{""n_estimators"": 250, ""max_depth"": 10, ""min_samples_leaf"": 34, ""max_features"": 0.37391066243562493}","{""threshold"": 0.11373696830054138}"
+t3__f2__xgb__i0__tuned,"{""learning_rate"": 0.07692334412083109, ""max_depth"": 2, ""n_estimators"": 300, ""subsample"": 0.8620204195034162, ""colsample_bytree"": 0.813788289880138, ""min_child_weight"": 3.817371615233832, ""reg_lambda"": 11.988097806862276}","{""threshold"": 0.12297422807663733}"
+t3__f2__tabpfn__i0__default,{},"{""threshold"": 0.10947556262090809}"

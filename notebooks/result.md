@@ -120,7 +120,7 @@ Yang terlihat dari tabel ini:
 
 ### Hal yang perlu diperhatikan di Chen dan IPDD
 
-**Chen.** Orang yang sudah diabetes di kunjungan pertama sudah dibuang dari kohort aslinya, dan tidak ada OGTT. Karena itu hanya t3 yang bisa dibuat, yaitu IFG (FPG 6,1 sampai 6,9 mmol/L) vs normal, dari data kunjungan pertama. Jadi Chen tetap memprediksi status saat ini, sama seperti Shanghai dan NHANES, tapi yang dideteksi hanya IFG. Orang yang hanya punya toleransi glukosa terganggu (ketahuan dari 2h-PG) masuk ke kelas normal karena OGTT tidak ada. Data development-nya 147.290 orang, terlalu lama untuk protokol cross-validation 5-fold × 3 dengan TabPFN (perkiraan sekitar 26 hari). Karena itu Chen diperlakukan sebagai **eksperimen skala data** dengan hold-out, bukan cross-validation (bagian 12). Angka Chen tidak bisa dibandingkan langsung dengan angka dataset lain, hanya polanya.
+**Chen.** Orang yang sudah diabetes di kunjungan pertama sudah dibuang dari kohort aslinya, dan tidak ada OGTT. Karena itu hanya t3 yang bisa dibuat, yaitu IFG (FPG 6,1 sampai 6,9 mmol/L) vs normal, dari data kunjungan pertama. Jadi Chen tetap memprediksi status saat ini, sama seperti Shanghai dan NHANES, tapi yang dideteksi hanya IFG. Orang yang hanya punya toleransi glukosa terganggu (ketahuan dari 2h-PG) masuk ke kelas normal karena OGTT tidak ada. Data development-nya 147.290 orang, terlalu lama untuk protokol cross-validation 5-fold × 3 dengan TabPFN (perkiraan sekitar 26 hari). Karena itu Chen memakai tahap yang sama dengan dataset lain, tapi hanya dengan satu validation fold, dan TabPFN dijalankan sebagai ensemble partisi (bagian 12).
 
 **IPDD.** Ada tiga hal yang perlu diperhatikan:
 1. Kelasnya terbalik. Diabetes adalah kelas mayoritas (83,5%), sedangkan prediabetes hanya 40 orang. Di test set hanya ada 12 prediabetes, jadi metrik untuk kelas ini sangat tidak stabil.
@@ -181,14 +181,14 @@ Di IPDD, HbA1c dibuang karena kelas NGR dan prediabetes ditentukan dari HbA1c. P
 
 ## 5. Alur proses
 
-1. **Split.** Shanghai dan NHANES dipisah berdasarkan waktu: data lama untuk development, data baru untuk test. Chen dipisah per lokasi pemeriksaan, dan IPDD dipisah acak 70/30. Test set dikunci dan baru dipakai di akhir. Langkah 2 sampai 8 berlaku untuk dataset selain Chen; alur Chen ada di bagian 12.
-2. **Cross-validation di development set.** Stratified 5-fold, diulang 3 kali, jadi ada 15 fold.
+1. **Split.** Shanghai dan NHANES dipisah berdasarkan waktu: data lama untuk development, data baru untuk test. Chen dipisah per lokasi pemeriksaan, dan IPDD dipisah acak 70/30. Test set dikunci dan baru dipakai di akhir.
+2. **Cross-validation di development set.** Stratified 5-fold, diulang 3 kali, jadi ada 15 fold. Di Chen hanya fold pertama yang dipakai (bagian 12).
 3. **Preprocessing per fold.** Semua langkah yang belajar dari data (membuang kolom, transformasi, imputasi nilai kosong) hanya dihitung dari training fold, supaya tidak bocor ke validation fold.
 4. **Feature setting** (f1, f2, f3).
 5. **Balancing** (strategi penanganan kelas tidak seimbang).
 6. **Tuning hyperparameter.**
 7. **Model final** dilatih ulang di seluruh development set, lalu dievaluasi **sekali** di test set.
-8. **Learning curve** (ukuran data) dan **SHAP** (interpretasi).
+8. **Learning curve** (ukuran data) dan **SHAP** (interpretasi; SHAP hanya di Shanghai).
 
 ---
 
@@ -408,46 +408,95 @@ Artinya sinyal prediabetes tanpa data glukosa sangat lemah, dan sebagian yang di
 
 ---
 
-## 12. Chen: eksperimen skala data (t3, IFG vs normal)
+## 12. Chen (t3, IFG vs normal)
 
 ### Rancangan
 
-- **Pertanyaan:** apakah keunggulan TabPFN bertahan kalau data latih jauh lebih besar?
-- **Data latih:** satu urutan acak tetap dari 147.290 orang development, bertingkat menurut label. Ukuran 10.000 sampai 147.290 diambil dari awal urutan itu, jadi ukuran besar selalu memuat ukuran kecil (10.000 orang berisi 304 IFG, 147.290 orang berisi 4.476 IFG).
-- **Data uji:** satu sampel acak bertingkat 20.000 orang dari test set (lokasi yang tidak pernah dipakai latih), sama untuk semua model dan ukuran.
-- **Fitur:** f2 saja, jadi RQ1 tidak dijawab di Chen. Tanpa balancing (i0).
-- **TabPFN (ensemble partisi):** di atas 10.000 orang, data latih dipotong jadi blok 10.000, satu TabPFN dilatih per blok, lalu probabilitasnya dirata-rata (147.290 orang = 15 model, blok terakhir 7.290). Jadi ini **bukan** satu TabPFN yang melihat seluruh data. TabPFN memakai setelan default.
-- **LR, RF, XGBoost:** di-tune seperti di dataset lain (Optuna 30 trial, inner 3-fold, log loss), hanya dari data latih tiap ukuran.
-- **Uji statistik:** DeLong pada orang yang sama, dengan koreksi Holm atas enam ukuran untuk tiap pembanding.
+Tahapnya sama dengan dataset lain (tahap 1 feature setting, tahap 2 balancing, tahap 3 tuning, evaluasi akhir di test set, learning curve), dengan dua perbedaan karena waktu komputasi:
 
-### AUROC di 20.000 orang uji
+1. **Satu validation fold, bukan 15.** Development (147.290 orang) dibagi dengan tabel fold 5-fold × 3 yang sama, tapi hanya fold pertama yang dipakai: sekitar 117.800 orang latih dan 29.500 orang validasi. Karena tidak ada variasi antar fold, perbandingan memakai uji DeLong di validation fold dengan koreksi Holm, bukan corrected resampled t-test. Aturan keputusan (threshold) tetap dipilih dari inner 3-fold di bagian latih, seperti di dataset lain.
+2. **TabPFN sebagai ensemble partisi.** Data latih dibagi jadi bagian berisi paling banyak 10.000 orang (bertingkat menurut label). Satu TabPFN dilatih per bagian, semua TabPFN itu memprediksi orang validasi atau orang test yang sama, lalu probabilitasnya dirata-rata. Jadi setiap anggota hanya melihat paling banyak 10.000 orang: 12 anggota di validation fold, 15 anggota di model final. TabPFN memakai setelan default (tidak di-tune).
 
-| Orang latih | LR | RF | XGBoost | TabPFN (ensemble partisi) |
-|---|---|---|---|---|
-| 10.000 | **0,811** | 0,800 | 0,796 | 0,806 |
-| 20.000 | **0,811** | 0,804 | 0,807 | **0,811** |
-| 30.000 | 0,812 | 0,805 | 0,809 | **0,813** |
-| 50.000 | 0,812 | 0,807 | 0,807 | **0,815** |
-| 100.000 | 0,812 | 0,810 | 0,809 | **0,816** |
-| 147.290 | 0,813 | 0,812 | 0,811 | **0,816** |
+Selain itu: hanya f1 dan f2 (tidak ada f3), CDRS tidak dijalankan, dan SHAP tidak diulang. Waktu jalan seluruhnya 4,7 jam di Apple M5.
 
-95% CI bootstrap TabPFN di 147.290 orang: 0,803 sampai 0,829. AUPRC di ukuran itu: TabPFN 0,162, LR 0,154, RF 0,153, XGBoost 0,154 (prevalensi IFG 4,2%).
+### Tahap 1: feature setting (validation fold, model default, i0)
+
+| Model | AUROC f1 | AUROC f2 | f2 − f1 (p Holm) |
+|---|---|---|---|
+| LR | 0,802 | 0,812 | +0,010 (0,001) |
+| RF | 0,766 | 0,802 | +0,036 (<0,001) |
+| XGBoost | 0,780 | 0,787 | +0,007 (0,32) |
+| TabPFN | **0,808** | **0,820** | +0,012 (<0,001) |
+
+- Lab rutin (f2) menaikkan AUROC semua model, signifikan kecuali di XGBoost. Polanya sama dengan Shanghai dan NHANES.
+- Dengan setelan default, TabPFN paling tinggi di f1 dan f2 (di atas LR 0,006 dan 0,009, keduanya signifikan).
+
+### Tahap 2: balancing
+
+i0 (tanpa resampling) terpilih untuk keempat model. i3 tidak menaikkan AUROC secara berarti dan membuat Brier score jauh lebih buruk untuk LR dan XGBoost (LR 0,028 menjadi 0,182).
+
+### Tahap 3: tuning (validation fold, f2)
+
+| Model | AUROC default | AUROC tuned | Selisih dengan LR (p Holm) |
+|---|---|---|---|
+| LR | 0,812 | 0,812 | – |
+| RF | 0,802 | 0,817 | +0,005 (0,025) |
+| XGBoost | 0,787 | **0,820** | +0,009 (<0,001) |
+| TabPFN (default) | **0,820** | – | +0,009 (<0,001) |
+
+- Tuning sangat membantu XGBoost (+0,033) dan RF (+0,015). LR tidak berubah.
+- Setelah tuning, XGBoost menyamai TabPFN (0,8201 lawan 0,8202). AUPRC, Brier, dan log loss keduanya juga hampir sama.
+
+### Evaluasi akhir di seluruh test set (64.543 orang, lokasi yang tidak pernah dipakai latih)
+
+| Model | AUROC (95% CI) | AUPRC | Brier | Sensitivitas di spesifisitas 80% | F1 macro |
+|---|---|---|---|---|---|
+| LR (tuned) | 0,805 (0,798–0,813) | 0,146 | 0,0383 | 0,645 | 0,580 |
+| RF (tuned) | 0,800 (0,792–0,808) | 0,143 | 0,0383 | 0,634 | 0,578 |
+| XGBoost (tuned) | 0,802 (0,794–0,810) | 0,146 | 0,0382 | 0,636 | 0,575 |
+| TabPFN (default) | **0,808 (0,800–0,815)** | **0,152** | **0,0381** | **0,652** | **0,585** |
+
+DeLong terhadap LR (Holm): TabPFN +0,002 (p = 0,012), XGBoost −0,003 (p = 0,011), RF −0,005 (p = 0,002).
 
 **Yang terlihat:**
-- **TabPFN setara dengan LR.** Selisihnya -0,005 sampai +0,004 dan tidak signifikan di semua ukuran (p Holm di atas 0,2).
-- **TabPFN sedikit di atas RF dan XGBoost**, selisih 0,004 sampai 0,010. Signifikan di semua ukuran, tapi secara praktis kecil.
-- **Tambahan data hanya sedikit membantu.** Dari 10.000 ke 147.290 orang, TabPFN naik 0,011, RF 0,012, XGBoost 0,015, dan LR 0,003.
-- **Pemecahan blok tidak merugikan di 20.000 orang:** ensemble dua blok 0,8107, satu TabPFN utuh 0,8101 (p = 0,23). Hanya diuji di ukuran itu.
-- **Tuning pembanding penting.** Dengan setelan default, RF di 147.290 orang hanya 0,787 dan XGBoost 0,773, sehingga keunggulan TabPFN tampak 0,03 sampai 0,04. Setelah di-tune, selisih itu tinggal sekitar 0,005.
+- **Di test set, keempat model hampir sama.** TabPFN tertinggi di semua metrik, tapi selisihnya dengan LR hanya 0,002 AUROC. Meskipun signifikan karena datanya besar, selisih ini tidak berarti secara praktis. CI keempat model saling tumpang tindih.
+- **XGBoost dan RF yang menyamai TabPFN di development turun sedikit lebih banyak di test** (−0,018 dan −0,017 AUROC, dibanding TabPFN −0,013 dan LR −0,006). Akibatnya LR menyusul ke atas mereka.
+- **Recall rendah untuk semua model** (0,18 sampai 0,23 dengan aturan keputusan dari development). IFG hanya 3 sampai 4% dari data dan sinyalnya tanpa glukosa lemah, jadi sebagian besar kasus IFG tetap terlewat. TabPFN menangkap kasus paling banyak (23,2%), dengan spesifisitas sedikit lebih rendah.
+- **Prevalensi berbeda antara development dan test** (IFG 3,0% lawan 4,2%). Karena itu Brier dan log loss di test lebih buruk untuk semua model, dan AUPRC justru lebih tinggi.
+
+### Learning curve (validation fold, model default, rata-rata 3 seed)
+
+| Orang latih (kasus IFG) | LR | RF | XGBoost | TabPFN | TabPFN − LR |
+|---|---|---|---|---|---|
+| 100 (3) | **0,721** | 0,668 | 0,672 | 0,710 | −0,011 |
+| 250 (8) | 0,682 | 0,674 | 0,651 | **0,739** | +0,058 |
+| 500 (15) | 0,737 | 0,715 | 0,691 | **0,769** | +0,033 |
+| 1.000 (30) | 0,768 | 0,736 | 0,683 | **0,788** | +0,020 |
+| 2.000 (61) | 0,781 | 0,752 | 0,709 | **0,801** | +0,020 |
+| 10.000 (304) | 0,808 | 0,783 | 0,744 | **0,816** | +0,008 |
+| 20.000 | 0,810 | 0,789 | 0,758 | **0,818** | +0,008 |
+| 30.000 | 0,811 | 0,794 | 0,762 | **0,819** | +0,008 |
+| 50.000 | 0,812 | 0,798 | 0,772 | **0,820** | +0,009 |
+| 100.000 | 0,811 | 0,802 | 0,790 | **0,820** | +0,009 |
+| 117.832 (seluruh fold, 3.581) | 0,812 | 0,802 | 0,787 | **0,820** | +0,009 |
+
+Sampai 10.000 orang TabPFN adalah satu model biasa; di atasnya TabPFN berupa ensemble partisi (lihat catatan di bawah).
+
+- **Pola RQ3 yang sama dengan Shanghai dan NHANES: keunggulan TabPFN paling besar saat data sedikit.** Selisih dengan LR sekitar 0,02 sampai 0,06 di 250 sampai 2.000 orang, lalu mengecil menjadi sekitar 0,008 mulai 10.000 orang. TabPFN dengan 500 orang setara LR dengan 1.000 orang, dan TabPFN dengan 1.000 orang sudah di atas LR dengan 2.000 orang.
+- **Di 100 orang hasilnya belum bisa dibaca.** Sampel itu hanya berisi 3 kasus IFG, sehingga sebaran antar seed besar (sd 0,04 sampai 0,08) dan LR kebetulan di atas TabPFN di 2 dari 3 seed. Mulai 250 orang, TabPFN di atas LR di semua seed.
+- **Di atas 10.000 orang semua kurva hampir datar** untuk LR dan TabPFN (naik sekitar 0,004). RF dan XGBoost masih naik, tapi tetap di bawah. Di tahap ini semua model memakai **setelan default**, sama seperti di dataset lain, jadi jarak yang besar ke XGBoost sebagian besar karena XGBoost belum di-tune (lihat tabel tuning).
+
+### Catatan tentang ensemble partisi
+
+Perbandingan di Chen sama dengan dataset lain: TabPFN dibandingkan dengan LR, RF, dan XGBoost pada orang validasi dan orang test yang sama, lalu dilihat polanya. Yang berbeda hanya cara TabPFN dijalankan. TabPFN hanya bisa memakai sekitar 10.000 orang sebagai data latih (konteks), sedangkan data latih Chen jauh lebih besar. Karena itu data latih dibagi menjadi beberapa bagian berisi paling banyak 10.000 orang. Satu TabPFN dilatih di tiap bagian, semua TabPFN itu memprediksi validation set atau test set yang sama, lalu probabilitasnya dirata-rata menjadi satu prediksi. LR, RF, dan XGBoost tetap dilatih di seluruh data latih.
+
+Catatannya, TabPFN di Chen adalah gabungan beberapa model, bukan satu model yang melihat seluruh data, jadi kenaikan TabPFN di atas 10.000 orang sebagian berasal dari efek ensemble. Tapi efek itu kecil. Satu TabPFN dengan 10.000 orang saja sudah mencapai AUROC 0,816 di validation fold, dan ensemble 12 bagian hanya menambah 0,004 (0,820). Pada pemeriksaan terpisah di 20.000 orang (`src/chen_scale.py`), ensemble dua bagian juga setara dengan satu TabPFN yang melihat 20.000 orang sekaligus (0,8107 lawan 0,8101, p = 0,23). Jadi posisi TabPFN terhadap model lain di Chen tidak terutama ditentukan oleh ensemble.
 
 ### Keterbatasan
 
-- Hold-out satu kali: tidak ada variasi antar fold, dan CI hanya menggambarkan ketidakpastian data uji.
-- TabPFN hanya dinilai di sampel 20.000. Di seluruh 64.543 orang test, AUROC pembanding sekitar 0,008 sampai 0,011 lebih rendah (LR 0,805, RF 0,801, XGBoost 0,802 di 147.290 orang).
-- Hanya metrik peringkat dan probabilitas (AUROC, AUPRC, Brier, log loss). F1 dan threshold tidak dihitung.
-- IFG hanya dari FPG, tanpa OGTT.
-
-Kode: `src/chen_scale.py`. Angka lengkap: `results/10_chen_scale/metrics.csv` dan `delong.csv`.
+- Satu validation fold, jadi tidak ada sebaran antar fold. Perbandingan di development memakai DeLong pada orang yang sama.
+- TabPFN tidak di-tune, sedangkan LR, RF, dan XGBoost di-tune.
+- IFG hanya dari FPG, tanpa OGTT, jadi orang yang hanya punya toleransi glukosa terganggu masuk kelas normal.
 
 ---
 
@@ -455,6 +504,6 @@ Kode: `src/chen_scale.py`. Angka lengkap: `results/10_chen_scale/metrics.csv` da
 
 | RQ | Jawaban |
 |---|---|
-| **RQ1**: pengaruh jenis data | Data lab rutin (f2) membantu sedikit tapi konsisten. Tes glikemik (f3) membantu paling banyak, tapi tidak lagi bebas glukosa. Pola ini sama di semua model dan kedua dataset. |
-| **RQ2**: TabPFN vs model lain | TabPFN terbaik di development. Di test, unggul di NHANES tapi setara di Shanghai. LR adalah baseline kuat yang tidak pernah dikalahkan RF dan XGBoost. TabPFN tidak butuh tuning maupun balancing. Di Chen (hold-out), TabPFN setara dengan LR dan sedikit di atas RF dan XGBoost. |
-| **RQ3**: pengaruh jumlah data | TabPFN paling berguna saat data sedikit. TabPFN dengan 500 orang setara LR dengan 2.000 orang, di Shanghai dan NHANES. Di Chen, pada 10.000 sampai 147.290 orang, TabPFN dan LR tetap berselisih paling banyak 0,005. |
+| **RQ1**: pengaruh jenis data | Data lab rutin (f2) membantu sedikit tapi konsisten. Tes glikemik (f3) membantu paling banyak, tapi tidak lagi bebas glukosa. Pola ini sama di semua model dan kedua dataset. Di Chen, f2 juga menaikkan AUROC semua model (0,007 sampai 0,036). |
+| **RQ2**: TabPFN vs model lain | TabPFN terbaik di development. Di test, unggul di NHANES tapi setara di Shanghai. LR adalah baseline kuat yang tidak pernah dikalahkan RF dan XGBoost. TabPFN tidak butuh tuning maupun balancing. Di Chen, TabPFN tanpa tuning disamai XGBoost yang di-tune di development, dan di test keempat model hampir sama (TabPFN 0,808, LR 0,805). |
+| **RQ3**: pengaruh jumlah data | TabPFN paling berguna saat data sedikit. TabPFN dengan 500 orang setara LR dengan 2.000 orang, di Shanghai dan NHANES. Di Chen polanya sama: selisih TabPFN dengan LR 0,02 sampai 0,06 di 250 sampai 2.000 orang, lalu mengecil menjadi sekitar 0,008 mulai 10.000 orang (di atas 10.000, TabPFN berupa ensemble partisi). |

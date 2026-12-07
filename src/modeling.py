@@ -123,11 +123,16 @@ def tabpfn_device():
 # None = one TabPFN on the whole training data (main data, NHANES, IPDD). A number = TabPFNPartitionEnsemble with at
 # most that many training rows per member; set by the notebook of a dataset too large for gpu memory (Chen).
 TABPFN_MAX_CONTEXT = None
+# None = TabPFN default. "fit_with_cache" keeps the fitted context in memory and makes prediction about 10x faster on
+# an Apple M5 (probabilities differ by at most about 4e-4); set by the Chen notebook.
+TABPFN_FIT_MODE = None
 
 
 def _tabpfn(seed, params):
     from tabpfn import TabPFNClassifier
     from tabpfn.constants import ModelVersion
+    if TABPFN_FIT_MODE is not None:
+        params = {"fit_mode": TABPFN_FIT_MODE, **params}
     return TabPFNClassifier.create_default_for_version(
         ModelVersion(TABPFN_VERSION), random_state=seed, device=tabpfn_device(), ignore_pretraining_limits=True,
         **params)
@@ -139,6 +144,9 @@ class TabPFNPartitionEnsemble(ClassifierMixin, BaseEstimator):
     The training rows are split into k = ceil(n / max_context) disjoint, label-stratified parts; one TabPFN is fitted
     on each part and the predicted probabilities are averaged. Every training row is used exactly once. With
     n <= max_context it is a single TabPFN on all rows. Predictions are made in batches of PREDICT_BATCH rows.
+
+    `fit` only stores the parts; each member is fitted inside `predict_proba`, used and freed before the next one, so
+    only one member is in gpu memory at a time (fitting a TabPFN is cheap, predicting is the costly step).
     """
 
     def __init__(self, max_context=10_000, random_state=0, tabpfn_params=None):
@@ -156,18 +164,29 @@ class TabPFNPartitionEnsemble(ClassifierMixin, BaseEstimator):
             cv = StratifiedKFold(k, shuffle=True, random_state=self.random_state)
             parts = [part for _, part in cv.split(np.zeros(n), y)]
         rows = (lambda i: x.iloc[i]) if hasattr(x, "iloc") else (lambda i: x[i])
-        self.models_ = [_tabpfn(self.random_state, dict(self.tabpfn_params or {})).fit(rows(p), y[p]) for p in parts]
+        self.parts_ = [(rows(p), y[p]) for p in parts]
         self.part_sizes_ = [len(p) for p in parts]
-        self.classes_ = self.models_[0].classes_
+        self.classes_ = np.unique(y)
         return self
 
     def predict_proba(self, x):
         rows = (lambda a, b: x.iloc[a:b]) if hasattr(x, "iloc") else (lambda a, b: x[a:b])
         out = np.zeros((len(x), len(self.classes_)))
-        for m in self.models_:
+        for xp, yp in self.parts_:
+            m = _tabpfn(self.random_state, dict(self.tabpfn_params or {})).fit(xp, yp)
             for a in range(0, len(x), PREDICT_BATCH):
                 out[a:a + PREDICT_BATCH] += m.predict_proba(rows(a, a + PREDICT_BATCH))
-        return out / len(self.models_)
+            del m
+            _free_gpu()
+        return out / len(self.parts_)
+
+
+def _free_gpu():
+    import torch
+    if torch.backends.mps.is_available():
+        torch.mps.empty_cache()
+    elif torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
 
 # ---------------------------------------------------------------- estimators
