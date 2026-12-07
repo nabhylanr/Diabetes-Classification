@@ -1,0 +1,1 @@
+{"params": {"learning_rate": 0.021839436233876287, "max_depth": 2, "n_estimators": 350, "subsample": 0.6656414542686699, "colsample_bytree": 0.46790667760482985, "min_child_weight": 3.6165257593189515, "reg_lambda": 12.494865451806252}, "n_trials": 30, "seconds": 21.1}

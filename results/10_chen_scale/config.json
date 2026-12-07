@@ -1,0 +1,36 @@
+{
+ "sizes": [
+  10000,
+  20000,
+  30000,
+  50000,
+  100000,
+  147290
+ ],
+ "chunk": 10000,
+ "test_n": 20000,
+ "dev_n": 147290,
+ "features": [
+  "age",
+  "male",
+  "height",
+  "weight",
+  "bmi",
+  "sbp",
+  "dbp",
+  "family_diabetes",
+  "smoker_now",
+  "drinker_now",
+  "total_cholesterol",
+  "triglycerides",
+  "hdl",
+  "ldl",
+  "alt",
+  "ast",
+  "bun",
+  "creatinine"
+ ],
+ "ifg_dev": 0.030389028447280874,
+ "ifg_test_sample": 0.0421,
+ "ifg_test_full": 0.04209596702973212
+}

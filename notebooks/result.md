@@ -120,7 +120,7 @@ Yang terlihat dari tabel ini:
 
 ### Hal yang perlu diperhatikan di Chen dan IPDD
 
-**Chen.** Orang yang sudah diabetes di kunjungan pertama sudah dibuang dari kohort aslinya, dan tidak ada OGTT. Karena itu hanya t3 yang bisa dibuat, yaitu IFG (FPG 6,1 sampai 6,9 mmol/L) vs normal, dari data kunjungan pertama. Jadi Chen tetap memprediksi status saat ini, sama seperti Shanghai dan NHANES, tapi yang dideteksi hanya IFG. Orang yang hanya punya toleransi glukosa terganggu (ketahuan dari 2h-PG) masuk ke kelas normal karena OGTT tidak ada. Model dijalankan di seluruh data development (sekitar 147 ribu orang), jauh di atas ukuran data yang dipakai saat pre-training TabPFN, sehingga TabPFN harus dijalankan dengan `ignore_pretraining_limits=True`. Kondisi ini berbeda dari dataset lain.
+**Chen.** Orang yang sudah diabetes di kunjungan pertama sudah dibuang dari kohort aslinya, dan tidak ada OGTT. Karena itu hanya t3 yang bisa dibuat, yaitu IFG (FPG 6,1 sampai 6,9 mmol/L) vs normal, dari data kunjungan pertama. Jadi Chen tetap memprediksi status saat ini, sama seperti Shanghai dan NHANES, tapi yang dideteksi hanya IFG. Orang yang hanya punya toleransi glukosa terganggu (ketahuan dari 2h-PG) masuk ke kelas normal karena OGTT tidak ada. Data development-nya 147.290 orang, terlalu lama untuk protokol cross-validation 5-fold × 3 dengan TabPFN (perkiraan sekitar 26 hari). Karena itu Chen diperlakukan sebagai **eksperimen skala data** dengan hold-out, bukan cross-validation (bagian 12). Angka Chen tidak bisa dibandingkan langsung dengan angka dataset lain, hanya polanya.
 
 **IPDD.** Ada tiga hal yang perlu diperhatikan:
 1. Kelasnya terbalik. Diabetes adalah kelas mayoritas (83,5%), sedangkan prediabetes hanya 40 orang. Di test set hanya ada 12 prediabetes, jadi metrik untuk kelas ini sangat tidak stabil.
@@ -140,7 +140,7 @@ Lab rutin adalah tes darah dan urin yang biasa dilakukan saat cek kesehatan, **s
 | Darah lengkap | Leukosit, eritrosit, hemoglobin, hematokrit, trombosit, neutrofil, limfosit, dan lain-lain | Sama | Tidak ada | Tidak ada |
 | Lainnya | Penanda hepatitis (HBsAg, anti-HCV) | Elektrolit (natrium, kalium, klorida, bikarbonat), kalsium, fosfor, zat besi, CPK | Tidak ada | Tidak ada |
 
-Chen dan IPDD punya panel lab yang jauh lebih sempit, kira-kira hanya lemak darah dan fungsi ginjal, ditambah ALT dan AST di Chen. Di Chen banyak nilai yang kosong di data development: AST kosong 55,6%, HDL 42,6%, LDL 42,4%, BUN 9,6%. Di IPDD tidak ada nilai kosong sama sekali.
+Chen dan IPDD punya panel lab yang jauh lebih sempit, kira-kira hanya lemak darah dan fungsi ginjal, ditambah ALT dan AST di Chen. Di Chen banyak nilai yang kosong di development set: status merokok dan minum alkohol 76,3%, AST 55,6%, HDL 42,6%, LDL 42,4%, BUN 9,6%. Kolom yang kosong lebih dari 50% dibuang saat preprocessing data latih, jadi merokok, alkohol, dan AST praktis tidak dipakai (f1 / f2 yang masuk model 8 / 15 kolom, bukan 10 / 18). Di IPDD tidak ada nilai kosong sama sekali.
 
 ### Feature setting
 
@@ -181,7 +181,7 @@ Di IPDD, HbA1c dibuang karena kelas NGR dan prediabetes ditentukan dari HbA1c. P
 
 ## 5. Alur proses
 
-1. **Split.** Shanghai dan NHANES dipisah berdasarkan waktu: data lama untuk development, data baru untuk test. Chen dipisah per lokasi pemeriksaan, dan IPDD dipisah acak 70/30. Test set dikunci dan baru dipakai di akhir.
+1. **Split.** Shanghai dan NHANES dipisah berdasarkan waktu: data lama untuk development, data baru untuk test. Chen dipisah per lokasi pemeriksaan, dan IPDD dipisah acak 70/30. Test set dikunci dan baru dipakai di akhir. Langkah 2 sampai 8 berlaku untuk dataset selain Chen; alur Chen ada di bagian 12.
 2. **Cross-validation di development set.** Stratified 5-fold, diulang 3 kali, jadi ada 15 fold.
 3. **Preprocessing per fold.** Semua langkah yang belajar dari data (membuang kolom, transformasi, imputasi nilai kosong) hanya dihitung dari training fold, supaya tidak bocor ke validation fold.
 4. **Feature setting** (f1, f2, f3).
@@ -194,7 +194,7 @@ Di IPDD, HbA1c dibuang karena kelas NGR dan prediabetes ditentukan dari HbA1c. P
 
 ## 6. Tahap 1: Feature setting (RQ1)
 
-Bagian 6 sampai 12 baru berisi hasil Shanghai dan NHANES. Hasil Chen dan IPDD ditambahkan setelah run-nya selesai.
+Bagian 6 sampai 11 baru berisi hasil Shanghai dan NHANES. Hasil Chen ada di bagian 12. Hasil IPDD belum ditulis di sini.
 
 Setelan: model default, tanpa balancing. Angka adalah macro AUROC t1 di development set.
 
@@ -408,10 +408,53 @@ Artinya sinyal prediabetes tanpa data glukosa sangat lemah, dan sebagian yang di
 
 ---
 
-## 12. Jawaban tiap RQ
+## 12. Chen: eksperimen skala data (t3, IFG vs normal)
+
+### Rancangan
+
+- **Pertanyaan:** apakah keunggulan TabPFN bertahan kalau data latih jauh lebih besar?
+- **Data latih:** satu urutan acak tetap dari 147.290 orang development, bertingkat menurut label. Ukuran 10.000 sampai 147.290 diambil dari awal urutan itu, jadi ukuran besar selalu memuat ukuran kecil (10.000 orang berisi 304 IFG, 147.290 orang berisi 4.476 IFG).
+- **Data uji:** satu sampel acak bertingkat 20.000 orang dari test set (lokasi yang tidak pernah dipakai latih), sama untuk semua model dan ukuran.
+- **Fitur:** f2 saja, jadi RQ1 tidak dijawab di Chen. Tanpa balancing (i0).
+- **TabPFN (ensemble partisi):** di atas 10.000 orang, data latih dipotong jadi blok 10.000, satu TabPFN dilatih per blok, lalu probabilitasnya dirata-rata (147.290 orang = 15 model, blok terakhir 7.290). Jadi ini **bukan** satu TabPFN yang melihat seluruh data. TabPFN memakai setelan default.
+- **LR, RF, XGBoost:** di-tune seperti di dataset lain (Optuna 30 trial, inner 3-fold, log loss), hanya dari data latih tiap ukuran.
+- **Uji statistik:** DeLong pada orang yang sama, dengan koreksi Holm atas enam ukuran untuk tiap pembanding.
+
+### AUROC di 20.000 orang uji
+
+| Orang latih | LR | RF | XGBoost | TabPFN (ensemble partisi) |
+|---|---|---|---|---|
+| 10.000 | **0,811** | 0,800 | 0,796 | 0,806 |
+| 20.000 | **0,811** | 0,804 | 0,807 | **0,811** |
+| 30.000 | 0,812 | 0,805 | 0,809 | **0,813** |
+| 50.000 | 0,812 | 0,807 | 0,807 | **0,815** |
+| 100.000 | 0,812 | 0,810 | 0,809 | **0,816** |
+| 147.290 | 0,813 | 0,812 | 0,811 | **0,816** |
+
+95% CI bootstrap TabPFN di 147.290 orang: 0,803 sampai 0,829. AUPRC di ukuran itu: TabPFN 0,162, LR 0,154, RF 0,153, XGBoost 0,154 (prevalensi IFG 4,2%).
+
+**Yang terlihat:**
+- **TabPFN setara dengan LR.** Selisihnya -0,005 sampai +0,004 dan tidak signifikan di semua ukuran (p Holm di atas 0,2).
+- **TabPFN sedikit di atas RF dan XGBoost**, selisih 0,004 sampai 0,010. Signifikan di semua ukuran, tapi secara praktis kecil.
+- **Tambahan data hanya sedikit membantu.** Dari 10.000 ke 147.290 orang, TabPFN naik 0,011, RF 0,012, XGBoost 0,015, dan LR 0,003.
+- **Pemecahan blok tidak merugikan di 20.000 orang:** ensemble dua blok 0,8107, satu TabPFN utuh 0,8101 (p = 0,23). Hanya diuji di ukuran itu.
+- **Tuning pembanding penting.** Dengan setelan default, RF di 147.290 orang hanya 0,787 dan XGBoost 0,773, sehingga keunggulan TabPFN tampak 0,03 sampai 0,04. Setelah di-tune, selisih itu tinggal sekitar 0,005.
+
+### Keterbatasan
+
+- Hold-out satu kali: tidak ada variasi antar fold, dan CI hanya menggambarkan ketidakpastian data uji.
+- TabPFN hanya dinilai di sampel 20.000. Di seluruh 64.543 orang test, AUROC pembanding sekitar 0,008 sampai 0,011 lebih rendah (LR 0,805, RF 0,801, XGBoost 0,802 di 147.290 orang).
+- Hanya metrik peringkat dan probabilitas (AUROC, AUPRC, Brier, log loss). F1 dan threshold tidak dihitung.
+- IFG hanya dari FPG, tanpa OGTT.
+
+Kode: `src/chen_scale.py`. Angka lengkap: `results/10_chen_scale/metrics.csv` dan `delong.csv`.
+
+---
+
+## 13. Jawaban tiap RQ
 
 | RQ | Jawaban |
 |---|---|
 | **RQ1**: pengaruh jenis data | Data lab rutin (f2) membantu sedikit tapi konsisten. Tes glikemik (f3) membantu paling banyak, tapi tidak lagi bebas glukosa. Pola ini sama di semua model dan kedua dataset. |
-| **RQ2**: TabPFN vs model lain | TabPFN terbaik di development. Di test, unggul di NHANES tapi setara di Shanghai. LR adalah baseline kuat yang tidak pernah dikalahkan RF dan XGBoost. TabPFN tidak butuh tuning maupun balancing. |
-| **RQ3**: pengaruh jumlah data | TabPFN paling berguna saat data sedikit. TabPFN dengan 500 orang setara LR dengan 2.000 orang, di kedua dataset. |
+| **RQ2**: TabPFN vs model lain | TabPFN terbaik di development. Di test, unggul di NHANES tapi setara di Shanghai. LR adalah baseline kuat yang tidak pernah dikalahkan RF dan XGBoost. TabPFN tidak butuh tuning maupun balancing. Di Chen (hold-out), TabPFN setara dengan LR dan sedikit di atas RF dan XGBoost. |
+| **RQ3**: pengaruh jumlah data | TabPFN paling berguna saat data sedikit. TabPFN dengan 500 orang setara LR dengan 2.000 orang, di Shanghai dan NHANES. Di Chen, pada 10.000 sampai 147.290 orang, TabPFN dan LR tetap berselisih paling banyak 0,005. |

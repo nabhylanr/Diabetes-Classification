@@ -197,12 +197,14 @@ def fit_pipeline(pipe, model, imbalance, x, y):
     return pipe.fit(x, y)
 
 
-PREDICT_BATCH = 5000                    # tabpfn: larger inputs are predicted in batches to fit in gpu memory
+PREDICT_BATCH_FROM = 5000               # tabpfn: inputs above this size are predicted in batches (only Chen); the
+PREDICT_BATCH = 1000                    # main data and NHANES stay below it and are predicted exactly as before.
+                                        # A batch of 5000 filled a 16 GB gpu and spilled to shared memory (about 3x slower)
 
 
 def predict(pipe, task, x):
     if isinstance(pipe.steps[-1][1], BaseEstimator) and type(pipe.steps[-1][1]).__name__ == "TabPFNClassifier" \
-            and len(x) > PREDICT_BATCH:
+            and len(x) > PREDICT_BATCH_FROM:
         # each test row attends only to the training rows, so batching does not change the predictions
         p = np.vstack([pipe.predict_proba(x.iloc[i:i + PREDICT_BATCH]) for i in range(0, len(x), PREDICT_BATCH)])
     else:

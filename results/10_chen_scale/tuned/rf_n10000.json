@@ -1,0 +1,1 @@
+{"params": {"n_estimators": 250, "max_depth": 8, "min_samples_leaf": 48, "max_features": 0.575351103208823}, "n_trials": 30, "seconds": 199.0}
