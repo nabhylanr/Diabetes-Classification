@@ -120,6 +120,56 @@ def tabpfn_device():
     return "mps" if torch.backends.mps.is_available() else "cpu"
 
 
+# None = one TabPFN on the whole training data (main data, NHANES, IPDD). A number = TabPFNPartitionEnsemble with at
+# most that many training rows per member; set by the notebook of a dataset too large for gpu memory (Chen).
+TABPFN_MAX_CONTEXT = None
+
+
+def _tabpfn(seed, params):
+    from tabpfn import TabPFNClassifier
+    from tabpfn.constants import ModelVersion
+    return TabPFNClassifier.create_default_for_version(
+        ModelVersion(TABPFN_VERSION), random_state=seed, device=tabpfn_device(), ignore_pretraining_limits=True,
+        **params)
+
+
+class TabPFNPartitionEnsemble(ClassifierMixin, BaseEstimator):
+    """TabPFN for training sets that do not fit in gpu memory as one context.
+
+    The training rows are split into k = ceil(n / max_context) disjoint, label-stratified parts; one TabPFN is fitted
+    on each part and the predicted probabilities are averaged. Every training row is used exactly once. With
+    n <= max_context it is a single TabPFN on all rows. Predictions are made in batches of PREDICT_BATCH rows.
+    """
+
+    def __init__(self, max_context=10_000, random_state=0, tabpfn_params=None):
+        self.max_context = max_context
+        self.random_state = random_state
+        self.tabpfn_params = tabpfn_params
+
+    def fit(self, x, y):
+        y = np.asarray(y)
+        n = len(y)
+        k = int(np.ceil(n / self.max_context))
+        if k <= 1:
+            parts = [np.arange(n)]
+        else:
+            cv = StratifiedKFold(k, shuffle=True, random_state=self.random_state)
+            parts = [part for _, part in cv.split(np.zeros(n), y)]
+        rows = (lambda i: x.iloc[i]) if hasattr(x, "iloc") else (lambda i: x[i])
+        self.models_ = [_tabpfn(self.random_state, dict(self.tabpfn_params or {})).fit(rows(p), y[p]) for p in parts]
+        self.part_sizes_ = [len(p) for p in parts]
+        self.classes_ = self.models_[0].classes_
+        return self
+
+    def predict_proba(self, x):
+        rows = (lambda a, b: x.iloc[a:b]) if hasattr(x, "iloc") else (lambda a, b: x[a:b])
+        out = np.zeros((len(x), len(self.classes_)))
+        for m in self.models_:
+            for a in range(0, len(x), PREDICT_BATCH):
+                out[a:a + PREDICT_BATCH] += m.predict_proba(rows(a, a + PREDICT_BATCH))
+        return out / len(self.models_)
+
+
 # ---------------------------------------------------------------- estimators
 def default_params(model):
     return {"lr": {"C": 1.0, "penalty": "l2"}, "rf": {"n_estimators": 500}, "xgb": {}, "tabpfn": {}, "cdrs": {}}[model]
@@ -165,11 +215,9 @@ def make_model(model, imbalance, params, seed):
     if model == "xgb":
         return XGBClassifier(n_jobs=1, random_state=seed, tree_method="hist", verbosity=0, **params)
     if model == "tabpfn":
-        from tabpfn import TabPFNClassifier
-        from tabpfn.constants import ModelVersion
-        return TabPFNClassifier.create_default_for_version(
-            ModelVersion(TABPFN_VERSION), random_state=seed, device=tabpfn_device(), ignore_pretraining_limits=True,
-            **params)
+        if TABPFN_MAX_CONTEXT is not None:
+            return TabPFNPartitionEnsemble(TABPFN_MAX_CONTEXT, seed, params)
+        return _tabpfn(seed, params)
     if model == "cdrs":
         return CDRS()
     raise ValueError(model)
