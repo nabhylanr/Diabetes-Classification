@@ -4,14 +4,23 @@ Source: "Data from: Association of body mass index and age with incident diabete
 population-based cohort study", https://doi.org/10.5061/dryad.ft8750v (CC0). 211,833 adults from 32 sites in 11 Chinese
 cities, health checks 2010 to 2016, free of diabetes at baseline.
 
-Task: people with diabetes were excluded at baseline (every baseline FPG is below 7.0 mmol/l), and there is no OGTT, so
-only t3 can be built: impaired fasting glucose (WHO 1999, FPG 6.1 to 6.9) vs normal fasting glucose. t1 and t2 do not
-exist here. Columns get the same groups as the main dataset:
+Tasks: people with diabetes were excluded at baseline (every baseline FPG is below 7.0 mmol/l) and there is no OGTT.
+t3 is impaired fasting glucose at baseline (WHO 1999, FPG 6.1 to 6.9) vs normal fasting glucose. t1 and t2 are forced
+from the follow-up, so they predict future diabetes and are not the same question as in the other datasets:
+
+    y3 / t1  0 = normal fasting glucose at baseline and no diabetes during follow-up
+             1 = IFG at baseline and no diabetes during follow-up
+             2 = diabetes during follow-up (FPG >= 7.0 or self-report, any time, follow-up 2 to 7.6 years)
+    t2       diabetes during follow-up vs not
+    t3       IFG at baseline vs normal, whatever happens later (unchanged)
+
+People with a short follow-up count as "no diabetes" when no diagnosis was seen. The follow-up columns only build the
+labels and are never features. Columns get the same groups as the main dataset:
 
     A  non-lab: age, sex, height, weight, BMI, blood pressure, family history of diabetes, smoking, drinking
     B  routine labs without glucose: lipids, ALT, AST, BUN, creatinine
     C  none (no HbA1c or insulin), so f3 does not exist
-    D  never used: baseline FPG (label input) and every follow-up outcome (see FORBIDDEN)
+    D  never used as features: baseline FPG and every follow-up outcome (see FORBIDDEN); they only build labels
 
 Split: by site. Sites with code >= 8 (about 30% of people) are the locked test block, the rest is development. The
 rule uses only the site codes, not the outcome. Both blocks are used in full (DEV_N = None). Setting DEV_N to a number
@@ -32,8 +41,9 @@ SETTINGS_PATH = D.PROCESSED / "chen_feature_settings.json"
 TEST_SITES_FROM = 8                    # site code >= 8 -> test block
 DEV_N = None                           # None = whole development block; a number = stratified subsample
 SEED = 42
-TASKS = ["t3"]
-TASK_NAMES = {"t3": "IFG vs normal fasting glucose"}
+TASKS = ["t1", "t2", "t3"]
+TASK_NAMES = {"t1": "three-class (normal / IFG / diabetes during follow-up)",
+              "t2": "diabetes during follow-up vs not", "t3": "IFG vs normal fasting glucose (baseline)"}
 
 # (feature, source column, group, description)
 COLUMNS = [
@@ -91,11 +101,17 @@ def prepare(raw: pd.DataFrame):
 
     if (x["fpg"] >= 7.0).any():
         raise ValueError("baseline FPG >= 7.0 found; the source should exclude diabetes at baseline")
-    x["y3"] = D.who1999_label(x["fpg"], np.nan, 0)            # 0 = normal fasting glucose, 1 = IFG
-    x["t3"] = (x["y3"] >= 1).astype(int)
-    counts = x["y3"].value_counts().sort_index()
-    notes.append(f"label (WHO 1999 fasting glucose only): normal {counts.get(0, 0)}, IFG {counts.get(1, 0)}")
-    return x[META + ["y3", "t3"] + [c[0] for c in COLUMNS]], notes
+    ifg = D.who1999_label(x["fpg"], np.nan, 0)                 # 0 = normal fasting glucose, 1 = IFG (baseline)
+    dm_later = raw["censor of diabetes at followup(1, Yes; 0, No)"].eq(1).to_numpy()
+    x["y3"] = np.where(dm_later, 2, ifg)
+    x["t1"] = x["y3"]
+    x["t2"] = dm_later.astype(int)
+    x["t3"] = (ifg >= 1).astype(int)
+    notes.append(f"t3 (WHO 1999 fasting glucose only, baseline): normal {(x['t3'] == 0).sum()}, IFG {x['t3'].sum()}")
+    c = x["y3"].value_counts().sort_index()
+    notes.append(f"t1 (follow-up): normal and no diabetes {c.get(0, 0)}, IFG and no diabetes {c.get(1, 0)}, "
+                 f"diabetes during follow-up {c.get(2, 0)}")
+    return x[META + ["y3", "t1", "t2", "t3"] + [c[0] for c in COLUMNS]], notes
 
 
 def site_split(data: pd.DataFrame) -> pd.Series:
@@ -139,7 +155,7 @@ def build(save=True):
     data.insert(len(META) + 1, "in_dev_sample", subsample_dev(data, n=DEV_N))
     for s in ["dev", "test"]:
         d = data[data["split"] == s]
-        notes.append(f"{s}: {len(d)} people, sites {sorted(int(s) for s in d['site'].unique())}, IFG {d['t3'].mean():.1%}")
+        notes.append(f"{s}: {len(d)} people, sites {sorted(int(s) for s in d['site'].unique())}, IFG {d['t3'].mean():.1%}, diabetes later {d['t2'].mean():.1%}")
     kept = data[data["in_dev_sample"]]
     how = "whole development block" if DEV_N is None else "stratified subsample on label and site"
     notes.append(f"development used for modelling: {len(kept)} people ({how}), IFG {kept['t3'].mean():.1%}")
