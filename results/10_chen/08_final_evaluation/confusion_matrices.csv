@@ -1,9 +1,22 @@
-,pred negative,pred positive,run_id
-true negative,0.962,0.038,t3__f2__lr__i0__tuned
-true positive,0.798,0.202,t3__f2__lr__i0__tuned
-true negative,0.965,0.035,t3__f2__rf__i0__tuned
-true positive,0.81,0.19,t3__f2__rf__i0__tuned
-true negative,0.957,0.043,t3__f2__tabpfn__i0__default
-true positive,0.768,0.232,t3__f2__tabpfn__i0__default
-true negative,0.967,0.033,t3__f2__xgb__i0__tuned
-true positive,0.823,0.177,t3__f2__xgb__i0__tuned
+,pred NGR,pred Prediabetes,pred DM,run_id,pred negative,pred positive
+true NGR,0.941,0.025,0.033,t1__f2__lr__i0__tuned,,
+true Prediabetes,0.736,0.116,0.148,t1__f2__lr__i0__tuned,,
+true DM,0.644,0.119,0.237,t1__f2__lr__i0__tuned,,
+true NGR,0.91,0.031,0.059,t1__f2__rf__i3__tuned,,
+true Prediabetes,0.682,0.106,0.212,t1__f2__rf__i3__tuned,,
+true DM,0.587,0.1,0.313,t1__f2__rf__i3__tuned,,
+true NGR,0.964,0.014,0.021,t1__f2__xgb__i0__tuned,,
+true Prediabetes,0.828,0.075,0.098,t1__f2__xgb__i0__tuned,,
+true DM,0.742,0.074,0.183,t1__f2__xgb__i0__tuned,,
+true negative,,,,t2__f2__lr__i0__tuned,0.958,0.042
+true positive,,,,t2__f2__lr__i0__tuned,0.743,0.257
+true negative,,,,t2__f2__rf__i0__tuned,0.961,0.039
+true positive,,,,t2__f2__rf__i0__tuned,0.742,0.258
+true negative,,,,t2__f2__xgb__i0__tuned,0.974,0.026
+true positive,,,,t2__f2__xgb__i0__tuned,0.802,0.198
+true negative,,,,t3__f2__lr__i0__tuned,0.962,0.038
+true positive,,,,t3__f2__lr__i0__tuned,0.798,0.202
+true negative,,,,t3__f2__rf__i0__tuned,0.964,0.036
+true positive,,,,t3__f2__rf__i0__tuned,0.814,0.186
+true negative,,,,t3__f2__xgb__i0__tuned,0.956,0.044
+true positive,,,,t3__f2__xgb__i0__tuned,0.774,0.226

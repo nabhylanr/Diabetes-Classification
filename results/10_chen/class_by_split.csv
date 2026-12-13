@@ -1,4 +1,4 @@
-block,NGR,Prediabetes,All
-development,142814,4476,147290
-test,61826,2717,64543
-All,204640,7193,211833
+block,IFG,diabetes later,normal,All
+development,3116,3149,141025,147290
+test,2141,1025,61377,64543
+All,5257,4174,202402,211833

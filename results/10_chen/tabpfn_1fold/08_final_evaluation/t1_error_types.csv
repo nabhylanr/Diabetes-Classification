@@ -1,0 +1,2 @@
+features,model,correct_%,neighbouring_error_%,skipped_class_error_%
+f2,tabpfn,89.82538772601212,5.707822691848845,4.4667895821390395

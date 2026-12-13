@@ -1,0 +1,3 @@
+present: ['Age', 'male', 'BMI', 'Bpsys', 'DMfamilyHistory']
+missing: ['waist1']
+maximum points: 41 of 51

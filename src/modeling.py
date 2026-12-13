@@ -71,17 +71,39 @@ _load_dotenv()
 
 
 # ---------------------------------------------------------------- clinical score
+CDRS_MAX_POINTS = {"Age": 18, "male": 2, "BMI": 5, "waist1": 10, "Bpsys": 10, "DMfamilyHistory": 6}   # sums to 51
+
+
+def cdrs_max(columns) -> int:
+    """Largest score reachable with the components that exist in `columns` (51 when all six are present)."""
+    return sum(v for k, v in CDRS_MAX_POINTS.items() if k in columns)
+
+
 def cdrs_points(x: pd.DataFrame) -> np.ndarray:
-    """Chinese Diabetes Risk Score (Zhou et al., 2013). Range 0 to 51, cut-off 25."""
-    age = pd.cut(x["Age"], [-np.inf, 25, 35, 40, 45, 50, 55, 60, 65, np.inf], right=False,
-                 labels=[0, 4, 8, 11, 12, 13, 15, 16, 18]).astype(float)
-    bmi = pd.cut(x["BMI"], [-np.inf, 22, 24, 30, np.inf], right=False, labels=[0, 1, 3, 5]).astype(float)
-    waist_m = pd.cut(x["waist1"], [-np.inf, 75, 80, 85, 90, 95, np.inf], right=False, labels=[0, 3, 5, 7, 8, 10]).astype(float)
-    waist_f = pd.cut(x["waist1"], [-np.inf, 70, 75, 80, 85, 90, np.inf], right=False, labels=[0, 3, 5, 7, 8, 10]).astype(float)
-    waist = np.where(x["male"] == 1, waist_m, waist_f)
-    sbp = pd.cut(x["Bpsys"], [-np.inf, 110, 120, 130, 140, 150, 160, np.inf], right=False,
-                 labels=[0, 1, 3, 6, 7, 8, 10]).astype(float)
-    return (age + 2 * x["male"] + bmi + waist + sbp + 6 * x["DMfamilyHistory"]).to_numpy()
+    """Chinese Diabetes Risk Score (Zhou et al., 2013). Range 0 to 51, cut-off 25.
+
+    A component whose column is absent from `x` adds no points (partial score, used where a dataset lacks e.g.
+    waist circumference). With all six columns present the result is the published score.
+    """
+    pts = np.zeros(len(x))
+    if "Age" in x:
+        pts += pd.cut(x["Age"], [-np.inf, 25, 35, 40, 45, 50, 55, 60, 65, np.inf], right=False,
+                      labels=[0, 4, 8, 11, 12, 13, 15, 16, 18]).astype(float).to_numpy()
+    if "male" in x:
+        pts += 2 * x["male"].to_numpy()
+    if "BMI" in x:
+        pts += pd.cut(x["BMI"], [-np.inf, 22, 24, 30, np.inf], right=False, labels=[0, 1, 3, 5]).astype(float).to_numpy()
+    if "waist1" in x:
+        male = x["male"].to_numpy() == 1 if "male" in x else np.zeros(len(x), bool)
+        waist_m = pd.cut(x["waist1"], [-np.inf, 75, 80, 85, 90, 95, np.inf], right=False, labels=[0, 3, 5, 7, 8, 10]).astype(float)
+        waist_f = pd.cut(x["waist1"], [-np.inf, 70, 75, 80, 85, 90, np.inf], right=False, labels=[0, 3, 5, 7, 8, 10]).astype(float)
+        pts += np.where(male, waist_m, waist_f)
+    if "Bpsys" in x:
+        pts += pd.cut(x["Bpsys"], [-np.inf, 110, 120, 130, 140, 150, 160, np.inf], right=False,
+                      labels=[0, 1, 3, 6, 7, 8, 10]).astype(float).to_numpy()
+    if "DMfamilyHistory" in x:
+        pts += 6 * x["DMfamilyHistory"].to_numpy()
+    return pts
 
 
 class CDRS(ClassifierMixin, BaseEstimator):
@@ -89,11 +111,12 @@ class CDRS(ClassifierMixin, BaseEstimator):
 
     def fit(self, x, y):
         self.median_ = x.median()
+        self.max_points_ = cdrs_max(x.columns)
         self.classes_ = np.unique(y)
         return self
 
     def predict_proba(self, x):
-        p = cdrs_points(x.fillna(self.median_)) / 51
+        p = cdrs_points(x.fillna(self.median_)) / self.max_points_
         return np.column_stack([1 - p, p])
 
 

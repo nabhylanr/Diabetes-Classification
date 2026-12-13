@@ -1,0 +1,4 @@
+run_id,params,rule_tuned
+t1__f2__tabpfn__i0__default,{},"{""weights"": [1.0, 13.45434264405944, 11.313708498984766]}"
+t2__f2__tabpfn__i0__default,{},"{""threshold"": 0.10200848078355196}"
+t3__f2__tabpfn__i0__default,{},"{""threshold"": 0.10944413644447928}"
