@@ -1,83 +1,83 @@
-analysis,dataset,task,model,imbalance,config,class,statistic,estimate,ci_low,ci_high,shifted_by_design
-post hoc,Shanghai,t1,lr,i0,final (planned),ngr,cal_slope,0.7297707801202348,0.5926151239868637,0.8845871862700101,
-post hoc,Shanghai,t1,lr,i0,final (planned),ngr,cal_intercept,0.24102718788849928,0.11304770759790271,0.3716815354831729,
-post hoc,Shanghai,t1,lr,i0,final (planned),pre,cal_slope,0.5799445670640836,0.37831312465127426,0.8015160611901286,
-post hoc,Shanghai,t1,lr,i0,final (planned),pre,cal_intercept,-0.22961669138954832,-0.3779813938962325,-0.09494973017271738,
-post hoc,Shanghai,t1,lr,i0,final (planned),dm,cal_slope,0.9850190427427723,0.8071992517854562,1.1891971178258145,
-post hoc,Shanghai,t1,lr,i0,final (planned),dm,cal_intercept,-0.13450295850222196,-0.3959553626532878,0.10191707354126979,
-post hoc,Shanghai,t1,rf,i1,final (planned),ngr,cal_slope,0.954311188790185,0.7632358181462268,1.170634583670266,random oversampling
-post hoc,Shanghai,t1,rf,i1,final (planned),ngr,cal_intercept,0.7085870302172537,0.5889268409967071,0.8406695602247737,random oversampling
-post hoc,Shanghai,t1,rf,i1,final (planned),pre,cal_slope,0.8479836379021023,0.5659330913409687,1.154253651629237,random oversampling
-post hoc,Shanghai,t1,rf,i1,final (planned),pre,cal_intercept,-0.6242018997005611,-0.7646457988515086,-0.49344392390709985,random oversampling
-post hoc,Shanghai,t1,rf,i1,final (planned),dm,cal_slope,1.138389057867337,0.8575270597247036,1.4757080443073607,random oversampling
-post hoc,Shanghai,t1,rf,i1,final (planned),dm,cal_intercept,-0.5771477075415494,-0.8332086994236094,-0.3517133254067464,random oversampling
-post hoc,Shanghai,t1,tabpfn,i0,final (planned),ngr,cal_slope,0.6832362084370768,0.5617191753606627,0.8222485640915658,
-post hoc,Shanghai,t1,tabpfn,i0,final (planned),ngr,cal_intercept,0.2723908205106489,0.13638094504758436,0.4088198779657606,
-post hoc,Shanghai,t1,tabpfn,i0,final (planned),pre,cal_slope,0.62258970055569,0.4367154037902762,0.8391895462747461,
-post hoc,Shanghai,t1,tabpfn,i0,final (planned),pre,cal_intercept,-0.21975776194924004,-0.36419740900133224,-0.08367086739694873,
-post hoc,Shanghai,t1,tabpfn,i0,final (planned),dm,cal_slope,0.7864498546380895,0.6102802245173805,0.9923353830480179,
-post hoc,Shanghai,t1,tabpfn,i0,final (planned),dm,cal_intercept,-0.2739131916935193,-0.5456318486857316,-0.027773365351689658,
-post hoc,Shanghai,t1,xgb,i0,final (planned),ngr,cal_slope,0.6873666348817572,0.5588298101534669,0.8309863617453206,
-post hoc,Shanghai,t1,xgb,i0,final (planned),ngr,cal_intercept,0.27307689627962256,0.1421371804439765,0.40546513960659575,
-post hoc,Shanghai,t1,xgb,i0,final (planned),pre,cal_slope,0.5391578018483368,0.3548837628624329,0.7430470746977137,
-post hoc,Shanghai,t1,xgb,i0,final (planned),pre,cal_intercept,-0.23844107663183256,-0.3892110730981408,-0.09668295979240742,
-post hoc,Shanghai,t1,xgb,i0,final (planned),dm,cal_slope,0.9655596581936018,0.7762056778282547,1.1811933412962965,
-post hoc,Shanghai,t1,xgb,i0,final (planned),dm,cal_intercept,-0.2282271455680057,-0.4915271057219879,0.005597262389809189,
-post hoc,Shanghai,t2,lr,i0,final (planned),dm,cal_slope,0.9196136324812699,0.7601919065368995,1.107515662368244,
-post hoc,Shanghai,t2,lr,i0,final (planned),dm,cal_intercept,-0.1898732726058494,-0.4554786001277867,0.050571429636206,
-post hoc,Shanghai,t2,rf,i0,final (planned),dm,cal_slope,0.9200969480945334,0.6707436828424216,1.201355368968713,
-post hoc,Shanghai,t2,rf,i0,final (planned),dm,cal_intercept,-0.38335467472866286,-0.6369274245896148,-0.15517387303245622,
-post hoc,Shanghai,t2,tabpfn,i0,final (planned),dm,cal_slope,0.803282429732925,0.6372261289904563,0.9931873963018436,
-post hoc,Shanghai,t2,tabpfn,i0,final (planned),dm,cal_intercept,-0.33723897408427433,-0.6048062406979509,-0.08638592147015724,
-post hoc,Shanghai,t2,xgb,i1,final (planned),dm,cal_slope,0.5263632438163015,0.40547234684593386,0.6609440228344964,random oversampling
-post hoc,Shanghai,t2,xgb,i1,final (planned),dm,cal_intercept,-0.31890020440053857,-0.6496088331786782,-0.016838955729874608,random oversampling
-post hoc,NHANES,t1,lr,i3,final (planned),ngr,cal_slope,0.7503211713956986,0.6955434501203781,0.8156330622871845,class weights
-post hoc,NHANES,t1,lr,i3,final (planned),ngr,cal_intercept,1.4441279919449672,1.3556513820789278,1.547026182788086,class weights
-post hoc,NHANES,t1,lr,i3,final (planned),pre,cal_slope,0.987517696785358,0.8677384648356522,1.1322209361596811,class weights
-post hoc,NHANES,t1,lr,i3,final (planned),pre,cal_intercept,-0.4680096224358539,-0.5526803172935237,-0.3931773088045713,class weights
-post hoc,NHANES,t1,lr,i3,final (planned),dm,cal_slope,0.8900326173458303,0.7842355725799258,1.0195368397792213,class weights
-post hoc,NHANES,t1,lr,i3,final (planned),dm,cal_intercept,-1.5362574886593061,-1.6623431225233172,-1.411977496226864,class weights
-post hoc,NHANES,t1,rf,i3,final (planned),ngr,cal_slope,1.0390411300495561,0.9551860610399522,1.1389867802659601,class weights
-post hoc,NHANES,t1,rf,i3,final (planned),ngr,cal_intercept,0.7198092966917862,0.6433554752553201,0.8001206731208027,class weights
-post hoc,NHANES,t1,rf,i3,final (planned),pre,cal_slope,1.1178000954417397,0.9717545335675836,1.2908883241773326,class weights
-post hoc,NHANES,t1,rf,i3,final (planned),pre,cal_intercept,-0.43870890604441753,-0.5249379611710486,-0.365105325929151,class weights
-post hoc,NHANES,t1,rf,i3,final (planned),dm,cal_slope,1.0809305259872446,0.9417591758766235,1.2372535520062566,class weights
-post hoc,NHANES,t1,rf,i3,final (planned),dm,cal_intercept,-0.6833006141858642,-0.8092540805048627,-0.5713378994936181,class weights
-post hoc,NHANES,t1,tabpfn,i0,final (planned),ngr,cal_slope,0.8791505632976542,0.8157316960673618,0.9535188237522586,
-post hoc,NHANES,t1,tabpfn,i0,final (planned),ngr,cal_intercept,-0.02395951855100481,-0.10571915079715155,0.06915582799035411,
-post hoc,NHANES,t1,tabpfn,i0,final (planned),pre,cal_slope,0.9168432360367433,0.8231233903722257,1.023584177516452,
-post hoc,NHANES,t1,tabpfn,i0,final (planned),pre,cal_intercept,0.0704985914712578,-0.01763101816852749,0.14823308723732645,
-post hoc,NHANES,t1,tabpfn,i0,final (planned),dm,cal_slope,0.8226438670755996,0.7268869050886563,0.9377341162513151,
-post hoc,NHANES,t1,tabpfn,i0,final (planned),dm,cal_intercept,-0.11706227330026689,-0.24738490525528192,0.011730390777524512,
-post hoc,NHANES,t1,xgb,i3,final (planned),ngr,cal_slope,0.728212956350737,0.673483470545347,0.790764155166912,class weights
-post hoc,NHANES,t1,xgb,i3,final (planned),ngr,cal_intercept,0.4192806970616977,0.3254945231406018,0.5192009417284411,class weights
-post hoc,NHANES,t1,xgb,i3,final (planned),pre,cal_slope,0.6848432582013773,0.6094526847035309,0.7655446602264989,class weights
-post hoc,NHANES,t1,xgb,i3,final (planned),pre,cal_intercept,-0.26985142146644847,-0.3645348748502774,-0.18748615767062568,class weights
-post hoc,NHANES,t1,xgb,i3,final (planned),dm,cal_slope,0.7231823544690704,0.6398513378621058,0.8105616036882002,class weights
-post hoc,NHANES,t1,xgb,i3,final (planned),dm,cal_intercept,-0.3426501258152337,-0.4768812421803234,-0.2142511819900467,class weights
-post hoc,NHANES,t2,lr,i0,final (planned),dm,cal_slope,0.8172843499838045,0.7255595310978719,0.9277033840550477,
-post hoc,NHANES,t2,lr,i0,final (planned),dm,cal_intercept,-0.09596142201173619,-0.22661612652755606,0.03720483767720622,
-post hoc,NHANES,t2,rf,i0,final (planned),dm,cal_slope,0.8448873884445725,0.7240096550964964,0.9911696020002553,
-post hoc,NHANES,t2,rf,i0,final (planned),dm,cal_intercept,-0.1318416269479621,-0.2568508933891343,-0.0121106578938411,
-post hoc,NHANES,t2,tabpfn,i0,final (planned),dm,cal_slope,0.8060096144882304,0.710616807848179,0.9149495516791896,
-post hoc,NHANES,t2,tabpfn,i0,final (planned),dm,cal_intercept,-0.09181460905227633,-0.22204460541997226,0.03581609826966715,
-post hoc,NHANES,t2,xgb,i0,final (planned),dm,cal_slope,0.9011911760863839,0.8028649017786801,1.0081976124759644,
-post hoc,NHANES,t2,xgb,i0,final (planned),dm,cal_intercept,-0.0055969356565543065,-0.1304308436274258,0.11791566770397367,
-post hoc,NHANES,t1,lr,i0,i0 (post hoc),ngr,cal_slope,0.8491427055851768,0.7857489691893258,0.9203431517394262,
-post hoc,NHANES,t1,lr,i0,i0 (post hoc),ngr,cal_intercept,-0.023178528180404737,-0.10479552484892243,0.07097146545535729,
-post hoc,NHANES,t1,lr,i0,i0 (post hoc),pre,cal_slope,0.8432212537971143,0.7609073658009147,0.9340454336955625,
-post hoc,NHANES,t1,lr,i0,i0 (post hoc),pre,cal_intercept,0.05208532984480043,-0.03882703806419187,0.13167602564934106,
-post hoc,NHANES,t1,lr,i0,i0 (post hoc),dm,cal_slope,0.8359373199723003,0.7388680189023664,0.9542681657955114,
-post hoc,NHANES,t1,lr,i0,i0 (post hoc),dm,cal_intercept,-0.07179109955668234,-0.19980189982658123,0.05803034756060481,
-post hoc,NHANES,t1,rf,i0,i0 (post hoc),ngr,cal_slope,0.9815823092430634,0.9021970464890019,1.075049662906008,
-post hoc,NHANES,t1,rf,i0,i0 (post hoc),ngr,cal_intercept,-0.050949571075104276,-0.12995400049371625,0.033610632056564255,
-post hoc,NHANES,t1,rf,i0,i0 (post hoc),pre,cal_slope,0.9087485532080702,0.8057469332595922,1.0268103979869827,
-post hoc,NHANES,t1,rf,i0,i0 (post hoc),pre,cal_intercept,0.08595990926204129,-0.0020007181962488495,0.1632681632839256,
-post hoc,NHANES,t1,rf,i0,i0 (post hoc),dm,cal_slope,1.0883381032458166,0.9346189890447272,1.2631944688181154,
-post hoc,NHANES,t1,rf,i0,i0 (post hoc),dm,cal_intercept,-0.07361619465396206,-0.19599051498451048,0.03805099039885471,
-post hoc,NHANES,t1,xgb,i0,i0 (post hoc),ngr,cal_slope,0.8711152957323621,0.8080378970097851,0.9438315391904633,
-post hoc,NHANES,t1,xgb,i0,i0 (post hoc),ngr,cal_intercept,-0.08275991640572429,-0.16651200980734066,0.0069102425867155195,
-post hoc,NHANES,t1,xgb,i0,i0 (post hoc),pre,cal_slope,0.8174057030539805,0.7328748534590609,0.910222931894065,
-post hoc,NHANES,t1,xgb,i0,i0 (post hoc),pre,cal_intercept,0.1001141635026297,0.009857123952843536,0.17844956335991274,
-post hoc,NHANES,t1,xgb,i0,i0 (post hoc),dm,cal_slope,0.8595680540958915,0.7612595107301598,0.9693552491921745,
-post hoc,NHANES,t1,xgb,i0,i0 (post hoc),dm,cal_intercept,-0.03481627335321126,-0.16368954284113554,0.08953021470757382,
+analysis,dataset,task,model,imbalance,config,class,statistic,estimate,ci_low,ci_high,shifted_by_design,ci_excludes_ideal,reading
+post hoc,Shanghai,t1,lr,i0,final (planned),ngr,cal_slope,0.7297707801202348,0.5926151239868637,0.8845871862700101,,True,predictions too extreme (ci excludes 1)
+post hoc,Shanghai,t1,lr,i0,final (planned),ngr,cal_intercept,0.24102718788849928,0.11304770759790271,0.3716815354831729,,True,underestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,lr,i0,final (planned),pre,cal_slope,0.5799445670640836,0.37831312465127426,0.8015160611901286,,True,predictions too extreme (ci excludes 1)
+post hoc,Shanghai,t1,lr,i0,final (planned),pre,cal_intercept,-0.22961669138954832,-0.3779813938962325,-0.09494973017271738,,True,overestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,lr,i0,final (planned),dm,cal_slope,0.9850190427427723,0.8071992517854562,1.1891971178258145,,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t1,lr,i0,final (planned),dm,cal_intercept,-0.13450295850222196,-0.3959553626532878,0.10191707354126979,,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t1,rf,i1,final (planned),ngr,cal_slope,0.954311188790185,0.7632358181462268,1.170634583670266,random oversampling,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t1,rf,i1,final (planned),ngr,cal_intercept,0.7085870302172537,0.5889268409967071,0.8406695602247737,random oversampling,True,underestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,rf,i1,final (planned),pre,cal_slope,0.8479836379021023,0.5659330913409687,1.154253651629237,random oversampling,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t1,rf,i1,final (planned),pre,cal_intercept,-0.6242018997005611,-0.7646457988515086,-0.49344392390709985,random oversampling,True,overestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,rf,i1,final (planned),dm,cal_slope,1.138389057867337,0.8575270597247036,1.4757080443073607,random oversampling,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t1,rf,i1,final (planned),dm,cal_intercept,-0.5771477075415494,-0.8332086994236094,-0.3517133254067464,random oversampling,True,overestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,tabpfn,i0,final (planned),ngr,cal_slope,0.6832362084370768,0.5617191753606627,0.8222485640915658,,True,predictions too extreme (ci excludes 1)
+post hoc,Shanghai,t1,tabpfn,i0,final (planned),ngr,cal_intercept,0.2723908205106489,0.13638094504758436,0.4088198779657606,,True,underestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,tabpfn,i0,final (planned),pre,cal_slope,0.62258970055569,0.4367154037902762,0.8391895462747461,,True,predictions too extreme (ci excludes 1)
+post hoc,Shanghai,t1,tabpfn,i0,final (planned),pre,cal_intercept,-0.21975776194924004,-0.36419740900133224,-0.08367086739694873,,True,overestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,tabpfn,i0,final (planned),dm,cal_slope,0.7864498546380895,0.6102802245173805,0.9923353830480179,,True,predictions too extreme (ci excludes 1)
+post hoc,Shanghai,t1,tabpfn,i0,final (planned),dm,cal_intercept,-0.2739131916935193,-0.5456318486857316,-0.027773365351689658,,True,overestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,xgb,i0,final (planned),ngr,cal_slope,0.6873666348817572,0.5588298101534669,0.8309863617453206,,True,predictions too extreme (ci excludes 1)
+post hoc,Shanghai,t1,xgb,i0,final (planned),ngr,cal_intercept,0.27307689627962256,0.1421371804439765,0.40546513960659575,,True,underestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,xgb,i0,final (planned),pre,cal_slope,0.5391578018483368,0.3548837628624329,0.7430470746977137,,True,predictions too extreme (ci excludes 1)
+post hoc,Shanghai,t1,xgb,i0,final (planned),pre,cal_intercept,-0.23844107663183256,-0.3892110730981408,-0.09668295979240742,,True,overestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t1,xgb,i0,final (planned),dm,cal_slope,0.9655596581936018,0.7762056778282547,1.1811933412962965,,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t1,xgb,i0,final (planned),dm,cal_intercept,-0.2282271455680057,-0.4915271057219879,0.005597262389809189,,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t2,lr,i0,final (planned),dm,cal_slope,0.9196136324812699,0.7601919065368995,1.107515662368244,,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t2,lr,i0,final (planned),dm,cal_intercept,-0.1898732726058494,-0.4554786001277867,0.050571429636206,,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t2,rf,i0,final (planned),dm,cal_slope,0.9200969480945334,0.6707436828424216,1.201355368968713,,False,consistent with ideal (ci includes ideal)
+post hoc,Shanghai,t2,rf,i0,final (planned),dm,cal_intercept,-0.38335467472866286,-0.6369274245896148,-0.15517387303245622,,True,overestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t2,tabpfn,i0,final (planned),dm,cal_slope,0.803282429732925,0.6372261289904563,0.9931873963018436,,True,predictions too extreme (ci excludes 1)
+post hoc,Shanghai,t2,tabpfn,i0,final (planned),dm,cal_intercept,-0.33723897408427433,-0.6048062406979509,-0.08638592147015724,,True,overestimates risk on average (ci excludes 0)
+post hoc,Shanghai,t2,xgb,i1,final (planned),dm,cal_slope,0.5263632438163015,0.40547234684593386,0.6609440228344964,random oversampling,True,predictions too extreme (ci excludes 1)
+post hoc,Shanghai,t2,xgb,i1,final (planned),dm,cal_intercept,-0.31890020440053857,-0.6496088331786782,-0.016838955729874608,random oversampling,True,overestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,lr,i3,final (planned),ngr,cal_slope,0.7503211713956986,0.6955434501203781,0.8156330622871845,class weights,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,lr,i3,final (planned),ngr,cal_intercept,1.4441279919449672,1.3556513820789278,1.547026182788086,class weights,True,underestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,lr,i3,final (planned),pre,cal_slope,0.987517696785358,0.8677384648356522,1.1322209361596811,class weights,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,lr,i3,final (planned),pre,cal_intercept,-0.4680096224358539,-0.5526803172935237,-0.3931773088045713,class weights,True,overestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,lr,i3,final (planned),dm,cal_slope,0.8900326173458303,0.7842355725799258,1.0195368397792213,class weights,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,lr,i3,final (planned),dm,cal_intercept,-1.5362574886593061,-1.6623431225233172,-1.411977496226864,class weights,True,overestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,rf,i3,final (planned),ngr,cal_slope,1.0390411300495561,0.9551860610399522,1.1389867802659601,class weights,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,rf,i3,final (planned),ngr,cal_intercept,0.7198092966917862,0.6433554752553201,0.8001206731208027,class weights,True,underestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,rf,i3,final (planned),pre,cal_slope,1.1178000954417397,0.9717545335675836,1.2908883241773326,class weights,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,rf,i3,final (planned),pre,cal_intercept,-0.43870890604441753,-0.5249379611710486,-0.365105325929151,class weights,True,overestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,rf,i3,final (planned),dm,cal_slope,1.0809305259872446,0.9417591758766235,1.2372535520062566,class weights,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,rf,i3,final (planned),dm,cal_intercept,-0.6833006141858642,-0.8092540805048627,-0.5713378994936181,class weights,True,overestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,tabpfn,i0,final (planned),ngr,cal_slope,0.8791505632976542,0.8157316960673618,0.9535188237522586,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,tabpfn,i0,final (planned),ngr,cal_intercept,-0.02395951855100481,-0.10571915079715155,0.06915582799035411,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,tabpfn,i0,final (planned),pre,cal_slope,0.9168432360367433,0.8231233903722257,1.023584177516452,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,tabpfn,i0,final (planned),pre,cal_intercept,0.0704985914712578,-0.01763101816852749,0.14823308723732645,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,tabpfn,i0,final (planned),dm,cal_slope,0.8226438670755996,0.7268869050886563,0.9377341162513151,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,tabpfn,i0,final (planned),dm,cal_intercept,-0.11706227330026689,-0.24738490525528192,0.011730390777524512,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,xgb,i3,final (planned),ngr,cal_slope,0.728212956350737,0.673483470545347,0.790764155166912,class weights,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,xgb,i3,final (planned),ngr,cal_intercept,0.4192806970616977,0.3254945231406018,0.5192009417284411,class weights,True,underestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,xgb,i3,final (planned),pre,cal_slope,0.6848432582013773,0.6094526847035309,0.7655446602264989,class weights,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,xgb,i3,final (planned),pre,cal_intercept,-0.26985142146644847,-0.3645348748502774,-0.18748615767062568,class weights,True,overestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,xgb,i3,final (planned),dm,cal_slope,0.7231823544690704,0.6398513378621058,0.8105616036882002,class weights,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,xgb,i3,final (planned),dm,cal_intercept,-0.3426501258152337,-0.4768812421803234,-0.2142511819900467,class weights,True,overestimates risk on average (ci excludes 0)
+post hoc,NHANES,t2,lr,i0,final (planned),dm,cal_slope,0.8172843499838045,0.7255595310978719,0.9277033840550477,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t2,lr,i0,final (planned),dm,cal_intercept,-0.09596142201173619,-0.22661612652755606,0.03720483767720622,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t2,rf,i0,final (planned),dm,cal_slope,0.8448873884445725,0.7240096550964964,0.9911696020002553,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t2,rf,i0,final (planned),dm,cal_intercept,-0.1318416269479621,-0.2568508933891343,-0.0121106578938411,,True,overestimates risk on average (ci excludes 0)
+post hoc,NHANES,t2,tabpfn,i0,final (planned),dm,cal_slope,0.8060096144882304,0.710616807848179,0.9149495516791896,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t2,tabpfn,i0,final (planned),dm,cal_intercept,-0.09181460905227633,-0.22204460541997226,0.03581609826966715,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t2,xgb,i0,final (planned),dm,cal_slope,0.9011911760863839,0.8028649017786801,1.0081976124759644,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t2,xgb,i0,final (planned),dm,cal_intercept,-0.0055969356565543065,-0.1304308436274258,0.11791566770397367,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,lr,i0,i0 (post hoc),ngr,cal_slope,0.8491427055851768,0.7857489691893258,0.9203431517394262,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,lr,i0,i0 (post hoc),ngr,cal_intercept,-0.023178528180404737,-0.10479552484892243,0.07097146545535729,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,lr,i0,i0 (post hoc),pre,cal_slope,0.8432212537971143,0.7609073658009147,0.9340454336955625,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,lr,i0,i0 (post hoc),pre,cal_intercept,0.05208532984480043,-0.03882703806419187,0.13167602564934106,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,lr,i0,i0 (post hoc),dm,cal_slope,0.8359373199723003,0.7388680189023664,0.9542681657955114,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,lr,i0,i0 (post hoc),dm,cal_intercept,-0.07179109955668234,-0.19980189982658123,0.05803034756060481,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,rf,i0,i0 (post hoc),ngr,cal_slope,0.9815823092430634,0.9021970464890019,1.075049662906008,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,rf,i0,i0 (post hoc),ngr,cal_intercept,-0.050949571075104276,-0.12995400049371625,0.033610632056564255,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,rf,i0,i0 (post hoc),pre,cal_slope,0.9087485532080702,0.8057469332595922,1.0268103979869827,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,rf,i0,i0 (post hoc),pre,cal_intercept,0.08595990926204129,-0.0020007181962488495,0.1632681632839256,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,rf,i0,i0 (post hoc),dm,cal_slope,1.0883381032458166,0.9346189890447272,1.2631944688181154,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,rf,i0,i0 (post hoc),dm,cal_intercept,-0.07361619465396206,-0.19599051498451048,0.03805099039885471,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,xgb,i0,i0 (post hoc),ngr,cal_slope,0.8711152957323621,0.8080378970097851,0.9438315391904633,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,xgb,i0,i0 (post hoc),ngr,cal_intercept,-0.08275991640572429,-0.16651200980734066,0.0069102425867155195,,False,consistent with ideal (ci includes ideal)
+post hoc,NHANES,t1,xgb,i0,i0 (post hoc),pre,cal_slope,0.8174057030539805,0.7328748534590609,0.910222931894065,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,xgb,i0,i0 (post hoc),pre,cal_intercept,0.1001141635026297,0.009857123952843536,0.17844956335991274,,True,underestimates risk on average (ci excludes 0)
+post hoc,NHANES,t1,xgb,i0,i0 (post hoc),dm,cal_slope,0.8595680540958915,0.7612595107301598,0.9693552491921745,,True,predictions too extreme (ci excludes 1)
+post hoc,NHANES,t1,xgb,i0,i0 (post hoc),dm,cal_intercept,-0.03481627335321126,-0.16368954284113554,0.08953021470757382,,False,consistent with ideal (ci includes ideal)
