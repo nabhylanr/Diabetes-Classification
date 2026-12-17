@@ -1,0 +1,74 @@
+analysis,dataset,column,reason,in_own_f1
+post hoc,Shanghai,Waist2,"umbilical waist, no NHANES counterpart (waist1 used)",True
+post hoc,Shanghai,hip,not in the NHANES feature set,True
+post hoc,Shanghai,WHR,needs hip,True
+post hoc,Shanghai,Fat,"body fat %, not in NHANES set",True
+post hoc,Shanghai,leg,"thigh circumference (dictionary); NHANES has upper leg length, different measure",True
+post hoc,Shanghai,SmokingRange,"years of smoking, no NHANES counterpart",True
+post hoc,Shanghai,Drinking,"alcohol use, definitions do not match",True
+post hoc,Shanghai,DrinkYears,"alcohol, definitions do not match",True
+post hoc,Shanghai,Drink50g,"alcohol, definitions do not match",True
+post hoc,Shanghai,Tea,no NHANES counterpart,True
+post hoc,Shanghai,Arrhythmia,no NHANES counterpart,True
+post hoc,Shanghai,PAD,no NHANES counterpart,True
+post hoc,Shanghai,Hyper16,no NHANES counterpart,True
+post hoc,Shanghai,Hyper13,no NHANES counterpart,True
+post hoc,Shanghai,Blind,no NHANES counterpart,True
+post hoc,Shanghai,TIA,no NHANES counterpart,True
+post hoc,Shanghai,CAP,"carotid artery disease, no NHANES counterpart",True
+post hoc,Shanghai,Hypo14,no NHANES counterpart,True
+post hoc,Shanghai,RF,no NHANES counterpart,True
+post hoc,Shanghai,Amputation,no NHANES counterpart,True
+post hoc,Shanghai,WeightLoss,no NHANES counterpart,True
+post hoc,Shanghai,cataract,no NHANES counterpart,True
+post hoc,Shanghai,Cancer,94% missing in Shanghai,True
+post hoc,Shanghai,history_missing,Shanghai-specific indicator,True
+post hoc,Shanghai,CerebralHe,combined into stroke,True
+post hoc,Shanghai,CerebralIn,combined into stroke,True
+post hoc,Shanghai,ASTALT,ratio of AST and ALT (both kept); not in NHANES f2,False
+post hoc,Shanghai,FIB4,"derived (age, AST, ALT, platelets, all kept); not in NHANES f2",False
+post hoc,Shanghai,GFR,"eGFR, formula not documented; not in NHANES f2 (creatinine kept)",False
+post hoc,Shanghai,DBIL,"direct bilirubin, not in NHANES",False
+post hoc,Shanghai,HbsAg,not in NHANES set,False
+post hoc,Shanghai,HCVAb,not in NHANES set,False
+post hoc,Shanghai,UCRE,"urine creatinine, unit uncertain (UMAUCR = 176.8 x UmALB / UCRE, matches no standard unit)",False
+post hoc,Shanghai,UMAUCR,"computed from UCRE, whose unit is uncertain",False
+post hoc,Shanghai,LC,"percentage of immature cells (dictionary), not in NHANES",False
+post hoc,Shanghai,LCcount,"immature cells, not in NHANES",False
+post hoc,Shanghai,ALY,"atypical lymphocytes %, not in NHANES",False
+post hoc,Shanghai,ALYcount,"atypical lymphocytes, not in NHANES",False
+post hoc,Shanghai,RDWSD,"RDW-SD, NHANES reports RDW-CV only",False
+post hoc,Shanghai,PDW,not in NHANES,False
+post hoc,Shanghai,PCT,"plateletcrit, not in NHANES",False
+post hoc,Shanghai,PLCR,not in NHANES (and 78% missing),False
+post hoc,Shanghai,LYMPHcount,absolute count; percentages used (as the Cleaner does),False
+post hoc,Shanghai,MONOcount,absolute count; percentages used,False
+post hoc,Shanghai,NEUTcount,absolute count; percentages used,False
+post hoc,Shanghai,EOcount,absolute count; percentages used,False
+post hoc,Shanghai,BASOcount,absolute count; percentages used,False
+post hoc,Shanghai,Smoking,recoded to current_smoker,True
+post hoc,NHANES,race_mexican,"race, not in Shanghai",True
+post hoc,NHANES,race_other_hispanic,"race, not in Shanghai",True
+post hoc,NHANES,race_black,"race, not in Shanghai",True
+post hoc,NHANES,race_other,"race, not in Shanghai",True
+post hoc,NHANES,income_poverty_ratio,not in Shanghai,True
+post hoc,NHANES,leg_length,upper leg length; Shanghai has thigh circumference,True
+post hoc,NHANES,arm_length,not in Shanghai,True
+post hoc,NHANES,arm_circumference,not in Shanghai,True
+post hoc,NHANES,smoked_100,"lifetime smoking, no Shanghai counterpart (current smoking used)",True
+post hoc,NHANES,drinker,"alcohol use, definitions do not match",True
+post hoc,NHANES,drinks_per_day,"alcohol, definitions do not match",True
+post hoc,NHANES,coronary_disease,no Shanghai counterpart,True
+post hoc,NHANES,cancer,Shanghai cancer 94% missing,True
+post hoc,NHANES,ldh,not in Shanghai,False
+post hoc,NHANES,globulin,Shanghai GLO dropped as TP - ALB duplicate; TP and ALB kept,False
+post hoc,NHANES,calcium,not in Shanghai,False
+post hoc,NHANES,phosphorus,not in Shanghai,False
+post hoc,NHANES,iron,not in Shanghai,False
+post hoc,NHANES,sodium,not in Shanghai,False
+post hoc,NHANES,potassium,not in Shanghai,False
+post hoc,NHANES,chloride,not in Shanghai,False
+post hoc,NHANES,bicarbonate,not in Shanghai,False
+post hoc,NHANES,cpk,not in Shanghai,False
+post hoc,NHANES,urine_creatinine,Shanghai urine creatinine unit uncertain,False
+post hoc,NHANES,uacr,Shanghai UMAUCR unit uncertain (built on UCRE),False
