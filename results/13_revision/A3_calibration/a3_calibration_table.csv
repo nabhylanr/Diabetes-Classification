@@ -1,0 +1,22 @@
+class,,,,,,dm,dm,ngr,ngr,pre,pre
+statistic,,,,,,cal_intercept,cal_slope,cal_intercept,cal_slope,cal_intercept,cal_slope
+dataset,task,config,model,imbalance,shifted_by_design,,,,,,
+NHANES,t1,final (planned),lr,i3,class weights,-1.54 (-1.66 to -1.41),0.89 (0.78 to 1.02),1.44 (1.36 to 1.55),0.75 (0.70 to 0.82),-0.47 (-0.55 to -0.39),0.99 (0.87 to 1.13)
+NHANES,t1,final (planned),rf,i3,class weights,-0.68 (-0.81 to -0.57),1.08 (0.94 to 1.24),0.72 (0.64 to 0.80),1.04 (0.96 to 1.14),-0.44 (-0.52 to -0.37),1.12 (0.97 to 1.29)
+NHANES,t1,final (planned),tabpfn,i0,,-0.12 (-0.25 to 0.01),0.82 (0.73 to 0.94),-0.02 (-0.11 to 0.07),0.88 (0.82 to 0.95),0.07 (-0.02 to 0.15),0.92 (0.82 to 1.02)
+NHANES,t1,final (planned),xgb,i3,class weights,-0.34 (-0.48 to -0.21),0.72 (0.64 to 0.81),0.42 (0.33 to 0.52),0.73 (0.67 to 0.79),-0.27 (-0.36 to -0.19),0.68 (0.61 to 0.77)
+NHANES,t1,i0 (post hoc),lr,i0,,-0.07 (-0.20 to 0.06),0.84 (0.74 to 0.95),-0.02 (-0.10 to 0.07),0.85 (0.79 to 0.92),0.05 (-0.04 to 0.13),0.84 (0.76 to 0.93)
+NHANES,t1,i0 (post hoc),rf,i0,,-0.07 (-0.20 to 0.04),1.09 (0.93 to 1.26),-0.05 (-0.13 to 0.03),0.98 (0.90 to 1.08),0.09 (-0.00 to 0.16),0.91 (0.81 to 1.03)
+NHANES,t1,i0 (post hoc),xgb,i0,,-0.03 (-0.16 to 0.09),0.86 (0.76 to 0.97),-0.08 (-0.17 to 0.01),0.87 (0.81 to 0.94),0.10 (0.01 to 0.18),0.82 (0.73 to 0.91)
+NHANES,t2,final (planned),lr,i0,,-0.10 (-0.23 to 0.04),0.82 (0.73 to 0.93),,,,
+NHANES,t2,final (planned),rf,i0,,-0.13 (-0.26 to -0.01),0.84 (0.72 to 0.99),,,,
+NHANES,t2,final (planned),tabpfn,i0,,-0.09 (-0.22 to 0.04),0.81 (0.71 to 0.91),,,,
+NHANES,t2,final (planned),xgb,i0,,-0.01 (-0.13 to 0.12),0.90 (0.80 to 1.01),,,,
+Shanghai,t1,final (planned),lr,i0,,-0.13 (-0.40 to 0.10),0.99 (0.81 to 1.19),0.24 (0.11 to 0.37),0.73 (0.59 to 0.88),-0.23 (-0.38 to -0.09),0.58 (0.38 to 0.80)
+Shanghai,t1,final (planned),rf,i1,random oversampling,-0.58 (-0.83 to -0.35),1.14 (0.86 to 1.48),0.71 (0.59 to 0.84),0.95 (0.76 to 1.17),-0.62 (-0.76 to -0.49),0.85 (0.57 to 1.15)
+Shanghai,t1,final (planned),tabpfn,i0,,-0.27 (-0.55 to -0.03),0.79 (0.61 to 0.99),0.27 (0.14 to 0.41),0.68 (0.56 to 0.82),-0.22 (-0.36 to -0.08),0.62 (0.44 to 0.84)
+Shanghai,t1,final (planned),xgb,i0,,-0.23 (-0.49 to 0.01),0.97 (0.78 to 1.18),0.27 (0.14 to 0.41),0.69 (0.56 to 0.83),-0.24 (-0.39 to -0.10),0.54 (0.35 to 0.74)
+Shanghai,t2,final (planned),lr,i0,,-0.19 (-0.46 to 0.05),0.92 (0.76 to 1.11),,,,
+Shanghai,t2,final (planned),rf,i0,,-0.38 (-0.64 to -0.16),0.92 (0.67 to 1.20),,,,
+Shanghai,t2,final (planned),tabpfn,i0,,-0.34 (-0.60 to -0.09),0.80 (0.64 to 0.99),,,,
+Shanghai,t2,final (planned),xgb,i1,random oversampling,-0.32 (-0.65 to -0.02),0.53 (0.41 to 0.66),,,,

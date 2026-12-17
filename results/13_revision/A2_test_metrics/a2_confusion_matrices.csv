@@ -1,0 +1,140 @@
+analysis,dataset,run_id,task,model,imbalance,config,true,pred,count,pct_of_true
+post hoc,Shanghai,t1__f2__lr__i0__tuned,t1,lr,i0,final (planned),NGR,NGR,1138,79.91573033707866
+post hoc,Shanghai,t1__f2__lr__i0__tuned,t1,lr,i0,final (planned),NGR,Prediabetes,266,18.679775280898877
+post hoc,Shanghai,t1__f2__lr__i0__tuned,t1,lr,i0,final (planned),NGR,DM,20,1.404494382022472
+post hoc,Shanghai,t1__f2__lr__i0__tuned,t1,lr,i0,final (planned),Prediabetes,NGR,172,63.940520446096656
+post hoc,Shanghai,t1__f2__lr__i0__tuned,t1,lr,i0,final (planned),Prediabetes,Prediabetes,83,30.855018587360593
+post hoc,Shanghai,t1__f2__lr__i0__tuned,t1,lr,i0,final (planned),Prediabetes,DM,14,5.204460966542751
+post hoc,Shanghai,t1__f2__lr__i0__tuned,t1,lr,i0,final (planned),DM,NGR,25,36.231884057971016
+post hoc,Shanghai,t1__f2__lr__i0__tuned,t1,lr,i0,final (planned),DM,Prediabetes,26,37.68115942028985
+post hoc,Shanghai,t1__f2__lr__i0__tuned,t1,lr,i0,final (planned),DM,DM,18,26.08695652173913
+post hoc,Shanghai,t1__f2__rf__i1__tuned,t1,rf,i1,final (planned),NGR,NGR,1201,84.33988764044943
+post hoc,Shanghai,t1__f2__rf__i1__tuned,t1,rf,i1,final (planned),NGR,Prediabetes,203,14.25561797752809
+post hoc,Shanghai,t1__f2__rf__i1__tuned,t1,rf,i1,final (planned),NGR,DM,20,1.404494382022472
+post hoc,Shanghai,t1__f2__rf__i1__tuned,t1,rf,i1,final (planned),Prediabetes,NGR,186,69.14498141263941
+post hoc,Shanghai,t1__f2__rf__i1__tuned,t1,rf,i1,final (planned),Prediabetes,Prediabetes,70,26.022304832713754
+post hoc,Shanghai,t1__f2__rf__i1__tuned,t1,rf,i1,final (planned),Prediabetes,DM,13,4.83271375464684
+post hoc,Shanghai,t1__f2__rf__i1__tuned,t1,rf,i1,final (planned),DM,NGR,29,42.028985507246375
+post hoc,Shanghai,t1__f2__rf__i1__tuned,t1,rf,i1,final (planned),DM,Prediabetes,22,31.884057971014492
+post hoc,Shanghai,t1__f2__rf__i1__tuned,t1,rf,i1,final (planned),DM,DM,18,26.08695652173913
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),NGR,NGR,1191,83.63764044943821
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),NGR,Prediabetes,195,13.6938202247191
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),NGR,DM,38,2.668539325842697
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),Prediabetes,NGR,183,68.02973977695167
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),Prediabetes,Prediabetes,63,23.42007434944238
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),Prediabetes,DM,23,8.550185873605948
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),DM,NGR,27,39.130434782608695
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),DM,Prediabetes,20,28.985507246376812
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),DM,DM,22,31.884057971014492
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,t1,xgb,i0,final (planned),NGR,NGR,1109,77.87921348314607
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,t1,xgb,i0,final (planned),NGR,Prediabetes,285,20.014044943820224
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,t1,xgb,i0,final (planned),NGR,DM,30,2.106741573033708
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,t1,xgb,i0,final (planned),Prediabetes,NGR,171,63.56877323420074
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,t1,xgb,i0,final (planned),Prediabetes,Prediabetes,81,30.111524163568774
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,t1,xgb,i0,final (planned),Prediabetes,DM,17,6.319702602230484
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,t1,xgb,i0,final (planned),DM,NGR,27,39.130434782608695
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,t1,xgb,i0,final (planned),DM,Prediabetes,23,33.333333333333336
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,t1,xgb,i0,final (planned),DM,DM,19,27.536231884057973
+post hoc,Shanghai,t2__cdrs__cdrs__i0__default,t2,cdrs,i0,final (planned),not DM,not DM,1577,93.14825753101005
+post hoc,Shanghai,t2__cdrs__cdrs__i0__default,t2,cdrs,i0,final (planned),not DM,DM,116,6.851742468989959
+post hoc,Shanghai,t2__cdrs__cdrs__i0__default,t2,cdrs,i0,final (planned),DM,not DM,56,81.15942028985508
+post hoc,Shanghai,t2__cdrs__cdrs__i0__default,t2,cdrs,i0,final (planned),DM,DM,13,18.840579710144926
+post hoc,Shanghai,t2__f2__lr__i0__tuned,t2,lr,i0,final (planned),not DM,not DM,1661,98.10986414648553
+post hoc,Shanghai,t2__f2__lr__i0__tuned,t2,lr,i0,final (planned),not DM,DM,32,1.8901358535144714
+post hoc,Shanghai,t2__f2__lr__i0__tuned,t2,lr,i0,final (planned),DM,not DM,51,73.91304347826087
+post hoc,Shanghai,t2__f2__lr__i0__tuned,t2,lr,i0,final (planned),DM,DM,18,26.08695652173913
+post hoc,Shanghai,t2__f2__rf__i0__tuned,t2,rf,i0,final (planned),not DM,not DM,1589,93.85705847607797
+post hoc,Shanghai,t2__f2__rf__i0__tuned,t2,rf,i0,final (planned),not DM,DM,104,6.1429415239220315
+post hoc,Shanghai,t2__f2__rf__i0__tuned,t2,rf,i0,final (planned),DM,not DM,43,62.31884057971015
+post hoc,Shanghai,t2__f2__rf__i0__tuned,t2,rf,i0,final (planned),DM,DM,26,37.68115942028985
+post hoc,Shanghai,t2__f2__tabpfn__i0__tuned,t2,tabpfn,i0,final (planned),not DM,not DM,1626,96.04252805670407
+post hoc,Shanghai,t2__f2__tabpfn__i0__tuned,t2,tabpfn,i0,final (planned),not DM,DM,67,3.9574719432959244
+post hoc,Shanghai,t2__f2__tabpfn__i0__tuned,t2,tabpfn,i0,final (planned),DM,not DM,48,69.56521739130434
+post hoc,Shanghai,t2__f2__tabpfn__i0__tuned,t2,tabpfn,i0,final (planned),DM,DM,21,30.434782608695652
+post hoc,Shanghai,t2__f2__xgb__i1__tuned,t2,xgb,i1,final (planned),not DM,not DM,1631,96.33786178381571
+post hoc,Shanghai,t2__f2__xgb__i1__tuned,t2,xgb,i1,final (planned),not DM,DM,62,3.6621382161842884
+post hoc,Shanghai,t2__f2__xgb__i1__tuned,t2,xgb,i1,final (planned),DM,not DM,50,72.46376811594203
+post hoc,Shanghai,t2__f2__xgb__i1__tuned,t2,xgb,i1,final (planned),DM,DM,19,27.536231884057973
+post hoc,NHANES,t1__f2__lr__i3__tuned,t1,lr,i3,final (planned),NGR,NGR,1989,76.88442211055276
+post hoc,NHANES,t1__f2__lr__i3__tuned,t1,lr,i3,final (planned),NGR,Prediabetes,519,20.061847700038655
+post hoc,NHANES,t1__f2__lr__i3__tuned,t1,lr,i3,final (planned),NGR,DM,79,3.0537301894085815
+post hoc,NHANES,t1__f2__lr__i3__tuned,t1,lr,i3,final (planned),Prediabetes,NGR,348,40.70175438596491
+post hoc,NHANES,t1__f2__lr__i3__tuned,t1,lr,i3,final (planned),Prediabetes,Prediabetes,398,46.54970760233918
+post hoc,NHANES,t1__f2__lr__i3__tuned,t1,lr,i3,final (planned),Prediabetes,DM,109,12.748538011695906
+post hoc,NHANES,t1__f2__lr__i3__tuned,t1,lr,i3,final (planned),DM,NGR,54,19.636363636363637
+post hoc,NHANES,t1__f2__lr__i3__tuned,t1,lr,i3,final (planned),DM,Prediabetes,152,55.27272727272727
+post hoc,NHANES,t1__f2__lr__i3__tuned,t1,lr,i3,final (planned),DM,DM,69,25.09090909090909
+post hoc,NHANES,t1__f2__rf__i3__tuned,t1,rf,i3,final (planned),NGR,NGR,2046,79.08774642442984
+post hoc,NHANES,t1__f2__rf__i3__tuned,t1,rf,i3,final (planned),NGR,Prediabetes,410,15.848473134905296
+post hoc,NHANES,t1__f2__rf__i3__tuned,t1,rf,i3,final (planned),NGR,DM,131,5.063780440664863
+post hoc,NHANES,t1__f2__rf__i3__tuned,t1,rf,i3,final (planned),Prediabetes,NGR,402,47.01754385964912
+post hoc,NHANES,t1__f2__rf__i3__tuned,t1,rf,i3,final (planned),Prediabetes,Prediabetes,298,34.853801169590646
+post hoc,NHANES,t1__f2__rf__i3__tuned,t1,rf,i3,final (planned),Prediabetes,DM,155,18.128654970760234
+post hoc,NHANES,t1__f2__rf__i3__tuned,t1,rf,i3,final (planned),DM,NGR,71,25.818181818181817
+post hoc,NHANES,t1__f2__rf__i3__tuned,t1,rf,i3,final (planned),DM,Prediabetes,117,42.54545454545455
+post hoc,NHANES,t1__f2__rf__i3__tuned,t1,rf,i3,final (planned),DM,DM,87,31.636363636363637
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),NGR,NGR,2035,78.66254348666409
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),NGR,Prediabetes,497,19.21144182450715
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),NGR,DM,55,2.126014688828759
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),Prediabetes,NGR,358,41.87134502923977
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),Prediabetes,Prediabetes,403,47.134502923976605
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),Prediabetes,DM,94,10.994152046783626
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),DM,NGR,61,22.181818181818183
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),DM,Prediabetes,148,53.81818181818182
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,t1,tabpfn,i0,final (planned),DM,DM,66,24.0
+post hoc,NHANES,t1__f2__xgb__i3__tuned,t1,xgb,i3,final (planned),NGR,NGR,1849,71.47274835717047
+post hoc,NHANES,t1__f2__xgb__i3__tuned,t1,xgb,i3,final (planned),NGR,Prediabetes,634,24.50715114031697
+post hoc,NHANES,t1__f2__xgb__i3__tuned,t1,xgb,i3,final (planned),NGR,DM,104,4.0201005025125625
+post hoc,NHANES,t1__f2__xgb__i3__tuned,t1,xgb,i3,final (planned),Prediabetes,NGR,306,35.78947368421053
+post hoc,NHANES,t1__f2__xgb__i3__tuned,t1,xgb,i3,final (planned),Prediabetes,Prediabetes,419,49.005847953216374
+post hoc,NHANES,t1__f2__xgb__i3__tuned,t1,xgb,i3,final (planned),Prediabetes,DM,130,15.2046783625731
+post hoc,NHANES,t1__f2__xgb__i3__tuned,t1,xgb,i3,final (planned),DM,NGR,51,18.545454545454547
+post hoc,NHANES,t1__f2__xgb__i3__tuned,t1,xgb,i3,final (planned),DM,Prediabetes,151,54.90909090909091
+post hoc,NHANES,t1__f2__xgb__i3__tuned,t1,xgb,i3,final (planned),DM,DM,73,26.545454545454547
+post hoc,NHANES,t2__cdrs__cdrs__i0__default,t2,cdrs,i0,final (planned),not DM,not DM,2969,86.25798954096456
+post hoc,NHANES,t2__cdrs__cdrs__i0__default,t2,cdrs,i0,final (planned),not DM,DM,473,13.742010459035445
+post hoc,NHANES,t2__cdrs__cdrs__i0__default,t2,cdrs,i0,final (planned),DM,not DM,172,62.54545454545455
+post hoc,NHANES,t2__cdrs__cdrs__i0__default,t2,cdrs,i0,final (planned),DM,DM,103,37.45454545454545
+post hoc,NHANES,t2__f2__lr__i0__tuned,t2,lr,i0,final (planned),not DM,not DM,3061,88.9308541545613
+post hoc,NHANES,t2__f2__lr__i0__tuned,t2,lr,i0,final (planned),not DM,DM,381,11.0691458454387
+post hoc,NHANES,t2__f2__lr__i0__tuned,t2,lr,i0,final (planned),DM,not DM,145,52.72727272727273
+post hoc,NHANES,t2__f2__lr__i0__tuned,t2,lr,i0,final (planned),DM,DM,130,47.27272727272727
+post hoc,NHANES,t2__f2__rf__i0__tuned,t2,rf,i0,final (planned),not DM,not DM,3221,93.57931435212086
+post hoc,NHANES,t2__f2__rf__i0__tuned,t2,rf,i0,final (planned),not DM,DM,221,6.42068564787914
+post hoc,NHANES,t2__f2__rf__i0__tuned,t2,rf,i0,final (planned),DM,not DM,190,69.0909090909091
+post hoc,NHANES,t2__f2__rf__i0__tuned,t2,rf,i0,final (planned),DM,DM,85,30.90909090909091
+post hoc,NHANES,t2__f2__tabpfn__i0__tuned,t2,tabpfn,i0,final (planned),not DM,not DM,3207,93.1725740848344
+post hoc,NHANES,t2__f2__tabpfn__i0__tuned,t2,tabpfn,i0,final (planned),not DM,DM,235,6.827425915165602
+post hoc,NHANES,t2__f2__tabpfn__i0__tuned,t2,tabpfn,i0,final (planned),DM,not DM,188,68.36363636363636
+post hoc,NHANES,t2__f2__tabpfn__i0__tuned,t2,tabpfn,i0,final (planned),DM,DM,87,31.636363636363637
+post hoc,NHANES,t2__f2__xgb__i0__tuned,t2,xgb,i0,final (planned),not DM,not DM,3302,95.93259732713538
+post hoc,NHANES,t2__f2__xgb__i0__tuned,t2,xgb,i0,final (planned),not DM,DM,140,4.067402672864613
+post hoc,NHANES,t2__f2__xgb__i0__tuned,t2,xgb,i0,final (planned),DM,not DM,210,76.36363636363636
+post hoc,NHANES,t2__f2__xgb__i0__tuned,t2,xgb,i0,final (planned),DM,DM,65,23.636363636363637
+post hoc,NHANES,t1__f2__lr__i0__tuned,t1,lr,i0,i0 (post hoc),NGR,NGR,1976,76.38190954773869
+post hoc,NHANES,t1__f2__lr__i0__tuned,t1,lr,i0,i0 (post hoc),NGR,Prediabetes,491,18.979512949362196
+post hoc,NHANES,t1__f2__lr__i0__tuned,t1,lr,i0,i0 (post hoc),NGR,DM,120,4.6385775028991105
+post hoc,NHANES,t1__f2__lr__i0__tuned,t1,lr,i0,i0 (post hoc),Prediabetes,NGR,343,40.11695906432749
+post hoc,NHANES,t1__f2__lr__i0__tuned,t1,lr,i0,i0 (post hoc),Prediabetes,Prediabetes,342,40.0
+post hoc,NHANES,t1__f2__lr__i0__tuned,t1,lr,i0,i0 (post hoc),Prediabetes,DM,170,19.883040935672515
+post hoc,NHANES,t1__f2__lr__i0__tuned,t1,lr,i0,i0 (post hoc),DM,NGR,52,18.90909090909091
+post hoc,NHANES,t1__f2__lr__i0__tuned,t1,lr,i0,i0 (post hoc),DM,Prediabetes,126,45.81818181818182
+post hoc,NHANES,t1__f2__lr__i0__tuned,t1,lr,i0,i0 (post hoc),DM,DM,97,35.27272727272727
+post hoc,NHANES,t1__f2__rf__i0__tuned,t1,rf,i0,i0 (post hoc),NGR,NGR,1934,74.758407421724
+post hoc,NHANES,t1__f2__rf__i0__tuned,t1,rf,i0,i0 (post hoc),NGR,Prediabetes,534,20.641669887901045
+post hoc,NHANES,t1__f2__rf__i0__tuned,t1,rf,i0,i0 (post hoc),NGR,DM,119,4.599922690374951
+post hoc,NHANES,t1__f2__rf__i0__tuned,t1,rf,i0,i0 (post hoc),Prediabetes,NGR,347,40.58479532163743
+post hoc,NHANES,t1__f2__rf__i0__tuned,t1,rf,i0,i0 (post hoc),Prediabetes,Prediabetes,348,40.70175438596491
+post hoc,NHANES,t1__f2__rf__i0__tuned,t1,rf,i0,i0 (post hoc),Prediabetes,DM,160,18.71345029239766
+post hoc,NHANES,t1__f2__rf__i0__tuned,t1,rf,i0,i0 (post hoc),DM,NGR,52,18.90909090909091
+post hoc,NHANES,t1__f2__rf__i0__tuned,t1,rf,i0,i0 (post hoc),DM,Prediabetes,129,46.90909090909091
+post hoc,NHANES,t1__f2__rf__i0__tuned,t1,rf,i0,i0 (post hoc),DM,DM,94,34.18181818181818
+post hoc,NHANES,t1__f2__xgb__i0__tuned,t1,xgb,i0,i0 (post hoc),NGR,NGR,1964,75.91805179744878
+post hoc,NHANES,t1__f2__xgb__i0__tuned,t1,xgb,i0,i0 (post hoc),NGR,Prediabetes,526,20.33243138770777
+post hoc,NHANES,t1__f2__xgb__i0__tuned,t1,xgb,i0,i0 (post hoc),NGR,DM,97,3.749516814843448
+post hoc,NHANES,t1__f2__xgb__i0__tuned,t1,xgb,i0,i0 (post hoc),Prediabetes,NGR,346,40.46783625730994
+post hoc,NHANES,t1__f2__xgb__i0__tuned,t1,xgb,i0,i0 (post hoc),Prediabetes,Prediabetes,381,44.56140350877193
+post hoc,NHANES,t1__f2__xgb__i0__tuned,t1,xgb,i0,i0 (post hoc),Prediabetes,DM,128,14.970760233918128
+post hoc,NHANES,t1__f2__xgb__i0__tuned,t1,xgb,i0,i0 (post hoc),DM,NGR,54,19.636363636363637
+post hoc,NHANES,t1__f2__xgb__i0__tuned,t1,xgb,i0,i0 (post hoc),DM,Prediabetes,148,53.81818181818182
+post hoc,NHANES,t1__f2__xgb__i0__tuned,t1,xgb,i0,i0 (post hoc),DM,DM,73,26.545454545454547

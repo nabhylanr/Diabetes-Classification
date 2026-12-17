@@ -1,0 +1,2 @@
+run_id,params,rule_tuned,n_features_kept
+t1__f2__lr__i0__tuned__daycentred,"{'C': 0.01704707667118049, 'penalty': 'elasticnet', 'l1_ratio': 0.23959668344953494}","{'weights': [1.0, 2.82842712474619, 5.656854249492381]}",73
