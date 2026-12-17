@@ -1,0 +1,13 @@
+analysis,dataset,size_label,NGR_min,NGR_max,Prediabetes_min,Prediabetes_max,DM_min,DM_max
+post hoc,NHANES,100,70,70,22,22,8,8
+post hoc,NHANES,1000,703,703,215,215,82,82
+post hoc,NHANES,2000,1405,1406,430,431,164,164
+post hoc,NHANES,250,176,176,54,54,20,20
+post hoc,NHANES,500,351,351,108,108,41,41
+post hoc,NHANES,full,4336,4337,1328,1329,505,506
+post hoc,Shanghai,100,73,73,21,21,6,6
+post hoc,Shanghai,1000,735,735,207,207,58,58
+post hoc,Shanghai,2000,1469,1470,414,415,116,117
+post hoc,Shanghai,250,184,184,52,52,14,14
+post hoc,Shanghai,500,367,367,104,104,29,29
+post hoc,Shanghai,full,2416,2416,681,682,191,192
