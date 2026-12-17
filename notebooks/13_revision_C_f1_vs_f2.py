@@ -107,8 +107,45 @@ def analyze():
     print(wide.to_string())
 
 
+def ggt_check(limit=200):
+    """Post hoc: Shanghai f2 - f1 DM AUPRC (t1 auprc_dm, t2 auprc) after excluding test people with GGT > limit U/L.
+
+    Same fitted models, evaluation subset only (nothing is refit). People with missing GGT are kept.
+    """
+    dev, test, settings, _ = R.load("Shanghai")
+    f2 = R.saved_final("Shanghai")
+    new = {p.stem: joblib.load(p) for p in CK["Shanghai"].glob("*.joblib")}
+    keep = ~(test["GGT"] > limit).to_numpy()
+    rows, counts = [], []
+    for t in ["t1", "t2"]:
+        y = test[t].to_numpy()
+        dm = (test["t1"].to_numpy() == 2)
+        counts.append({"analysis": R.POST_HOC, "task": t, "ggt_limit": limit, "n_test": len(y),
+                       "n_removed": int((~keep).sum()), "dm_removed": int((dm & ~keep).sum()), "dm_total": int(dm.sum()),
+                       "n_kept": int(keep.sum()), "dm_kept": int((dm & keep).sum()),
+                       "ggt_missing_kept": int(test["GGT"].isna().sum())})
+        metric = "auprc_dm" if t == "t1" else "auprc"
+        for r in [x for x in f1_runs("Shanghai") if x.task == t]:
+            p2 = f2[M.Run(t, "f2", r.model, r.imbalance, "tuned").id]["proba"]
+            p1 = new[r.id]["proba"]
+            for subset, m in [("all test", np.ones(len(y), bool)), (f"GGT <= {limit} (or missing)", keep)]:
+                bd = E.bootstrap_diff(t, y[m], p2[m], p1[m], metric, n_boot=R.N_BOOT)
+                v1 = E.ranking_metrics(t, y[m], p1[m])[metric]
+                rows.append({"analysis": R.POST_HOC, "task": t, "model": r.model, "imbalance": r.imbalance,
+                             "subset": subset, "metric": metric, "n": int(m.sum()), "dm_cases": int((dm & m).sum()),
+                             "f1": v1, "f2": v1 + bd["diff"], **bd})
+    res = R.holm_by(pd.DataFrame(rows), ["task", "subset"])
+    res.to_csv(OUT / "c_ggt_check.csv", index=False)
+    pd.DataFrame(counts).to_csv(OUT / "c_ggt_check_counts.csv", index=False)
+    print(pd.DataFrame(counts).to_string())
+    print(res.round(4).to_string())
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "analyze"
+    if cmd == "ggt":
+        ggt_check()
+        sys.exit()
     if cmd == "fit-cpu":
         fit("cpu", int(sys.argv[2]) if len(sys.argv) > 2 else 4)
     elif cmd == "fit-tabpfn":
