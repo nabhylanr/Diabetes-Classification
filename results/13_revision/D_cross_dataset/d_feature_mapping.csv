@@ -4,7 +4,7 @@ post hoc,male,f1,male,male,1 = male,1.0,
 post hoc,height,f1,Height,height,cm,1.0,
 post hoc,weight,f1,Weight,weight,kg,1.0,
 post hoc,bmi,f1,BMI,bmi,kg/m2,1.0,
-post hoc,waist,f1,waist1,waist,cm,1.0,"FLAG: Shanghai 'classic' waist vs NHANES at the iliac crest; site may differ (Waist2 = umbilical, not used)"
+post hoc,waist,f1,waist1,waist,cm,1.0,"Shanghai waist1 ('classic' waist circumference, site not documented); NHANES BMXWAIST is measured just above the iliac crest, so the measurement site differs. Waist2 (umbilical) is not used"
 post hoc,sbp,f1,Bpsys,sbp,mmHg,1.0,"Shanghai recorded in steps of 10 mmHg, NHANES mean of readings"
 post hoc,dbp,f1,Bpdia,dbp,mmHg,1.0,"Shanghai recorded in steps of 10 mmHg, NHANES mean of readings"
 post hoc,pulse,f1,HR,pulse,beats/min,1.0,

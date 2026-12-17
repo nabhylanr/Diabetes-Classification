@@ -29,7 +29,8 @@ SHARED = [
     ("weight", "f1", "Weight", "weight", "kg", 1, ""),
     ("bmi", "f1", "BMI", "bmi", "kg/m2", 1, ""),
     ("waist", "f1", "waist1", "waist", "cm", 1,
-     "FLAG: Shanghai 'classic' waist vs NHANES at the iliac crest; site may differ (Waist2 = umbilical, not used)"),
+     "Shanghai waist1 ('classic' waist circumference, site not documented); NHANES BMXWAIST is measured just above "
+     "the iliac crest, so the measurement site differs. Waist2 (umbilical) is not used"),
     ("sbp", "f1", "Bpsys", "sbp", "mmHg", 1, "Shanghai recorded in steps of 10 mmHg, NHANES mean of readings"),
     ("dbp", "f1", "Bpdia", "dbp", "mmHg", 1, "Shanghai recorded in steps of 10 mmHg, NHANES mean of readings"),
     ("pulse", "f1", "HR", "pulse", "beats/min", 1, ""),
@@ -115,6 +116,9 @@ SH_INFO = {
 }
 # sensitivity analysis fixed before any Part D result: drop the four labs that drift over time in Shanghai
 DRIFT = ["hdl", "albumin", "total_protein", "urea"]
+# primary analysis drops the four self-reported items whose ascertainment is not comparable between the datasets
+NONCOMPARABLE = ["family_diabetes", "hypertension_history", "cholesterol_history", "current_smoker"]
+WAIST = ["waist"]                       # no waist-derived feature (WHR, Waist2) is in the shared set
 
 # columns of each dataset's own f2 that are not used, with the reason (decided from definitions / units only)
 DROPPED = {
@@ -183,10 +187,20 @@ def harmonise(ds, df):
 
 
 def shared_settings():
-    """f1, f2 and the pre-specified sensitivity setting f2_nodrift (f2 without HDL, albumin, total protein, urea)."""
-    f1 = [s[0] for s in SHARED if s[1] == "f1"]
-    f2 = f1 + [s[0] for s in SHARED if s[1] == "f2"]
-    return {"f1": f1, "f2": f2, "f2_nodrift": [c for c in f2 if c not in DRIFT]}
+    """Feature settings fixed before training (see d_analysis_plan.md).
+
+    primary      f1, f2: all shared features except the four non-comparable self-reported items
+    sensitivity 1  f2_nodrift: primary f2 without HDL, albumin, total protein and urea
+    sensitivity 2  f1_all17, f2_all17: all 17 original shared f1 features (f2_all17 adds the labs)
+    sensitivity 3  f1_nowaist, f2_nowaist: primary without waist
+    """
+    f1_all = [s[0] for s in SHARED if s[1] == "f1"]
+    labs = [s[0] for s in SHARED if s[1] == "f2"]
+    f1 = [c for c in f1_all if c not in NONCOMPARABLE]
+    f2 = f1 + labs
+    return {"f1": f1, "f2": f2, "f2_nodrift": [c for c in f2 if c not in DRIFT],
+            "f1_all17": f1_all, "f2_all17": f1_all + labs,
+            "f1_nowaist": [c for c in f1 if c not in WAIST], "f2_nowaist": [c for c in f2 if c not in WAIST]}
 
 
 def full_table(check):
@@ -200,7 +214,8 @@ def full_table(check):
         fmt = lambda ds: (f"{c[f'{ds}_median']:.3g} ({c[f'{ds}_p01']:.3g}-{c[f'{ds}_p99']:.3g})"
                           if pd.isna(c.get(f"{ds}_mean")) else f"{100 * c[f'{ds}_mean']:.1f}% yes")
         rows.append({"analysis": R.POST_HOC, "feature": name, "set": st,
-                     "in_sensitivity_set": name not in DRIFT,
+                     "primary": name not in NONCOMPARABLE, "sens1_f2_nodrift": name not in NONCOMPARABLE + DRIFT,
+                     "sens2_all17": True, "sens3_nowaist": name not in NONCOMPARABLE + WAIST,
                      "shanghai_column": sh, "shanghai_definition": sd, "shanghai_unit": su, "shanghai_unit_basis": basis,
                      "nhanes_column": f"{nhc} ({src})", "nhanes_definition": desc,
                      "nhanes_unit": {"age": "years", "male": "0/1", "pulse": "beats/min (60-second count)",
@@ -264,7 +279,7 @@ def mapping():
     print(check[cols].round(3).to_string())
     print(dropped.groupby("dataset").size())
     full = full_table(check)
-    print(f"sensitivity set f2_nodrift: {len(s['f2_nodrift'])} features (without {', '.join(DRIFT)})")
+    print({k: len(v) for k, v in s.items()})
     return full, dropped
 
 
