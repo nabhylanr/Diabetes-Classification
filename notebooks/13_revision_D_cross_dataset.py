@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src import modeling as M                      # first: sets up torch / OpenMP before xgboost loads
-from src import data as D, nhanes as N, revision as R
+from src import data as D, evaluation as E, nhanes as N, revision as R
 
+import joblib
 import numpy as np
 import pandas as pd
 
@@ -117,7 +118,9 @@ SH_INFO = {
 # sensitivity analysis fixed before any Part D result: drop the four labs that drift over time in Shanghai
 DRIFT = ["hdl", "albumin", "total_protein", "urea"]
 # primary analysis drops the four self-reported items whose ascertainment is not comparable between the datasets
-NONCOMPARABLE = ["family_diabetes", "hypertension_history", "cholesterol_history", "current_smoker"]
+NONCOMPARABLE = ["family_diabetes", "hypertension_history", "cholesterol_history", "current_smoker",
+                 "heart_failure", "angina", "heart_attack", "stroke"]      # all self-reported history: S2 only
+AGE_CAP = 80                            # NHANES top-codes age at 80; applied to both datasets
 WAIST = ["waist"]                       # no waist-derived feature (WHR, Waist2) is in the shared set
 
 # columns of each dataset's own f2 that are not used, with the reason (decided from definitions / units only)
@@ -184,6 +187,21 @@ def harmonise(ds, df):
         else:
             out[name] = df[nh].astype(float) * factor
     return out
+
+
+def clean_shared(x):
+    """Fixed rules (no learning), applied identically to both datasets after harmonisation: age capped at 80 and the
+    Shanghai implausible-value rules of data.prepare that concern shared features (creatinine < 35 umol/L, height <
+    120 cm with its BMI, systolic <= diastolic pressure, LDL > total cholesterol -> missing)."""
+    x = x.copy()
+    x["age"] = x["age"].clip(upper=AGE_CAP)
+    rules = [(x["creatinine"] < 35, ["creatinine"]), (x["height"] < 120, ["height", "bmi"]),
+             (x["sbp"] <= x["dbp"], ["sbp", "dbp"]), (x["ldl"] > x["total_cholesterol"], ["ldl", "total_cholesterol"])]
+    counts = {}
+    for mask, cols in rules:
+        counts["+".join(cols)] = int(mask.sum())
+        x.loc[mask, cols] = np.nan
+    return x, counts
 
 
 def shared_settings():
@@ -283,5 +301,183 @@ def mapping():
     return full, dropped
 
 
+# ---------------------------------------------------------------- training (after approval of the mapping)
+CK_D = R.CKPT / "cross_dataset"
+OTHER = {"Shanghai": "NHANES", "NHANES": "Shanghai"}
+MODELS_D = ["lr", "rf", "xgb", "tabpfn"]
+
+
+def harmonised_data():
+    """{ds: {"dev": (x, y_frame), "test": (x, y_frame)}} with shared features after the fixed rules."""
+    out, rule_counts = {}, []
+    for ds in R.DATASETS:
+        dev, test, _, _ = R.load(ds)
+        out[ds] = {}
+        for split, df in [("dev", dev), ("test", test)]:
+            x, counts = clean_shared(harmonise(ds, df.reset_index(drop=True)))
+            out[ds][split] = (x, df[["NO", "t1", "t2"]].reset_index(drop=True))
+            rule_counts.append({"dataset": ds, "split": split, **counts,
+                                "age_capped": int((harmonise(ds, df)["age"] > AGE_CAP).sum())})
+    return out, pd.DataFrame(rule_counts)
+
+
+def fit_one(train_ds, setting, task, model, data):
+    """One fit on the whole dev set of train_ds, scored on both test sets. Preprocessing and the decision rule are
+    learned from train_ds only (train_predict). Nothing is fitted twice."""
+    run = M.Run(task, setting, model, "i0", "tuned")
+    path = CK_D / f"train_{train_ds.lower()}" / f"{run.id}.joblib"
+    if path.exists():
+        return str(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cols = shared_settings()[setting]
+    xd, yd = data[train_ds]["dev"]
+    xt_own = data[train_ds]["test"][0][cols]
+    xt_other = data[OTHER[train_ds]]["test"][0][cols]
+    out = M.train_predict(run, xd[cols], yd[task].to_numpy(), xt_own, seed=42, n_trials=R.N_TRIALS)
+    pipe = out.pop("pipeline")
+    proba = {train_ds: out.pop("proba"), OTHER[train_ds]: M.predict(pipe, task, xt_other)}
+    out |= {"proba": proba, "run_id": run.id, "train": train_ds, "setting": setting,
+            "features_kept": list(pipe.named_steps["clean"].columns_)}
+    tmp = path.with_suffix(".tmp")
+    joblib.dump(out, tmp)
+    tmp.replace(path)
+    return str(path)
+
+
+def jobs(kind):
+    out = []
+    for train_ds in R.DATASETS:
+        for setting in shared_settings():
+            for task in ["t1", "t2"]:
+                for m in MODELS_D:
+                    if (m == "tabpfn") == (kind == "tabpfn"):
+                        out.append((train_ds, setting, task, m))
+    return out
+
+
+def fit(kind, n_jobs=14):
+    data, counts = harmonised_data()
+    counts.assign(analysis=R.POST_HOC).to_csv(OUT / "d_fixed_rule_counts.csv", index=False)
+    todo = jobs(kind)
+    print(f"{kind}: {len(todo)} fits", flush=True)
+    if kind == "tabpfn":
+        if not M.tabpfn_available():
+            print("TabPFN not available")
+            return
+        for j in todo:
+            print(j, flush=True)
+            fit_one(*j, data)
+    else:
+        joblib.Parallel(n_jobs=n_jobs, verbose=5)(joblib.delayed(fit_one)(*j, data) for j in todo)
+
+
+# ---------------------------------------------------------------- analysis
+def _score(task, y, p, rule):
+    ci = E.bootstrap_ci(task, y, p, rule, n_boot=R.N_BOOT, seed=0)
+    cal = R.bootstrap(task, y, p, lambda yy, pp: R.calibration_all(task, yy, pp)).drop(columns="n_boot_used")
+    return pd.concat([ci, cal]).reset_index(names="metric")
+
+
+def _drop(task, y, p_ext, p_int, metrics):
+    rows = []
+    for metric in metrics:
+        bd = E.bootstrap_diff(task, y, p_ext, p_int, metric, n_boot=R.N_BOOT)
+        rows.append({"metric": metric, **bd})
+    return rows
+
+
+SETTING_LABEL = {"f1": "primary", "f2": "primary", "f2_nodrift": "S1 no drift labs", "f1_all17": "S2 all 17",
+                 "f2_all17": "S2 all 17", "f1_nowaist": "S3 no waist", "f2_nowaist": "S3 no waist"}
+DROP_METRICS = {"t1": ["auroc", "auroc_pre", "auroc_dm", "auprc_dm", "brier"], "t2": ["auroc", "auprc", "brier"]}
+
+
+def analyze(n_jobs=14):
+    data, _ = harmonised_data()
+    fits = {}
+    for path in CK_D.glob("train_*/*.joblib"):
+        f = joblib.load(path)
+        fits[(f["train"], f["setting"], f["run_id"].split("__")[0], f["run_id"].split("__")[2])] = f
+    print(f"{len(fits)} fits found (expected 112)")
+    # metrics per (fit, test set)
+    tasks = []
+    for (tr, st, t, m), f in fits.items():
+        for te in R.DATASETS:
+            y = data[te]["test"][1][t].to_numpy()
+            tasks.append(((tr, te, st, t, m), t, y, f["proba"][te], f["rule_tuned"]))
+    res = joblib.Parallel(n_jobs=n_jobs, verbose=2)(joblib.delayed(_score)(t, y, p, rule) for _, t, y, p, rule in tasks)
+    long = []
+    for (key, *_), r in zip(tasks, res):
+        tr, te, st, t, m = key
+        long.append(r.assign(train=tr, test=te, direction="internal" if tr == te else "external", setting=st,
+                             analysis_set=SETTING_LABEL[st], task=t, model=m))
+    # CDRS reference on t2, each test set (published inputs, not trained)
+    for te in R.DATASETS:
+        f = R.saved_final(te)["t2__cdrs__cdrs__i0__default"]
+        y = data[te]["test"][1]["t2"].to_numpy()
+        r = E.bootstrap_ci("t2", y, f["proba"], f["rule_tuned"], n_boot=R.N_BOOT, seed=0).reset_index(names="metric")
+        long.append(r.assign(train="none (published score)", test=te, direction="reference", setting="cdrs",
+                             analysis_set="CDRS reference", task="t2", model="cdrs"))
+    long = pd.concat(long, ignore_index=True)
+    long.insert(0, "analysis", R.POST_HOC)
+    long.to_csv(OUT / "d_metrics_long.csv", index=False)
+    # drop = external - internal on the same test set, paired bootstrap
+    dtasks = []
+    for te in R.DATASETS:
+        tr_ext = OTHER[te]
+        for st in shared_settings():
+            for t in ["t1", "t2"]:
+                for m in MODELS_D:
+                    if (tr_ext, st, t, m) in fits and (te, st, t, m) in fits:
+                        y = data[te]["test"][1][t].to_numpy()
+                        dtasks.append(((te, st, t, m), t, y, fits[(tr_ext, st, t, m)]["proba"][te],
+                                       fits[(te, st, t, m)]["proba"][te]))
+    dres = joblib.Parallel(n_jobs=n_jobs, verbose=2)(
+        joblib.delayed(_drop)(t, y, pe, pi, DROP_METRICS[t]) for _, t, y, pe, pi in dtasks)
+    rows = []
+    for (key, *_), rr in zip(dtasks, dres):
+        te, st, t, m = key
+        for r in rr:
+            rows.append({"analysis": R.POST_HOC, "test": te, "trained_on_external": OTHER[te], "setting": st,
+                         "analysis_set": SETTING_LABEL[st], "task": t, "model": m, **r})
+    drop = R.holm_by(pd.DataFrame(rows), ["test", "setting", "task", "metric"])
+    drop.to_csv(OUT / "d_drop_external_minus_internal.csv", index=False)
+    # feature counts actually used
+    pd.DataFrame([{"train": k[0], "setting": k[1], "task": k[2], "model": k[3], "n_features_in": len(shared_settings()[k[1]]),
+                   "n_features_kept": len(f["features_kept"]), "seconds": f["seconds"], "params": str(f["params"]),
+                   "rule_tuned": str(f["rule_tuned"])} for k, f in fits.items()]).to_csv(OUT / "d_fits.csv", index=False)
+    # predictions of all fits on both test sets
+    preds = []
+    for (tr, st, t, m), f in fits.items():
+        for te in R.DATASETS:
+            ids, y = data[te]["test"][1]["NO"], data[te]["test"][1][t]
+            preds.append(R.predictions_frame(f["run_id"], t, ids, y, f["proba"][te], f["rule_tuned"],
+                                             f["rule_default"]).assign(train=tr, test=te))
+    pd.concat(preds).to_csv(OUT / "test_predictions_cross.csv.gz", index=False)
+    summary_tables(long, drop)
+
+
+def summary_tables(long, drop):
+    key = {"t1": "auroc", "t2": "auroc"}
+    m = long[(long["metric"] == "auroc") & (long["model"] != "cdrs")].copy()
+    m["cell"] = m.apply(lambda r: f"{r.estimate:.3f} ({r.ci_low:.3f}-{r.ci_high:.3f})", axis=1)
+    w = m.pivot_table(index=["analysis_set", "setting", "task", "model"], columns=["test", "direction"], values="cell",
+                      aggfunc="first")
+    w.to_csv(OUT / "d_auroc_table.csv")
+    d = drop[drop["metric"] == "auroc"].copy()
+    d["cell"] = d.apply(lambda r: f"{r['diff']:+.3f} ({r.ci_low:+.3f} to {r.ci_high:+.3f})", axis=1)
+    dw = d.pivot_table(index=["analysis_set", "setting", "task", "model"], columns="test", values="cell", aggfunc="first")
+    dw.to_csv(OUT / "d_drop_auroc_table.csv")
+    print(w.to_string())
+    print(dw.to_string())
+
+
 if __name__ == "__main__":
-    mapping()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "mapping"
+    if cmd == "fit-cpu":
+        fit("cpu", int(sys.argv[2]) if len(sys.argv) > 2 else 14)
+    elif cmd == "fit-tabpfn":
+        fit("tabpfn")
+    elif cmd == "analyze":
+        analyze()
+    else:
+        mapping()
