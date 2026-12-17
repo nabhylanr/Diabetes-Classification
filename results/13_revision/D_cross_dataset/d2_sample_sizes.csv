@@ -1,0 +1,5 @@
+analysis,dataset,split,n,ngr,prediabetes,dm
+post hoc,Shanghai,dev (training),4111,3020,852,239
+post hoc,Shanghai,test,1762,1424,269,69
+post hoc,NHANES,dev (training),7714,5421,1661,632
+post hoc,NHANES,test,3717,2587,855,275
