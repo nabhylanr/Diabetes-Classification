@@ -82,7 +82,7 @@ def analyze():
             if r.model == "tabpfn" and ds == "NHANES" and r.task == "t1":
                 fam = "final config (planned imbalance)"
             for metric in METRICS[r.task]:
-                bd = E.bootstrap_diff(r.task, y, f2fit["proba"], f1fit["proba"], metric, n_boot=R.N_BOOT)
+                bd = R.bootstrap_diff(r.task, y, f2fit["proba"], f1fit["proba"], metric, n_boot=R.N_BOOT)
                 f1v = E.ranking_metrics(r.task, y, f1fit["proba"])[metric]
                 rows.append({"analysis": R.POST_HOC, "dataset": ds, "task": r.task, "model": r.model,
                              "imbalance": r.imbalance, "family": fam, "metric": metric, "f2": f1v + bd["diff"],
@@ -100,7 +100,7 @@ def analyze():
     pd.concat(preds).to_csv(OUT / "test_predictions_f1.csv.gz", index=False)
     pd.DataFrame(params).to_csv(OUT / "c_f1_params.csv", index=False)
     show = res.assign(cell=res.apply(lambda r: f"{r['diff']:+.3f} ({r.ci_low:+.3f} to {r.ci_high:+.3f}), "
-                                               f"p_holm={r.p_holm:.3f}", axis=1))
+                                               f"p_holm {R.fmt_p(r.p_holm)}", axis=1))
     wide = show.pivot_table(index=["dataset", "task", "family", "model", "imbalance"], columns="metric", values="cell",
                             aggfunc="first")
     wide.to_csv(OUT / "c_f2_minus_f1_table.csv")
@@ -129,7 +129,7 @@ def ggt_check(limit=200):
             p2 = f2[M.Run(t, "f2", r.model, r.imbalance, "tuned").id]["proba"]
             p1 = new[r.id]["proba"]
             for subset, m in [("all test", np.ones(len(y), bool)), (f"GGT <= {limit} (or missing)", keep)]:
-                bd = E.bootstrap_diff(t, y[m], p2[m], p1[m], metric, n_boot=R.N_BOOT)
+                bd = R.bootstrap_diff(t, y[m], p2[m], p1[m], metric, n_boot=R.N_BOOT)
                 v1 = E.ranking_metrics(t, y[m], p1[m])[metric]
                 rows.append({"analysis": R.POST_HOC, "task": t, "model": r.model, "imbalance": r.imbalance,
                              "subset": subset, "metric": metric, "n": int(m.sum()), "dm_cases": int((dm & m).sum()),

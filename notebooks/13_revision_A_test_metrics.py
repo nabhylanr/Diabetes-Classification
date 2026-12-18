@@ -121,7 +121,7 @@ def a1(new):
     rows = []
     for label, pb in comps:
         for metric in ["auroc", "auroc_pre", "auroc_dm"]:
-            bd = E.bootstrap_diff("t1", y, tab, pb, metric, n_boot=R.N_BOOT)
+            bd = R.bootstrap_diff("t1", y, tab, pb, metric, n_boot=R.N_BOOT)
             rows.append({"comparison": f"TabPFN - {label}", "test": f"paired bootstrap {metric}", **bd})
         dl = R.delong_ci((y == 2).astype(int), tab[:, 2], pb[:, 2])
         rows.append({"comparison": f"TabPFN - {label}", "test": "delong dm-vs-rest auroc", **dl})
@@ -293,7 +293,7 @@ def a4(new, labs):
     pb, pa = before["proba"], after["proba"]
     auc_b = E.ranking_metrics("t1", y, pb)["auroc"]
     auc_a = E.ranking_metrics("t1", y, pa)["auroc"]
-    bd = E.bootstrap_diff("t1", y, pa, pb, "auroc", n_boot=R.N_BOOT)
+    bd = R.bootstrap_diff("t1", y, pa, pb, "auroc", n_boot=R.N_BOOT)
     dl = R.delong_ci((y == 2).astype(int), pa[:, 2], pb[:, 2])
     check = pd.DataFrame([
         {"quantity": "macro AUROC before (saved final LR)", "paper": PAPER_A4["auroc_before"], "reproduced": auc_b},

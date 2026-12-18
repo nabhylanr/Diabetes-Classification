@@ -30,6 +30,11 @@ def sg(x):
     return f"{x:+.3f}"
 
 
+def pf(x):
+    """p values: never 0; '< 0.001' below 0.001."""
+    return "< 0.001" if x < 0.001 else f3(x)
+
+
 def ci(e, lo, hi, sign=False):
     f = sg if sign else f3
     return f"{f(e)} ({f(lo)} to {f(hi)})"
@@ -77,8 +82,8 @@ def a1():
         g = g.set_index("test")
         b, p, d = g.loc["paired bootstrap auroc"], g.loc["paired bootstrap auroc_pre"], g.loc["delong dm-vs-rest auroc"]
         rows.append({"comparison": comp, "macro AUROC diff (95% CI)": ci(b["diff"], b.ci_low, b.ci_high, True),
-                     "p_holm": f3(b.p_holm), "prediabetes AUROC diff": ci(p["diff"], p.ci_low, p.ci_high, True),
-                     "DM AUROC diff, DeLong": ci(d["diff"], d.ci_low, d.ci_high, True), "DeLong p": f3(d.p)})
+                     "p_holm": pf(b.p_holm), "prediabetes AUROC diff": ci(p["diff"], p.ci_low, p.ci_high, True),
+                     "DM AUROC diff, DeLong": ci(d["diff"], d.ci_low, d.ci_high, True), "DeLong p": pf(d.p)})
     t2 = pd.DataFrame(rows)
     x = c[(c["comparison"] == "TabPFN - LR i0 (post hoc)") & (c["test"] == "paired bootstrap auroc")].iloc[0]
     y = c[(c["comparison"] == "TabPFN - LR i3 (planned)") & (c["test"] == "paired bootstrap auroc")].iloc[0]
@@ -132,6 +137,11 @@ def a2():
     worse = b[b["conclusion"] == "worse than constant"]
     same = b[b["conclusion"] == "not distinguishable from constant"]
     lst = lambda d: ", ".join(f"{r.dataset} {r.task} {mlabel(r.model, r.imbalance, r.config)}" for r in d.itertuples())
+    nh = long[(long["dataset"] == "NHANES") & (long["task"] == "t1")]
+    val = lambda m, imb, k: nh[(nh["model"] == m) & (nh["imbalance"] == imb) & (nh["metric"] == k)]["estimate"].iloc[0]
+    rec_tab, rec_lr0 = val("tabpfn", "i0", "recall_dm"), val("lr", "i0", "recall_dm")
+    auc_tab, auc_lr0 = val("tabpfn", "i0", "auroc"), val("lr", "i0", "auroc")
+    assert rec_tab < rec_lr0 and auc_tab > auc_lr0
     return f"""## A2. Test metrics missing from the paper (post hoc)
 
 Decision metrics use the rule chosen on the development data. Values already in `test_metrics_ci.csv` were reused;
@@ -152,7 +162,10 @@ constant; negative = better; `a2_brier_vs_constant.csv`):
 
 {table(bt)}
 
-Every model ranks DM cases well above their prevalence, but DM recall under the chosen rule stays low in t1. On the
+Every model ranks DM cases well above their prevalence, but DM recall under the chosen rule stays low in t1. In
+NHANES t1, TabPFN has a lower DM recall than LR without class weights ({f3(rec_tab)} vs {f3(rec_lr0)}) despite its
+higher macro AUROC ({f3(auc_tab)} vs {f3(auc_lr0)}): a better ranking does not by itself give more DM cases found
+under the chosen rule. On the
 Brier score most models beat the constant predictor; {lst(same)} cannot be distinguished from it, and {lst(worse)} is
 worse than it.
 """
@@ -226,7 +239,7 @@ def a5():
     w = w[w["model"].isin(["rf", "xgb"])]
     wt = pd.DataFrame({"setting": w["setting"], "model": w["model"].map(NAMES), "metric": w["metric"],
                        "i0 - i3": [ci(r.diff_i0_minus_i3, r.ci_low, r.ci_high, True) if not pd.isna(r.ci_low)
-                                   else f"{sg(r.diff_i0_minus_i3)} (p = {r.p:.2f})" for r in w.itertuples()]})
+                                   else f"{sg(r.diff_i0_minus_i3)} (p = {pf(r.p)})" for r in w.itertuples()]})
     return f"""## A5. Differences recomputed from unrounded values (post hoc)
 
 Every difference stated in `notebooks/result.md` (the results notes the paper is built on) and every test comparison
@@ -309,7 +322,7 @@ def c():
             if k not in g.index:
                 return ""
             x = g.loc[k]
-            return f"{ci(x['diff'], x.ci_low, x.ci_high, True)}, p_holm {x.p_holm:.3f}"
+            return f"{ci(x['diff'], x.ci_low, x.ci_high, True)}, p_holm {pf(x.p_holm)}"
         rows.append({"": f"{ds} {t}", "model": mlabel(m, imb, fam), "macro AUROC / AUROC": cc("auroc"),
                      "DM AUROC": cc("auroc_dm"), "prediabetes AUROC": cc("auroc_pre"),
                      "DM AUPRC": cc("auprc_dm") or cc("auprc")})
@@ -320,9 +333,9 @@ def c():
     for (task, m, imb), g in gg.groupby(["task", "model", "imbalance"], sort=False):
         a, k = g[g["subset"] == "all test"].iloc[0], g[g["subset"] != "all test"].iloc[0]
         gt.append({"": task, "model": mlabel(m, imb), f"all test ({int(a.dm_cases)} DM)": ci(a['diff'], a.ci_low, a.ci_high, True),
-                   "p_holm (all)": f3(a.p_holm),
+                   "p_holm (all)": pf(a.p_holm),
                    f"GGT <= 200 ({int(k.dm_cases)} DM)": ci(k['diff'], k.ci_low, k.ci_high, True),
-                   "p_holm (GGT <= 200)": f3(k.p_holm)})
+                   "p_holm (GGT <= 200)": pf(k.p_holm)})
     gt = pd.DataFrame(gt)
     au = r[r["metric"] == "auroc"]
     nh = au[(au["dataset"] == "NHANES")]
@@ -380,11 +393,18 @@ def claims():
     w100 = int(g[(g["metric"] == "auroc") & (g["comparison"] == "TabPFN - LR tuned") & (g["dataset"] == "Shanghai")
                  & (g["task"] == "t1") & (g["size"] == "100")]["wins_a"].iloc[0])
     lr3 = b[(b["dataset"] == "NHANES") & (b["task"] == "t1") & (b["model"] == "lr") & (b["imbalance"] == "i3")].iloc[0]
+    cf = rd("C_f1_vs_f2/c_f2_minus_f1.csv")
+    sdm = cf[(cf["dataset"] == "Shanghai") & (cf["task"] == "t1") & (cf["metric"] == "auroc_dm")]
+    sdm_sig = sdm[(sdm["p_holm"] < 0.05) & (sdm["diff"] > 0)]
+    assert list(sdm_sig["model"]) == ["lr"], sdm_sig
+    sdm_lr = sdm_sig.iloc[0]
     return f"""## Paper claims that must change
 
 1. **"Routine laboratory data improve performance in both main datasets."** Change. Shown for NHANES (AUROC, both
    tasks, all models). For Shanghai an AUROC gain is not demonstrated on the test set; the DM AUPRC gain is
-   concentrated in people with GGT > 200 U/L and not demonstrated in the remaining participants (C).
+   concentrated in people with GGT > 200 U/L and not demonstrated in the remaining participants. DM-vs-rest AUROC in
+   Shanghai t1 rose for LR only ({sg(sdm_lr['diff'])}, 95% CI {sg(sdm_lr.ci_low)} to {sg(sdm_lr.ci_high)}, Holm p =
+   {pf(sdm_lr.p_holm)}; {len(sdm) - 1} other models not shown) (C).
 2. **"TabPFN is ahead at every training size, with the largest lead on small samples."** Change. Against tuned
    baselines TabPFN's mean is still higher at every size on the development set, but the lead over tuned LR is not
    largest at small sizes, and at n = 100 in Shanghai t1 TabPFN wins only {w100} of 15 pairs. TabPFN was run with
@@ -415,6 +435,10 @@ All analyses in this file were added after the first test results were known and
 in `results/checkpoints/revision/` (not in git). Seeds, metrics and configurations were fixed before each result was
 seen and were not changed afterwards. The test sets were not used for tuning, feature selection, thresholds or
 recalibration.
+
+Bootstrap p values are (count + 1) / (B + 1), where count = 2 x min(resamples with a difference <= 0, resamples with
+a difference >= 0) and B = resamples used, so no bootstrap p is 0; with B = 1,000 the smallest is 1/1001, written
+p < 0.001 (`notebooks/13_revision_E_bootstrap_p.py`; changed after the audit, diffs and CIs unchanged).
 
 Datasets: the "Shanghai" data is a dataset released by a Shanghai hospital, recruitment site to be confirmed (the data
 dictionary mentions the Jinuo ethnic group); NHANES 2005-2016 (dev 2005-2012, test 2013-2016).

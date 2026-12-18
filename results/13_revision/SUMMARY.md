@@ -6,6 +6,10 @@ in `results/checkpoints/revision/` (not in git). Seeds, metrics and configuratio
 seen and were not changed afterwards. The test sets were not used for tuning, feature selection, thresholds or
 recalibration.
 
+Bootstrap p values are (count + 1) / (B + 1), where count = 2 x min(resamples with a difference <= 0, resamples with
+a difference >= 0) and B = resamples used, so no bootstrap p is 0; with B = 1,000 the smallest is 1/1001, written
+p < 0.001 (`notebooks/13_revision_E_bootstrap_p.py`; changed after the audit, diffs and CIs unchanged).
+
 Datasets: the "Shanghai" data is a dataset released by a Shanghai hospital, recruitment site to be confirmed (the data
 dictionary mentions the Jinuo ethnic group); NHANES 2005-2016 (dev 2005-2012, test 2013-2016).
 
@@ -39,12 +43,12 @@ do not. Paired bootstrap, 1,000 resamples; Holm within each family (`a1_tabpfn_v
 
 | comparison | macro AUROC diff (95% CI) | p_holm | prediabetes AUROC diff | DM AUROC diff, DeLong | DeLong p |
 |---|---|---|---|---|---|
-| TabPFN - LR i3 (planned) | +0.028 (+0.021 to +0.036) | 0.000 | +0.067 (+0.049 to +0.083) | +0.014 (+0.005 to +0.023) | 0.003 |
-| TabPFN - RF i3 (planned) | +0.025 (+0.018 to +0.032) | 0.000 | +0.037 (+0.024 to +0.048) | +0.018 (+0.006 to +0.030) | 0.003 |
-| TabPFN - XGBoost i3 (planned) | +0.022 (+0.016 to +0.028) | 0.000 | +0.029 (+0.018 to +0.040) | +0.020 (+0.009 to +0.031) | 0.000 |
-| TabPFN - LR i0 (post hoc) | +0.007 (+0.003 to +0.011) | 0.000 | +0.009 (+0.003 to +0.015) | +0.008 (+0.001 to +0.015) | 0.035 |
-| TabPFN - RF i0 (post hoc) | +0.017 (+0.011 to +0.023) | 0.000 | +0.018 (+0.009 to +0.026) | +0.016 (+0.005 to +0.028) | 0.004 |
-| TabPFN - XGBoost i0 (post hoc) | +0.012 (+0.008 to +0.017) | 0.000 | +0.015 (+0.008 to +0.022) | +0.012 (+0.003 to +0.021) | 0.006 |
+| TabPFN - LR i3 (planned) | +0.028 (+0.021 to +0.036) | 0.003 | +0.067 (+0.049 to +0.083) | +0.014 (+0.005 to +0.023) | 0.003 |
+| TabPFN - RF i3 (planned) | +0.025 (+0.018 to +0.032) | 0.003 | +0.037 (+0.024 to +0.048) | +0.018 (+0.006 to +0.030) | 0.003 |
+| TabPFN - XGBoost i3 (planned) | +0.022 (+0.016 to +0.028) | 0.003 | +0.029 (+0.018 to +0.040) | +0.020 (+0.009 to +0.031) | < 0.001 |
+| TabPFN - LR i0 (post hoc) | +0.007 (+0.003 to +0.011) | 0.003 | +0.009 (+0.003 to +0.015) | +0.008 (+0.001 to +0.015) | 0.035 |
+| TabPFN - RF i0 (post hoc) | +0.017 (+0.011 to +0.023) | 0.003 | +0.018 (+0.009 to +0.026) | +0.016 (+0.005 to +0.028) | 0.004 |
+| TabPFN - XGBoost i0 (post hoc) | +0.012 (+0.008 to +0.017) | 0.003 | +0.015 (+0.008 to +0.022) | +0.012 (+0.003 to +0.021) | 0.006 |
 
 The difference between TabPFN and LR without class weights is +0.007 (95% CI 0.003 to
 0.011): statistically significant but small, and post hoc. It is about a quarter of the difference to the
@@ -114,7 +118,10 @@ constant; negative = better; `a2_brier_vs_constant.csv`):
 | Shanghai | t2 | TabPFN i0 | 0.034 | 0.038 | -0.004 (-0.007 to -0.000) | better than constant |
 | Shanghai | t2 | XGBoost i1 | 0.037 | 0.038 | -0.001 (-0.005 to +0.004) | not distinguishable from constant |
 
-Every model ranks DM cases well above their prevalence, but DM recall under the chosen rule stays low in t1. On the
+Every model ranks DM cases well above their prevalence, but DM recall under the chosen rule stays low in t1. In
+NHANES t1, TabPFN has a lower DM recall than LR without class weights (0.240 vs 0.353) despite its
+higher macro AUROC (0.776 vs 0.769): a better ranking does not by itself give more DM cases found
+under the chosen rule. On the
 Brier score most models beat the constant predictor; Shanghai t1 RF i1, Shanghai t2 XGBoost i1 cannot be distinguished from it, and NHANES t1 LR i3 is
 worse than it.
 
@@ -197,8 +204,8 @@ Claim that removing class weights changed RF and XGBoost (NHANES t1) by less tha
 | test, final tuned models | XGBoost | auroc | +0.009 (+0.005 to +0.014) |
 | test, final tuned models | XGBoost | auroc_pre | +0.014 (+0.006 to +0.022) |
 | test, final tuned models | XGBoost | auroc_dm | +0.008 (+0.001 to +0.016) |
-| dev cv, default models (15 folds) | RF | auroc | +0.001 (p = 0.65) |
-| dev cv, default models (15 folds) | XGBoost | auroc | +0.006 (p = 0.19) |
+| dev cv, default models (15 folds) | RF | auroc | +0.001 (p = 0.654) |
+| dev cv, default models (15 folds) | XGBoost | auroc | +0.006 (p = 0.192) |
 
 For macro AUROC the point estimates are below 0.010, but on the test set both gains are significantly above 0 and their
 upper bounds exceed 0.010; the prediabetes AUROC gains exceed 0.010.
@@ -271,25 +278,25 @@ and metric (`C_f1_vs_f2/c_f2_minus_f1.csv`; f1 predictions `test_predictions_f1.
 
 |  | model | macro AUROC / AUROC | DM AUROC | prediabetes AUROC | DM AUPRC |
 |---|---|---|---|---|---|
-| Shanghai t1 | LR i0 | +0.013 (-0.005 to +0.030), p_holm 0.402 | +0.041 (+0.010 to +0.073), p_holm 0.040 | -0.008 (-0.029 to +0.015), p_holm 1.000 | +0.164 (+0.070 to +0.247), p_holm 0.006 |
-| Shanghai t1 | RF i1 | +0.023 (+0.002 to +0.044), p_holm 0.128 | +0.008 (-0.029 to +0.044), p_holm 0.688 | +0.034 (+0.006 to +0.062), p_holm 0.072 | +0.112 (+0.020 to +0.213), p_holm 0.008 |
-| Shanghai t1 | XGBoost i0 | +0.007 (-0.010 to +0.023), p_holm 0.462 | +0.023 (-0.008 to +0.054), p_holm 0.462 | -0.007 (-0.028 to +0.016), p_holm 1.000 | +0.143 (+0.054 to +0.234), p_holm 0.000 |
-| Shanghai t2 | LR i0 | +0.029 (-0.000 to +0.059), p_holm 0.208 |  |  | +0.157 (+0.064 to +0.243), p_holm 0.008 |
-| Shanghai t2 | RF i0 | -0.010 (-0.055 to +0.031), p_holm 1.000 |  |  | +0.135 (+0.047 to +0.219), p_holm 0.008 |
-| Shanghai t2 | XGBoost i1 | +0.018 (-0.037 to +0.073), p_holm 1.000 |  |  | +0.125 (+0.027 to +0.227), p_holm 0.010 |
-| Shanghai t1 | TabPFN i0 | +0.011 (-0.007 to +0.029), p_holm 0.402 | +0.019 (-0.014 to +0.052), p_holm 0.528 | +0.003 (-0.017 to +0.027), p_holm 1.000 | +0.126 (+0.039 to +0.220), p_holm 0.008 |
-| Shanghai t2 | TabPFN i0 | +0.018 (-0.014 to +0.050), p_holm 0.918 |  |  | +0.128 (+0.034 to +0.218), p_holm 0.008 |
-| NHANES t1 | LR i3 | +0.013 (+0.004 to +0.023), p_holm 0.000 | +0.020 (+0.004 to +0.038), p_holm 0.014 | -0.003 (-0.018 to +0.012), p_holm 0.692 | +0.041 (+0.005 to +0.077), p_holm 0.028 |
-| NHANES t1 | RF i3 | +0.025 (+0.014 to +0.035), p_holm 0.000 | +0.041 (+0.023 to +0.060), p_holm 0.000 | +0.020 (+0.005 to +0.034), p_holm 0.020 | +0.051 (+0.016 to +0.088), p_holm 0.004 |
-| NHANES t1 | XGBoost i3 | +0.030 (+0.020 to +0.040), p_holm 0.000 | +0.039 (+0.023 to +0.057), p_holm 0.000 | +0.026 (+0.011 to +0.040), p_holm 0.008 | +0.067 (+0.034 to +0.102), p_holm 0.000 |
-| NHANES t2 | LR i0 | +0.023 (+0.006 to +0.040), p_holm 0.008 |  |  | +0.045 (+0.012 to +0.082), p_holm 0.010 |
-| NHANES t2 | RF i0 | +0.025 (+0.005 to +0.047), p_holm 0.012 |  |  | +0.049 (+0.016 to +0.085), p_holm 0.008 |
-| NHANES t2 | XGBoost i0 | +0.028 (+0.014 to +0.045), p_holm 0.000 |  |  | +0.072 (+0.035 to +0.110), p_holm 0.000 |
-| NHANES t1 | TabPFN i0 | +0.022 (+0.015 to +0.031), p_holm 0.000 | +0.030 (+0.016 to +0.047), p_holm 0.000 | +0.016 (+0.006 to +0.025), p_holm 0.008 | +0.063 (+0.025 to +0.103), p_holm 0.000 |
-| NHANES t2 | TabPFN i0 | +0.030 (+0.015 to +0.047), p_holm 0.000 |  |  | +0.062 (+0.028 to +0.103), p_holm 0.000 |
-| NHANES t1 | LR i0 (post hoc) | +0.019 (+0.011 to +0.027), p_holm 0.000 | +0.024 (+0.008 to +0.041), p_holm 0.004 | +0.012 (+0.003 to +0.021), p_holm 0.020 | +0.048 (+0.015 to +0.085), p_holm 0.004 |
-| NHANES t1 | RF i0 (post hoc) | +0.022 (+0.014 to +0.031), p_holm 0.000 | +0.029 (+0.013 to +0.046), p_holm 0.004 | +0.017 (+0.008 to +0.028), p_holm 0.000 | +0.063 (+0.029 to +0.098), p_holm 0.000 |
-| NHANES t1 | XGBoost i0 (post hoc) | +0.019 (+0.011 to +0.028), p_holm 0.000 | +0.027 (+0.012 to +0.044), p_holm 0.000 | +0.013 (+0.003 to +0.023), p_holm 0.020 | +0.061 (+0.029 to +0.099), p_holm 0.000 |
+| Shanghai t1 | LR i0 | +0.013 (-0.005 to +0.030), p_holm 0.405 | +0.041 (+0.010 to +0.073), p_holm 0.044 | -0.008 (-0.029 to +0.015), p_holm 1.000 | +0.164 (+0.070 to +0.247), p_holm 0.009 |
+| Shanghai t1 | RF i1 | +0.023 (+0.002 to +0.044), p_holm 0.132 | +0.008 (-0.029 to +0.044), p_holm 0.688 | +0.034 (+0.006 to +0.062), p_holm 0.076 | +0.112 (+0.020 to +0.213), p_holm 0.010 |
+| Shanghai t1 | XGBoost i0 | +0.007 (-0.010 to +0.023), p_holm 0.463 | +0.023 (-0.008 to +0.054), p_holm 0.465 | -0.007 (-0.028 to +0.016), p_holm 1.000 | +0.143 (+0.054 to +0.234), p_holm 0.004 |
+| Shanghai t2 | LR i0 | +0.029 (-0.000 to +0.059), p_holm 0.212 |  |  | +0.157 (+0.064 to +0.243), p_holm 0.012 |
+| Shanghai t2 | RF i0 | -0.010 (-0.055 to +0.031), p_holm 1.000 |  |  | +0.135 (+0.047 to +0.219), p_holm 0.012 |
+| Shanghai t2 | XGBoost i1 | +0.018 (-0.037 to +0.073), p_holm 1.000 |  |  | +0.125 (+0.027 to +0.227), p_holm 0.012 |
+| Shanghai t1 | TabPFN i0 | +0.011 (-0.007 to +0.029), p_holm 0.405 | +0.019 (-0.014 to +0.052), p_holm 0.529 | +0.003 (-0.017 to +0.027), p_holm 1.000 | +0.126 (+0.039 to +0.220), p_holm 0.010 |
+| Shanghai t2 | TabPFN i0 | +0.018 (-0.014 to +0.050), p_holm 0.920 |  |  | +0.128 (+0.034 to +0.218), p_holm 0.012 |
+| NHANES t1 | LR i3 | +0.013 (+0.004 to +0.023), p_holm 0.004 | +0.020 (+0.004 to +0.038), p_holm 0.015 | -0.003 (-0.018 to +0.012), p_holm 0.692 | +0.041 (+0.005 to +0.077), p_holm 0.029 |
+| NHANES t1 | RF i3 | +0.025 (+0.014 to +0.035), p_holm 0.004 | +0.041 (+0.023 to +0.060), p_holm 0.004 | +0.020 (+0.005 to +0.034), p_holm 0.022 | +0.051 (+0.016 to +0.088), p_holm 0.006 |
+| NHANES t1 | XGBoost i3 | +0.030 (+0.020 to +0.040), p_holm 0.004 | +0.039 (+0.023 to +0.057), p_holm 0.004 | +0.026 (+0.011 to +0.040), p_holm 0.012 | +0.067 (+0.034 to +0.102), p_holm 0.004 |
+| NHANES t2 | LR i0 | +0.023 (+0.006 to +0.040), p_holm 0.010 |  |  | +0.045 (+0.012 to +0.082), p_holm 0.011 |
+| NHANES t2 | RF i0 | +0.025 (+0.005 to +0.047), p_holm 0.013 |  |  | +0.049 (+0.016 to +0.085), p_holm 0.010 |
+| NHANES t2 | XGBoost i0 | +0.028 (+0.014 to +0.045), p_holm 0.004 |  |  | +0.072 (+0.035 to +0.110), p_holm 0.004 |
+| NHANES t1 | TabPFN i0 | +0.022 (+0.015 to +0.031), p_holm 0.004 | +0.030 (+0.016 to +0.047), p_holm 0.004 | +0.016 (+0.006 to +0.025), p_holm 0.012 | +0.063 (+0.025 to +0.103), p_holm 0.004 |
+| NHANES t2 | TabPFN i0 | +0.030 (+0.015 to +0.047), p_holm 0.004 |  |  | +0.062 (+0.028 to +0.103), p_holm 0.004 |
+| NHANES t1 | LR i0 (post hoc) | +0.019 (+0.011 to +0.027), p_holm 0.003 | +0.024 (+0.008 to +0.041), p_holm 0.006 | +0.012 (+0.003 to +0.021), p_holm 0.022 | +0.048 (+0.015 to +0.085), p_holm 0.005 |
+| NHANES t1 | RF i0 (post hoc) | +0.022 (+0.014 to +0.031), p_holm 0.003 | +0.029 (+0.013 to +0.046), p_holm 0.006 | +0.017 (+0.008 to +0.028), p_holm 0.003 | +0.063 (+0.029 to +0.098), p_holm 0.003 |
+| NHANES t1 | XGBoost i0 (post hoc) | +0.019 (+0.011 to +0.028), p_holm 0.003 | +0.027 (+0.012 to +0.044), p_holm 0.003 | +0.013 (+0.003 to +0.023), p_holm 0.022 | +0.061 (+0.029 to +0.099), p_holm 0.003 |
 
 **Shanghai DM AUPRC after excluding people with GGT > 200 U/L** (same models, evaluation subset only;
 `c_ggt_check.csv`). The exclusion removes 41 of 1762 test people, including
@@ -297,14 +304,14 @@ and metric (`C_f1_vs_f2/c_f2_minus_f1.csv`; f1 predictions `test_predictions_f1.
 
 |  | model | all test (69 DM) | p_holm (all) | GGT <= 200 (58 DM) | p_holm (GGT <= 200) |
 |---|---|---|---|---|---|
-| t1 | LR i0 | +0.164 (+0.070 to +0.247) | 0.006 | +0.058 (+0.005 to +0.133) | 0.120 |
-| t1 | RF i1 | +0.112 (+0.020 to +0.213) | 0.008 | +0.066 (-0.001 to +0.150) | 0.120 |
-| t1 | XGBoost i0 | +0.143 (+0.054 to +0.234) | 0.000 | +0.066 (+0.003 to +0.132) | 0.120 |
-| t1 | TabPFN i0 | +0.126 (+0.039 to +0.220) | 0.008 | +0.034 (-0.016 to +0.095) | 0.238 |
-| t2 | LR i0 | +0.157 (+0.064 to +0.243) | 0.008 | +0.045 (-0.007 to +0.122) | 0.448 |
-| t2 | RF i0 | +0.135 (+0.047 to +0.219) | 0.008 | +0.043 (-0.010 to +0.109) | 0.448 |
-| t2 | XGBoost i1 | +0.125 (+0.027 to +0.227) | 0.010 | +0.029 (-0.033 to +0.094) | 0.708 |
-| t2 | TabPFN i0 | +0.128 (+0.034 to +0.218) | 0.008 | +0.020 (-0.018 to +0.083) | 0.708 |
+| t1 | LR i0 | +0.164 (+0.070 to +0.247) | 0.009 | +0.058 (+0.005 to +0.133) | 0.124 |
+| t1 | RF i1 | +0.112 (+0.020 to +0.213) | 0.010 | +0.066 (-0.001 to +0.150) | 0.124 |
+| t1 | XGBoost i0 | +0.143 (+0.054 to +0.234) | 0.004 | +0.066 (+0.003 to +0.132) | 0.124 |
+| t1 | TabPFN i0 | +0.126 (+0.039 to +0.220) | 0.010 | +0.034 (-0.016 to +0.095) | 0.239 |
+| t2 | LR i0 | +0.157 (+0.064 to +0.243) | 0.012 | +0.045 (-0.007 to +0.122) | 0.452 |
+| t2 | RF i0 | +0.135 (+0.047 to +0.219) | 0.012 | +0.043 (-0.010 to +0.109) | 0.452 |
+| t2 | XGBoost i1 | +0.125 (+0.027 to +0.227) | 0.012 | +0.029 (-0.033 to +0.094) | 0.709 |
+| t2 | TabPFN i0 | +0.128 (+0.034 to +0.218) | 0.012 | +0.020 (-0.018 to +0.083) | 0.709 |
 
 **NHANES:** the AUROC gain from routine laboratory data is shown on the test set for every model in t1 and t2
 (+0.013 to +0.030, all Holm-adjusted p < 0.05).
@@ -329,39 +336,39 @@ people (1,000 resamples), Holm over the four models within test set, features, t
 
 | test set | task | features | model | internal (trained on test set's dataset) | external (trained on the other dataset) | external - internal (95% CI) | p_holm |
 |---|---|---|---|---|---|---|---|
-| Shanghai | t1 | f1 (9) | LR | 0.672 (0.641 to 0.704) | 0.661 (0.628 to 0.694) | -0.011 (-0.019 to -0.003) | 0.006 |
-| Shanghai | t1 | f1 (9) | RF | 0.676 (0.648 to 0.705) | 0.639 (0.605 to 0.670) | -0.037 (-0.057 to -0.016) | 0.000 |
-| Shanghai | t1 | f1 (9) | XGBoost | 0.670 (0.639 to 0.702) | 0.634 (0.601 to 0.666) | -0.035 (-0.050 to -0.020) | 0.000 |
-| Shanghai | t1 | f1 (9) | TabPFN | 0.680 (0.651 to 0.712) | 0.653 (0.621 to 0.686) | -0.028 (-0.040 to -0.016) | 0.000 |
-| Shanghai | t1 | f2 (39) | LR | 0.686 (0.656 to 0.718) | 0.676 (0.644 to 0.709) | -0.010 (-0.024 to +0.004) | 0.384 |
-| Shanghai | t1 | f2 (39) | RF | 0.684 (0.654 to 0.717) | 0.678 (0.647 to 0.708) | -0.007 (-0.025 to +0.011) | 0.656 |
-| Shanghai | t1 | f2 (39) | XGBoost | 0.682 (0.651 to 0.713) | 0.673 (0.641 to 0.703) | -0.009 (-0.026 to +0.009) | 0.656 |
-| Shanghai | t1 | f2 (39) | TabPFN | 0.697 (0.669 to 0.729) | 0.674 (0.644 to 0.705) | -0.023 (-0.039 to -0.009) | 0.008 |
-| Shanghai | t2 | f1 (9) | LR | 0.755 (0.699 to 0.811) | 0.725 (0.665 to 0.783) | -0.030 (-0.049 to -0.011) | 0.002 |
-| Shanghai | t2 | f1 (9) | RF | 0.756 (0.700 to 0.812) | 0.656 (0.593 to 0.718) | -0.100 (-0.139 to -0.063) | 0.000 |
-| Shanghai | t2 | f1 (9) | XGBoost | 0.759 (0.703 to 0.814) | 0.667 (0.606 to 0.729) | -0.092 (-0.127 to -0.060) | 0.000 |
-| Shanghai | t2 | f1 (9) | TabPFN | 0.755 (0.696 to 0.811) | 0.704 (0.643 to 0.759) | -0.051 (-0.080 to -0.026) | 0.000 |
-| Shanghai | t2 | f2 (39) | LR | 0.786 (0.734 to 0.836) | 0.756 (0.698 to 0.815) | -0.030 (-0.059 to -0.004) | 0.054 |
+| Shanghai | t1 | f1 (9) | LR | 0.672 (0.641 to 0.704) | 0.661 (0.628 to 0.694) | -0.011 (-0.019 to -0.003) | 0.007 |
+| Shanghai | t1 | f1 (9) | RF | 0.676 (0.648 to 0.705) | 0.639 (0.605 to 0.670) | -0.037 (-0.057 to -0.016) | 0.004 |
+| Shanghai | t1 | f1 (9) | XGBoost | 0.670 (0.639 to 0.702) | 0.634 (0.601 to 0.666) | -0.035 (-0.050 to -0.020) | 0.004 |
+| Shanghai | t1 | f1 (9) | TabPFN | 0.680 (0.651 to 0.712) | 0.653 (0.621 to 0.686) | -0.028 (-0.040 to -0.016) | 0.004 |
+| Shanghai | t1 | f2 (39) | LR | 0.686 (0.656 to 0.718) | 0.676 (0.644 to 0.709) | -0.010 (-0.024 to +0.004) | 0.387 |
+| Shanghai | t1 | f2 (39) | RF | 0.684 (0.654 to 0.717) | 0.678 (0.647 to 0.708) | -0.007 (-0.025 to +0.011) | 0.657 |
+| Shanghai | t1 | f2 (39) | XGBoost | 0.682 (0.651 to 0.713) | 0.673 (0.641 to 0.703) | -0.009 (-0.026 to +0.009) | 0.657 |
+| Shanghai | t1 | f2 (39) | TabPFN | 0.697 (0.669 to 0.729) | 0.674 (0.644 to 0.705) | -0.023 (-0.039 to -0.009) | 0.012 |
+| Shanghai | t2 | f1 (9) | LR | 0.755 (0.699 to 0.811) | 0.725 (0.665 to 0.783) | -0.030 (-0.049 to -0.011) | 0.004 |
+| Shanghai | t2 | f1 (9) | RF | 0.756 (0.700 to 0.812) | 0.656 (0.593 to 0.718) | -0.100 (-0.139 to -0.063) | 0.004 |
+| Shanghai | t2 | f1 (9) | XGBoost | 0.759 (0.703 to 0.814) | 0.667 (0.606 to 0.729) | -0.092 (-0.127 to -0.060) | 0.004 |
+| Shanghai | t2 | f1 (9) | TabPFN | 0.755 (0.696 to 0.811) | 0.704 (0.643 to 0.759) | -0.051 (-0.080 to -0.026) | 0.004 |
+| Shanghai | t2 | f2 (39) | LR | 0.786 (0.734 to 0.836) | 0.756 (0.698 to 0.815) | -0.030 (-0.059 to -0.004) | 0.057 |
 | Shanghai | t2 | f2 (39) | RF | 0.755 (0.691 to 0.817) | 0.757 (0.697 to 0.814) | +0.002 (-0.052 to +0.052) | 1.000 |
 | Shanghai | t2 | f2 (39) | XGBoost | 0.766 (0.706 to 0.826) | 0.763 (0.710 to 0.818) | -0.003 (-0.042 to +0.033) | 1.000 |
-| Shanghai | t2 | f2 (39) | TabPFN | 0.796 (0.746 to 0.848) | 0.738 (0.680 to 0.797) | -0.058 (-0.093 to -0.027) | 0.000 |
+| Shanghai | t2 | f2 (39) | TabPFN | 0.796 (0.746 to 0.848) | 0.738 (0.680 to 0.797) | -0.058 (-0.093 to -0.027) | 0.004 |
 | Shanghai | t2 | published inputs | CDRS |  |  | AUROC 0.712 (0.652 to 0.775) |  |
-| NHANES | t1 | f1 (9) | LR | 0.740 (0.724 to 0.754) | 0.726 (0.711 to 0.740) | -0.014 (-0.021 to -0.007) | 0.000 |
-| NHANES | t1 | f1 (9) | RF | 0.731 (0.715 to 0.745) | 0.668 (0.652 to 0.684) | -0.063 (-0.078 to -0.047) | 0.000 |
-| NHANES | t1 | f1 (9) | XGBoost | 0.735 (0.720 to 0.749) | 0.701 (0.686 to 0.716) | -0.034 (-0.045 to -0.022) | 0.000 |
-| NHANES | t1 | f1 (9) | TabPFN | 0.742 (0.727 to 0.757) | 0.683 (0.668 to 0.700) | -0.059 (-0.072 to -0.045) | 0.000 |
-| NHANES | t1 | f2 (39) | LR | 0.761 (0.748 to 0.775) | 0.738 (0.724 to 0.752) | -0.023 (-0.032 to -0.016) | 0.000 |
-| NHANES | t1 | f2 (39) | RF | 0.758 (0.745 to 0.772) | 0.711 (0.695 to 0.726) | -0.047 (-0.058 to -0.038) | 0.000 |
-| NHANES | t1 | f2 (39) | XGBoost | 0.758 (0.745 to 0.772) | 0.715 (0.699 to 0.730) | -0.044 (-0.055 to -0.033) | 0.000 |
-| NHANES | t1 | f2 (39) | TabPFN | 0.769 (0.755 to 0.783) | 0.727 (0.712 to 0.742) | -0.042 (-0.052 to -0.032) | 0.000 |
-| NHANES | t2 | f1 (9) | LR | 0.769 (0.743 to 0.794) | 0.755 (0.729 to 0.779) | -0.014 (-0.029 to +0.001) | 0.066 |
-| NHANES | t2 | f1 (9) | RF | 0.750 (0.724 to 0.775) | 0.707 (0.678 to 0.735) | -0.042 (-0.071 to -0.014) | 0.004 |
-| NHANES | t2 | f1 (9) | XGBoost | 0.765 (0.739 to 0.788) | 0.695 (0.668 to 0.723) | -0.069 (-0.097 to -0.041) | 0.000 |
-| NHANES | t2 | f1 (9) | TabPFN | 0.766 (0.740 to 0.792) | 0.700 (0.672 to 0.727) | -0.067 (-0.093 to -0.039) | 0.000 |
-| NHANES | t2 | f2 (39) | LR | 0.796 (0.773 to 0.820) | 0.771 (0.745 to 0.795) | -0.026 (-0.043 to -0.010) | 0.004 |
-| NHANES | t2 | f2 (39) | RF | 0.782 (0.757 to 0.809) | 0.725 (0.695 to 0.754) | -0.057 (-0.084 to -0.033) | 0.000 |
-| NHANES | t2 | f2 (39) | XGBoost | 0.797 (0.773 to 0.820) | 0.727 (0.698 to 0.754) | -0.071 (-0.095 to -0.046) | 0.000 |
-| NHANES | t2 | f2 (39) | TabPFN | 0.801 (0.777 to 0.825) | 0.751 (0.727 to 0.777) | -0.050 (-0.071 to -0.028) | 0.000 |
+| NHANES | t1 | f1 (9) | LR | 0.740 (0.724 to 0.754) | 0.726 (0.711 to 0.740) | -0.014 (-0.021 to -0.007) | 0.004 |
+| NHANES | t1 | f1 (9) | RF | 0.731 (0.715 to 0.745) | 0.668 (0.652 to 0.684) | -0.063 (-0.078 to -0.047) | 0.004 |
+| NHANES | t1 | f1 (9) | XGBoost | 0.735 (0.720 to 0.749) | 0.701 (0.686 to 0.716) | -0.034 (-0.045 to -0.022) | 0.004 |
+| NHANES | t1 | f1 (9) | TabPFN | 0.742 (0.727 to 0.757) | 0.683 (0.668 to 0.700) | -0.059 (-0.072 to -0.045) | 0.004 |
+| NHANES | t1 | f2 (39) | LR | 0.761 (0.748 to 0.775) | 0.738 (0.724 to 0.752) | -0.023 (-0.032 to -0.016) | 0.004 |
+| NHANES | t1 | f2 (39) | RF | 0.758 (0.745 to 0.772) | 0.711 (0.695 to 0.726) | -0.047 (-0.058 to -0.038) | 0.004 |
+| NHANES | t1 | f2 (39) | XGBoost | 0.758 (0.745 to 0.772) | 0.715 (0.699 to 0.730) | -0.044 (-0.055 to -0.033) | 0.004 |
+| NHANES | t1 | f2 (39) | TabPFN | 0.769 (0.755 to 0.783) | 0.727 (0.712 to 0.742) | -0.042 (-0.052 to -0.032) | 0.004 |
+| NHANES | t2 | f1 (9) | LR | 0.769 (0.743 to 0.794) | 0.755 (0.729 to 0.779) | -0.014 (-0.029 to +0.001) | 0.067 |
+| NHANES | t2 | f1 (9) | RF | 0.750 (0.724 to 0.775) | 0.707 (0.678 to 0.735) | -0.042 (-0.071 to -0.014) | 0.006 |
+| NHANES | t2 | f1 (9) | XGBoost | 0.765 (0.739 to 0.788) | 0.695 (0.668 to 0.723) | -0.069 (-0.097 to -0.041) | 0.004 |
+| NHANES | t2 | f1 (9) | TabPFN | 0.766 (0.740 to 0.792) | 0.700 (0.672 to 0.727) | -0.067 (-0.093 to -0.039) | 0.004 |
+| NHANES | t2 | f2 (39) | LR | 0.796 (0.773 to 0.820) | 0.771 (0.745 to 0.795) | -0.026 (-0.043 to -0.010) | 0.005 |
+| NHANES | t2 | f2 (39) | RF | 0.782 (0.757 to 0.809) | 0.725 (0.695 to 0.754) | -0.057 (-0.084 to -0.033) | 0.004 |
+| NHANES | t2 | f2 (39) | XGBoost | 0.797 (0.773 to 0.820) | 0.727 (0.698 to 0.754) | -0.071 (-0.095 to -0.046) | 0.004 |
+| NHANES | t2 | f2 (39) | TabPFN | 0.801 (0.777 to 0.825) | 0.751 (0.727 to 0.777) | -0.050 (-0.071 to -0.028) | 0.004 |
 | NHANES | t2 | published inputs | CDRS |  |  | AUROC 0.748 (0.720 to 0.776) |  |
 
 **Primary f2, other metrics, t1** (same test set compared only; calibration of the raw probabilities, one vs rest):
@@ -458,59 +465,62 @@ over the 8 cells; `d2_lr_minus_tabpfn_external.csv`):
 
 | test set | trained on | features | task | LR - TabPFN AUROC (95% CI) | p | p_holm |
 |---|---|---|---|---|---|---|
-| Shanghai | NHANES | f1 (9) | t1 | +0.008 (+0.000 to +0.016) | 0.050 | 0.150 |
-| Shanghai | NHANES | f1 (9) | t2 | +0.021 (+0.003 to +0.039) | 0.028 | 0.130 |
+| Shanghai | NHANES | f1 (9) | t1 | +0.008 (+0.000 to +0.016) | 0.051 | 0.153 |
+| Shanghai | NHANES | f1 (9) | t2 | +0.021 (+0.003 to +0.039) | 0.029 | 0.135 |
 | Shanghai | NHANES | f2 (39) | t1 | +0.002 (-0.008 to +0.013) | 0.700 | 0.700 |
-| Shanghai | NHANES | f2 (39) | t2 | +0.018 (-0.000 to +0.039) | 0.056 | 0.150 |
-| NHANES | Shanghai | f1 (9) | t1 | +0.042 (+0.032 to +0.052) | < 0.001 | < 0.001 |
-| NHANES | Shanghai | f1 (9) | t2 | +0.055 (+0.039 to +0.070) | < 0.001 | < 0.001 |
-| NHANES | Shanghai | f2 (39) | t1 | +0.011 (+0.002 to +0.020) | 0.026 | 0.130 |
-| NHANES | Shanghai | f2 (39) | t2 | +0.020 (+0.004 to +0.035) | 0.020 | 0.120 |
+| Shanghai | NHANES | f2 (39) | t2 | +0.018 (-0.000 to +0.039) | 0.057 | 0.153 |
+| NHANES | Shanghai | f1 (9) | t1 | +0.042 (+0.032 to +0.052) | < 0.001 | 0.008 |
+| NHANES | Shanghai | f1 (9) | t2 | +0.055 (+0.039 to +0.070) | < 0.001 | 0.008 |
+| NHANES | Shanghai | f2 (39) | t1 | +0.011 (+0.002 to +0.020) | 0.027 | 0.135 |
+| NHANES | Shanghai | f2 (39) | t2 | +0.020 (+0.004 to +0.035) | 0.021 | 0.126 |
 
 LR transfers better than TabPFN in 2 of 8 cells (NHANES test set, f1 t1; NHANES test set, f1 t2). In the other cells the difference is
 not shown after Holm adjustment, so LR ranks above TabPFN on the point estimate only.
 
-**Model - CDRS on the same test set, t2** (paired bootstrap of AUROC, 1,000 resamples, Holm over all
-32 comparisons; `d2_minus_cdrs.csv`):
+**Model - CDRS on the same test set, t2** (DeLong test of AUROC on the same people, primary; paired bootstrap with
+20,000 resamples as a check; Holm over all 32 comparisons for each;
+`d2_minus_cdrs.csv`). The earlier version used a 1,000-resample bootstrap, whose smallest p (1/1001) is too coarse for
+Holm over 32 tests:
 
-| test set | trained on | direction | features | model | model - CDRS AUROC (95% CI) | p_holm |
-|---|---|---|---|---|---|---|
-| Shanghai | Shanghai | internal | f1 (9) | LR | +0.043 (+0.013 to +0.072) | 0.126 |
-| Shanghai | Shanghai | internal | f1 (9) | RF | +0.044 (+0.014 to +0.074) | 0.048 |
-| Shanghai | Shanghai | internal | f1 (9) | XGBoost | +0.047 (+0.014 to +0.080) | 0.126 |
-| Shanghai | Shanghai | internal | f1 (9) | TabPFN | +0.043 (+0.015 to +0.070) | < 0.001 |
-| Shanghai | Shanghai | internal | f2 (39) | LR | +0.074 (+0.036 to +0.115) | 0.048 |
-| Shanghai | Shanghai | internal | f2 (39) | RF | +0.043 (-0.011 to +0.089) | 1.000 |
-| Shanghai | Shanghai | internal | f2 (39) | XGBoost | +0.054 (+0.011 to +0.097) | 0.270 |
-| Shanghai | Shanghai | internal | f2 (39) | TabPFN | +0.084 (+0.048 to +0.122) | < 0.001 |
-| Shanghai | NHANES | external | f1 (9) | LR | +0.013 (-0.013 to +0.038) | 1.000 |
-| Shanghai | NHANES | external | f1 (9) | RF | -0.056 (-0.093 to -0.022) | 0.048 |
-| Shanghai | NHANES | external | f1 (9) | XGBoost | -0.045 (-0.080 to -0.015) | 0.126 |
-| Shanghai | NHANES | external | f1 (9) | TabPFN | -0.008 (-0.045 to +0.022) | 1.000 |
-| Shanghai | NHANES | external | f2 (39) | LR | +0.044 (+0.011 to +0.079) | 0.136 |
-| Shanghai | NHANES | external | f2 (39) | RF | +0.045 (-0.012 to +0.094) | 1.000 |
-| Shanghai | NHANES | external | f2 (39) | XGBoost | +0.051 (+0.009 to +0.086) | 0.192 |
-| Shanghai | NHANES | external | f2 (39) | TabPFN | +0.026 (-0.015 to +0.062) | 1.000 |
-| NHANES | NHANES | internal | f1 (9) | LR | +0.021 (+0.003 to +0.037) | 0.364 |
-| NHANES | NHANES | internal | f1 (9) | RF | +0.002 (-0.018 to +0.020) | 1.000 |
-| NHANES | NHANES | internal | f1 (9) | XGBoost | +0.016 (-0.001 to +0.034) | 1.000 |
-| NHANES | NHANES | internal | f1 (9) | TabPFN | +0.018 (+0.001 to +0.036) | 0.520 |
-| NHANES | NHANES | internal | f2 (39) | LR | +0.048 (+0.028 to +0.070) | < 0.001 |
-| NHANES | NHANES | internal | f2 (39) | RF | +0.034 (+0.010 to +0.060) | 0.126 |
-| NHANES | NHANES | internal | f2 (39) | XGBoost | +0.049 (+0.027 to +0.071) | < 0.001 |
-| NHANES | NHANES | internal | f2 (39) | TabPFN | +0.053 (+0.032 to +0.076) | < 0.001 |
-| NHANES | Shanghai | external | f1 (9) | LR | +0.006 (-0.013 to +0.026) | 1.000 |
-| NHANES | Shanghai | external | f1 (9) | RF | -0.041 (-0.065 to -0.016) | < 0.001 |
-| NHANES | Shanghai | external | f1 (9) | XGBoost | -0.053 (-0.076 to -0.027) | < 0.001 |
-| NHANES | Shanghai | external | f1 (9) | TabPFN | -0.049 (-0.074 to -0.024) | < 0.001 |
-| NHANES | Shanghai | external | f2 (39) | LR | +0.022 (-0.005 to +0.047) | 1.000 |
-| NHANES | Shanghai | external | f2 (39) | RF | -0.023 (-0.052 to +0.006) | 1.000 |
-| NHANES | Shanghai | external | f2 (39) | XGBoost | -0.022 (-0.048 to +0.006) | 1.000 |
-| NHANES | Shanghai | external | f2 (39) | TabPFN | +0.003 (-0.023 to +0.028) | 1.000 |
+| test set | trained on | direction | features | model | model - CDRS AUROC, DeLong (95% CI) | p_holm, DeLong | bootstrap 95% CI | p_holm, bootstrap |
+|---|---|---|---|---|---|---|---|---|
+| Shanghai | Shanghai | internal | f1 (9) | LR | +0.043 (+0.011 to +0.075) | 0.151 | +0.011 to +0.074 | 0.173 |
+| Shanghai | Shanghai | internal | f1 (9) | RF | +0.044 (+0.014 to +0.074) | 0.093 | +0.014 to +0.075 | 0.089 |
+| Shanghai | Shanghai | internal | f1 (9) | XGBoost | +0.047 (+0.012 to +0.082) | 0.163 | +0.011 to +0.082 | 0.183 |
+| Shanghai | Shanghai | internal | f1 (9) | TabPFN | +0.043 (+0.013 to +0.072) | 0.095 | +0.013 to +0.072 | 0.107 |
+| Shanghai | Shanghai | internal | f2 (39) | LR | +0.074 (+0.034 to +0.114) | 0.008 | +0.034 to +0.115 | 0.012 |
+| Shanghai | Shanghai | internal | f2 (39) | RF | +0.043 (-0.006 to +0.092) | 0.931 | -0.005 to +0.093 | 0.909 |
+| Shanghai | Shanghai | internal | f2 (39) | XGBoost | +0.054 (+0.010 to +0.098) | 0.228 | +0.009 to +0.098 | 0.250 |
+| Shanghai | Shanghai | internal | f2 (39) | TabPFN | +0.084 (+0.047 to +0.121) | < 0.001 | +0.048 to +0.122 | 0.002 |
+| Shanghai | NHANES | external | f1 (9) | LR | +0.013 (-0.014 to +0.040) | 1.000 | -0.015 to +0.040 | 1.000 |
+| Shanghai | NHANES | external | f1 (9) | RF | -0.056 (-0.094 to -0.018) | 0.087 | -0.094 to -0.018 | 0.073 |
+| Shanghai | NHANES | external | f1 (9) | XGBoost | -0.045 (-0.079 to -0.011) | 0.177 | -0.080 to -0.010 | 0.212 |
+| Shanghai | NHANES | external | f1 (9) | TabPFN | -0.008 (-0.043 to +0.026) | 1.000 | -0.044 to +0.026 | 1.000 |
+| Shanghai | NHANES | external | f2 (39) | LR | +0.044 (+0.011 to +0.077) | 0.169 | +0.010 to +0.078 | 0.174 |
+| Shanghai | NHANES | external | f2 (39) | RF | +0.045 (-0.009 to +0.098) | 0.931 | -0.010 to +0.098 | 0.909 |
+| Shanghai | NHANES | external | f2 (39) | XGBoost | +0.051 (+0.011 to +0.091) | 0.206 | +0.010 to +0.091 | 0.226 |
+| Shanghai | NHANES | external | f2 (39) | TabPFN | +0.026 (-0.013 to +0.065) | 1.000 | -0.014 to +0.065 | 1.000 |
+| NHANES | NHANES | internal | f1 (9) | LR | +0.021 (+0.004 to +0.037) | 0.228 | +0.004 to +0.037 | 0.226 |
+| NHANES | NHANES | internal | f1 (9) | RF | +0.002 (-0.017 to +0.020) | 1.000 | -0.017 to +0.020 | 1.000 |
+| NHANES | NHANES | internal | f1 (9) | XGBoost | +0.016 (-0.001 to +0.034) | 0.776 | -0.001 to +0.034 | 0.725 |
+| NHANES | NHANES | internal | f1 (9) | TabPFN | +0.018 (+0.001 to +0.035) | 0.490 | +0.001 to +0.035 | 0.471 |
+| NHANES | NHANES | internal | f2 (39) | LR | +0.048 (+0.027 to +0.069) | < 0.001 | +0.028 to +0.069 | 0.002 |
+| NHANES | NHANES | internal | f2 (39) | RF | +0.034 (+0.010 to +0.058) | 0.112 | +0.010 to +0.058 | 0.112 |
+| NHANES | NHANES | internal | f2 (39) | XGBoost | +0.049 (+0.027 to +0.071) | < 0.001 | +0.027 to +0.071 | 0.002 |
+| NHANES | NHANES | internal | f2 (39) | TabPFN | +0.053 (+0.031 to +0.074) | < 0.001 | +0.031 to +0.075 | 0.002 |
+| NHANES | Shanghai | external | f1 (9) | LR | +0.006 (-0.013 to +0.026) | 1.000 | -0.013 to +0.026 | 1.000 |
+| NHANES | Shanghai | external | f1 (9) | RF | -0.041 (-0.065 to -0.017) | 0.022 | -0.065 to -0.017 | 0.019 |
+| NHANES | Shanghai | external | f1 (9) | XGBoost | -0.053 (-0.077 to -0.028) | < 0.001 | -0.078 to -0.028 | 0.002 |
+| NHANES | Shanghai | external | f1 (9) | TabPFN | -0.049 (-0.073 to -0.024) | 0.003 | -0.073 to -0.024 | 0.004 |
+| NHANES | Shanghai | external | f2 (39) | LR | +0.022 (-0.004 to +0.048) | 0.931 | -0.004 to +0.048 | 0.909 |
+| NHANES | Shanghai | external | f2 (39) | RF | -0.023 (-0.051 to +0.005) | 0.931 | -0.051 to +0.005 | 0.909 |
+| NHANES | Shanghai | external | f2 (39) | XGBoost | -0.022 (-0.048 to +0.004) | 0.931 | -0.048 to +0.004 | 0.909 |
+| NHANES | Shanghai | external | f2 (39) | TabPFN | +0.003 (-0.022 to +0.028) | 1.000 | -0.022 to +0.028 | 1.000 |
 
-Internally trained models have a higher AUROC than CDRS (Holm-adjusted p < 0.05) in 7 of 16
-comparisons. Externally trained models: higher in 0 and lower in 4 of 16 comparisons; for the rest
-no difference from CDRS is shown after Holm adjustment, which does not show equivalence.
+Internally trained models have a higher AUROC than CDRS (DeLong, Holm-adjusted p < 0.05) in 5 of 16
+comparisons (all f2). Externally trained models: higher in 0 and lower in 3 of 16
+comparisons (lower: RF, XGBoost, TabPFN (f1, trained on Shanghai, tested on NHANES)); for the rest no difference from CDRS is shown after Holm adjustment, which does not show
+equivalence. The bootstrap check gives the same counts.
 
 **Independent check** (recomputed with scikit-learn directly from the saved probabilities, without
 `src/evaluation.py`; `d2_independent_check.csv`): the largest absolute difference from the reported value is
@@ -533,7 +543,9 @@ no difference from CDRS is shown after Holm adjustment, which does not show equi
 
 1. **"Routine laboratory data improve performance in both main datasets."** Change. Shown for NHANES (AUROC, both
    tasks, all models). For Shanghai an AUROC gain is not demonstrated on the test set; the DM AUPRC gain is
-   concentrated in people with GGT > 200 U/L and not demonstrated in the remaining participants (C).
+   concentrated in people with GGT > 200 U/L and not demonstrated in the remaining participants. DM-vs-rest AUROC in
+   Shanghai t1 rose for LR only (+0.041, 95% CI +0.010 to +0.073, Holm p =
+   0.044; 3 other models not shown) (C).
 2. **"TabPFN is ahead at every training size, with the largest lead on small samples."** Change. Against tuned
    baselines TabPFN's mean is still higher at every size on the development set, but the lead over tuned LR is not
    largest at small sizes, and at n = 100 in Shanghai t1 TabPFN wins only 8 of 15 pairs. TabPFN was run with

@@ -381,7 +381,7 @@ def _score(task, y, p, rule):
 def _drop(task, y, p_ext, p_int, metrics):
     rows = []
     for metric in metrics:
-        bd = E.bootstrap_diff(task, y, p_ext, p_int, metric, n_boot=R.N_BOOT)
+        bd = R.bootstrap_diff(task, y, p_ext, p_int, metric, n_boot=R.N_BOOT)
         rows.append({"metric": metric, **bd})
     return rows
 

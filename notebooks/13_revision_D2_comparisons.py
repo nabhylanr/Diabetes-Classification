@@ -2,7 +2,9 @@
 
 1. External models, primary set: paired bootstrap of LR - TabPFN AUROC in all 8 cells (test set x features x task),
    Holm over the 8 cells.
-2. t2 internal and external models - CDRS on the same test set (paired bootstrap AUROC), Holm over all 32 comparisons.
+2. t2 internal and external models - CDRS on the same test set: DeLong AUROC (primary) and a 20,000-resample paired
+   bootstrap (check), Holm over all 32 comparisons for each.
+Bootstrap p values are (count + 1) / (B + 1), never 0 (src/revision.py bootstrap_p).
 3. Independent check: 10 key numbers recomputed with scikit-learn directly from the saved probabilities, without
    src/evaluation.py, next to the reported values.
     .venv/Scripts/python.exe notebooks/13_revision_D2_comparisons.py
@@ -54,7 +56,7 @@ def lr_minus_tabpfn(pr):
                 assert np.array_equal(ids, ids2)
                 rows.append({"analysis": R.POST_HOC, "test": te, "trained_on": OTHER[te], "setting": st, "task": t,
                              "comparison": "LR - TabPFN, external", "metric": "auroc",
-                             **E.bootstrap_diff(t, y, p_lr, p_tab, "auroc", n_boot=R.N_BOOT)})
+                             **R.bootstrap_diff(t, y, p_lr, p_tab, "auroc", n_boot=R.N_BOOT)})
     out = pd.DataFrame(rows)
     out["family"] = "all 8 cells"
     out = R.holm_by(out, ["family"])
@@ -63,8 +65,23 @@ def lr_minus_tabpfn(pr):
     return out
 
 
+N_BOOT_CDRS = 20000
+
+
+def _vs_cdrs(y, p, pc):
+    """DeLong (primary: diff, normal 95% ci, p) and a 20,000-resample paired bootstrap of AUROC as a check."""
+    dl = R.delong_ci(y, p, pc)
+    bs = R.paired_bootstrap("t2", y, p, pc, roc_auc_score, n_boot=N_BOOT_CDRS)
+    assert abs(bs["diff"] - dl["diff"]) < 1e-12
+    return {"auroc_model": dl["auroc_a"], "auroc_cdrs": dl["auroc_b"], "diff": dl["diff"], "ci_low": dl["ci_low"],
+            "ci_high": dl["ci_high"], "z": dl["z"], "p": dl["p"], "boot_ci_low": bs["ci_low"],
+            "boot_ci_high": bs["ci_high"], "boot_p": bs["p"], "boot_n_used": bs["n_boot_used"]}
+
+
 def minus_cdrs(pr):
-    rows = []
+    """Model - CDRS AUROC, t2. 1,000 resamples cannot give a p below 1/1001, too coarse for Holm over 32 tests, so
+    DeLong is the primary test and a 20,000-resample bootstrap the check; Holm over all 32 for each."""
+    keys, jobs = [], []
     for te in R.DATASETS:
         pc = cdrs(te)
         for tr in [te, OTHER[te]]:
@@ -72,13 +89,15 @@ def minus_cdrs(pr):
                 for m in MODELS:
                     ids, y, p = get(pr, tr, te, st, "t2", m)
                     assert len(pc) == len(y)
-                    rows.append({"analysis": R.POST_HOC, "test": te, "trained_on": tr,
+                    keys.append({"analysis": R.POST_HOC, "test": te, "trained_on": tr,
                                  "direction": "internal" if tr == te else "external", "setting": st, "model": m,
-                                 "comparison": "model - CDRS", "metric": "auroc",
-                                 **E.bootstrap_diff("t2", y, p, pc, "auroc", n_boot=R.N_BOOT)})
-    out = pd.DataFrame(rows)
+                                 "comparison": "model - CDRS", "metric": "auroc"})
+                    jobs.append((y, p, pc))
+    res = joblib.Parallel(n_jobs=-1)(joblib.delayed(_vs_cdrs)(*j) for j in jobs)
+    out = pd.DataFrame([k | {"method": "DeLong (primary)"} | r for k, r in zip(keys, res)])
     out["family"] = "all 32 comparisons"
     out = R.holm_by(out, ["family"])
+    out = R.holm_by(out, ["family"], col="boot_p", out="boot_p_holm")
     out.to_csv(D / "d2_minus_cdrs.csv", index=False)
     return out
 

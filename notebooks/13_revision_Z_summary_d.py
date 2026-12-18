@@ -10,6 +10,7 @@ MODELS = ["lr", "rf", "xgb", "tabpfn"]
 FEAT = {"t1": {"f1": "f1", "f2": "f2"}, "t2": {"f1": "f1", "f2": "f2"}}
 SETS = [("primary", ["f1", "f2"]), ("S1 no drift labs", ["f2_nodrift"]), ("S2 all 17", ["f1_all17", "f2_all17"]),
         ("S3 no waist", ["f1_nowaist", "f2_nowaist"])]
+pfmt = lambda x: "< 0.001" if x < 0.001 else f"{x:.3f}"
 NFEAT = {"f1": 9, "f2": 39, "f2_nodrift": 35, "f1_all17": 17, "f2_all17": 47, "f1_nowaist": 8, "f2_nowaist": 38}
 
 
@@ -46,7 +47,7 @@ def section(OUT, table, ci, f3, sg, NAMES):
                                  f"internal (trained on test set's dataset)": cell(_get(long, te, st, t, m, "internal", "auroc")),
                                  "external (trained on the other dataset)": cell(_get(long, te, st, t, m, "external", "auroc")),
                                  "external - internal (95% CI)": dcell(dr),
-                                 "p_holm": "" if dr is None else f3(dr.p_holm)})
+                                 "p_holm": "" if dr is None else pfmt(dr.p_holm)})
             if t == "t2":
                 c = _get(long, te, "cdrs", "t2", "cdrs", "reference", "auroc")
                 rows.append({"test set": te, "task": "t2", "features": "published inputs", "model": "CDRS",
@@ -104,7 +105,6 @@ def section(OUT, table, ci, f3, sg, NAMES):
     n_sens_sig = int((sens["p_holm"] < 0.05).sum())
 
     d = OUT / "D_cross_dataset"
-    pfmt = lambda x: "< 0.001" if x < 0.001 else f3(x)
     sz = pd.read_csv(d / "d2_sample_sizes.csv").set_index(["dataset", "split"])
     lr_tab = pd.read_csv(d / "d2_lr_minus_tabpfn_external.csv")
     lt = pd.DataFrame({"test set": lr_tab["test"], "trained on": lr_tab["trained_on"],
@@ -117,14 +117,26 @@ def section(OUT, table, ci, f3, sg, NAMES):
     cdr = pd.read_csv(d / "d2_minus_cdrs.csv")
     ct = pd.DataFrame({"test set": cdr["test"], "trained on": cdr["trained_on"], "direction": cdr["direction"],
                        "features": cdr["setting"].map(lambda x: f"{x} ({NFEAT[x]})"), "model": cdr["model"].map(NAMES),
-                       "model - CDRS AUROC (95% CI)": [ci(r["diff"], r.ci_low, r.ci_high, True) for _, r in cdr.iterrows()],
-                       "p_holm": cdr["p_holm"].map(pfmt)})
-    sig = cdr["p_holm"] < 0.05
+                       "model - CDRS AUROC, DeLong (95% CI)": [ci(r["diff"], r.ci_low, r.ci_high, True)
+                                                               for _, r in cdr.iterrows()],
+                       "p_holm, DeLong": cdr["p_holm"].map(pfmt),
+                       "bootstrap 95% CI": [f"{sg(r.boot_ci_low)} to {sg(r.boot_ci_high)}" for _, r in cdr.iterrows()],
+                       "p_holm, bootstrap": cdr["boot_p_holm"].map(pfmt)})
     ci_ = cdr["direction"] == "internal"
-    c_int_hi, c_int_n = int((sig & ci_ & (cdr["diff"] > 0)).sum()), int(ci_.sum())
-    c_ext_hi = int((sig & ~ci_ & (cdr["diff"] > 0)).sum())
-    c_ext_lo = int((sig & ~ci_ & (cdr["diff"] < 0)).sum())
-    c_ext_n = int((~ci_).sum())
+
+    def cdrs_counts(col):
+        sig = cdr[col] < 0.05
+        return (int((sig & ci_ & (cdr["diff"] > 0)).sum()), int((sig & ci_ & (cdr["diff"] < 0)).sum()),
+                int((sig & ~ci_ & (cdr["diff"] > 0)).sum()), int((sig & ~ci_ & (cdr["diff"] < 0)).sum()))
+    c_int_hi, _, c_ext_hi, c_ext_lo = cdrs_counts("p_holm")
+    boot_same = cdrs_counts("boot_p_holm") == cdrs_counts("p_holm")
+    c_int_n, c_ext_n = int(ci_.sum()), int((~ci_).sum())
+    lo = cdr[(cdr["p_holm"] < 0.05) & ~ci_ & (cdr["diff"] < 0)]
+    lo_txt = ", ".join(NAMES[m] for m in lo["model"]) + (
+        f" ({'/'.join(sorted(set(lo['setting'])))}, trained on {'/'.join(sorted(set(lo['trained_on'])))}, tested on "
+        f"{'/'.join(sorted(set(lo['test'])))})" if len(lo) else "")
+    hi_int = cdr[(cdr["p_holm"] < 0.05) & ci_ & (cdr["diff"] > 0)]
+    hi_set = "/".join(sorted(set(hi_int["setting"])))
     chk = pd.read_csv(d / "d2_independent_check.csv")
     chk_t = pd.DataFrame({"quantity": chk["quantity"], "recomputed (sklearn)": chk["recomputed_sklearn"].map(lambda x: f"{x:.6f}"),
                           "reported": chk["reported"].map(lambda x: f"{x:.6f}"), "reported in": chk["reported_in"]})
@@ -179,14 +191,17 @@ over the 8 cells; `d2_lr_minus_tabpfn_external.csv`):
 LR transfers better than TabPFN in {n_lt} of {len(lr_tab)} cells ({lt_cells}). In the other cells the difference is
 not shown after Holm adjustment, so LR ranks above TabPFN on the point estimate only.
 
-**Model - CDRS on the same test set, t2** (paired bootstrap of AUROC, 1,000 resamples, Holm over all
-{len(cdr)} comparisons; `d2_minus_cdrs.csv`):
+**Model - CDRS on the same test set, t2** (DeLong test of AUROC on the same people, primary; paired bootstrap with
+{int(cdr['boot_n_used'].min()):,} resamples as a check; Holm over all {len(cdr)} comparisons for each;
+`d2_minus_cdrs.csv`). The earlier version used a 1,000-resample bootstrap, whose smallest p (1/1001) is too coarse for
+Holm over {len(cdr)} tests:
 
 {table(ct)}
 
-Internally trained models have a higher AUROC than CDRS (Holm-adjusted p < 0.05) in {c_int_hi} of {c_int_n}
-comparisons. Externally trained models: higher in {c_ext_hi} and lower in {c_ext_lo} of {c_ext_n} comparisons; for the rest
-no difference from CDRS is shown after Holm adjustment, which does not show equivalence.
+Internally trained models have a higher AUROC than CDRS (DeLong, Holm-adjusted p < 0.05) in {c_int_hi} of {c_int_n}
+comparisons (all {hi_set}). Externally trained models: higher in {c_ext_hi} and lower in {c_ext_lo} of {c_ext_n}
+comparisons (lower: {lo_txt}); for the rest no difference from CDRS is shown after Holm adjustment, which does not show
+equivalence. The bootstrap check gives {'the same' if boot_same else 'different'} counts.
 
 **Independent check** (recomputed with scikit-learn directly from the saved probabilities, without
 `src/evaluation.py`; `d2_independent_check.csv`): the largest absolute difference from the reported value is

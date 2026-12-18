@@ -203,6 +203,40 @@ def holm_by(df, by, col="p", out="p_holm"):
     return df
 
 
+def bootstrap_p(d):
+    """Two-sided paired-bootstrap p that is never 0: (count + 1) / (B + 1), count = 2 * min(#d <= 0, #d >= 0),
+    B = resamples used. With B = 1,000 the smallest possible value is 1/1001 (< 0.001)."""
+    d = np.asarray(d)
+    count = 2 * min((d <= 0).sum(), (d >= 0).sum())
+    return min((count + 1) / (len(d) + 1), 1.0)
+
+
+def fmt_p(p):
+    """p for text and tables: '< 0.001' below 0.001, else three decimals (a p is never written as 0)."""
+    return "< 0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def paired_bootstrap(task, y, p_a, p_b, fn, n_boot=N_BOOT, seed=0):
+    """fn(a) - fn(b) on the same resamples as evaluation.bootstrap_diff (same seed, same rule for skipping draws
+    without every class); p from bootstrap_p."""
+    y = np.asarray(y)
+    rng = np.random.default_rng(seed)
+    d = []
+    for _ in range(n_boot):
+        i = rng.integers(0, len(y), len(y))
+        if len(np.unique(y[i])) < (3 if task == "t1" else 2):
+            continue
+        d.append(fn(y[i], p_a[i]) - fn(y[i], p_b[i]))
+    d = np.array(d)
+    return {"diff": fn(y, p_a) - fn(y, p_b), "ci_low": np.quantile(d, 0.025), "ci_high": np.quantile(d, 0.975),
+            "p": bootstrap_p(d), "n_boot_used": len(d)}
+
+
+def bootstrap_diff(task, y, p_a, p_b, metric, n_boot=N_BOOT, seed=0):
+    """evaluation.bootstrap_diff with the p of bootstrap_p (diff and ci unchanged)."""
+    return paired_bootstrap(task, y, p_a, p_b, lambda yy, pp: E.ranking_metrics(task, yy, pp)[metric], n_boot, seed)
+
+
 def delong_ci(y, s1, s2):
     """DeLong difference with its normal 95% ci (from the same z)."""
     a1, a2, z, p = E.delong_test(y, s1, s2)

@@ -181,10 +181,11 @@ def class_weight_check():
     for m in ["lr", "rf", "xgb"]:
         p0, p3 = NEW_NH[f"t1__f2__{m}__i0__tuned"]["proba"], fin[f"t1__f2__{m}__i3__tuned"]["proba"]
         for metric in ["auroc", "auroc_pre", "auroc_dm"]:
-            bd = E.bootstrap_diff("t1", y, p0, p3, metric, n_boot=R.N_BOOT)
+            bd = R.bootstrap_diff("t1", y, p0, p3, metric, n_boot=R.N_BOOT)
             rows.append({"analysis": R.POST_HOC, "setting": "test, final tuned models", "model": m, "metric": metric,
                          "i0": E.ranking_metrics("t1", y, p0)[metric], "i3": E.ranking_metrics("t1", y, p3)[metric],
                          "diff_i0_minus_i3": bd["diff"], "ci_low": bd["ci_low"], "ci_high": bd["ci_high"], "p": bd["p"],
+                         "n_boot_used": bd["n_boot_used"],
                          "abs_diff_below_0.010": abs(bd["diff"]) < 0.010})
     fm = pd.read_csv(NH / "03_task_feature" / "fold_metrics.csv")
     for m in ["lr", "rf", "xgb"]:
