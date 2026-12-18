@@ -1,0 +1,11 @@
+analysis,quantity,recomputed_sklearn,reported,abs_difference,reported_in
+post hoc,"NHANES test, f2 t1 TabPFN internal: AUROC",0.7694585136966507,0.7694585136966507,0.0,d_metrics_long.csv
+post hoc,"NHANES test, f2 t1 TabPFN external: AUROC",0.7273217586591633,0.7273217586591633,0.0,d_metrics_long.csv
+post hoc,"NHANES test, f2 t1 LR external: AUROC",0.7380661755996017,0.7380661755996017,0.0,d_metrics_long.csv
+post hoc,"Shanghai test, f2 t2 RF external: AUROC",0.7570131059691654,0.7570131059691654,0.0,d_metrics_long.csv
+post hoc,"Shanghai test, f2 t2 TabPFN internal: AUROC",0.7964808204285336,0.7964808204285336,0.0,d_metrics_long.csv
+post hoc,Shanghai test: CDRS AUROC,0.7122764666101681,0.7122764666101681,0.0,d_metrics_long.csv
+post hoc,NHANES test: CDRS AUROC,0.7481675558607574,0.7481675558607574,0.0,d_metrics_long.csv
+post hoc,"NHANES test, f2 t1 TabPFN internal: DM AUPRC",0.25323826110718783,0.25323826110718783,0.0,d_metrics_long.csv
+post hoc,"Shanghai test, f2 t2 LR internal: Brier",0.03360225992942893,0.03360225992942893,0.0,d_metrics_long.csv
+post hoc,"NHANES test, f1 t1 RF: external - internal AUROC",-0.06315891208986368,-0.06315891208986368,0.0,d_drop_external_minus_internal.csv

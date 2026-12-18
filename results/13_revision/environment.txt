@@ -1,0 +1,32 @@
+# environment for the revision experiments (post hoc)
+
+platform: Windows-11-10.0.26300-SP0
+cpu: 12th Gen Intel(R) Core(TM) i7-12700K
+logical_cores: 20
+physical_cores: 12
+ram_gb: 31.7
+torch: 2.15.0+cu132
+gpu: NVIDIA GeForce RTX 3060
+vram_gb: 12.0
+cuda: 13.2
+
+python: 3.12.2
+numpy: 2.5.5
+pandas: 3.1.1
+sklearn: 1.9.1
+xgboost: 3.4.1
+optuna: 5.1.0
+tabpfn: 10.2.0
+cpu_count: 20
+imblearn: 0.14.2
+scipy: 1.18.1
+matplotlib: 3.11.2
+
+comparison with the versions reported in the paper (NHANES section):
+  python: paper 3.12, here 3.12.2 -> match
+  xgboost: paper 3.4, here 3.4.1 -> match
+  tabpfn: paper 10.2.0, here 10.2.0 -> match
+  sklearn: paper 1.9, here 1.9.1 -> match
+  optuna: paper 5.1, here 5.1.0 -> match
+
+tabpfn_available: True (model version v3.5, device cuda)

@@ -1,0 +1,4 @@
+analysis,run_id,metric,paper,reproduced,ci_low,ci_high,matches_paper_3dp
+post hoc,t1__f2__lr__i0__tuned,auroc,0.769,0.7686832593264342,0.7551620200748899,0.7826735188935455,True
+post hoc,t1__f2__lr__i0__tuned,auroc_pre,0.717,0.7174821516871611,0.7008064185314805,0.7349061720539316,True
+post hoc,t1__f2__lr__i0__tuned,f1_macro,0.489,0.4890714057560486,0.4688041585539929,0.5087379974095033,True

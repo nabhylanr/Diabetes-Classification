@@ -1,0 +1,20 @@
+dataset,task,family,model,imbalance,auprc,auprc_dm,auprc_pre,auroc,auroc_dm,auroc_pre
+NHANES,t1,final config (planned imbalance),lr,i3,,"+0.041 (+0.005 to +0.077), p_holm 0.029","-0.005 (-0.024 to +0.011), p_holm 0.493","+0.013 (+0.004 to +0.023), p_holm 0.004","+0.020 (+0.004 to +0.038), p_holm 0.015","-0.003 (-0.018 to +0.012), p_holm 0.692"
+NHANES,t1,final config (planned imbalance),rf,i3,,"+0.051 (+0.016 to +0.088), p_holm 0.006","+0.017 (-0.004 to +0.039), p_holm 0.375","+0.025 (+0.014 to +0.035), p_holm 0.004","+0.041 (+0.023 to +0.060), p_holm 0.004","+0.020 (+0.005 to +0.034), p_holm 0.022"
+NHANES,t1,final config (planned imbalance),tabpfn,i0,,"+0.063 (+0.025 to +0.103), p_holm 0.004","+0.015 (-0.003 to +0.036), p_holm 0.375","+0.022 (+0.015 to +0.031), p_holm 0.004","+0.030 (+0.016 to +0.047), p_holm 0.004","+0.016 (+0.006 to +0.025), p_holm 0.012"
+NHANES,t1,final config (planned imbalance),xgb,i3,,"+0.067 (+0.034 to +0.102), p_holm 0.004","+0.022 (+0.001 to +0.045), p_holm 0.148","+0.030 (+0.020 to +0.040), p_holm 0.004","+0.039 (+0.023 to +0.057), p_holm 0.004","+0.026 (+0.011 to +0.040), p_holm 0.012"
+NHANES,t1,"i0 (post hoc, pairs with A1)",lr,i0,,"+0.048 (+0.015 to +0.085), p_holm 0.005","+0.005 (-0.012 to +0.022), p_holm 0.561","+0.019 (+0.011 to +0.027), p_holm 0.003","+0.024 (+0.008 to +0.041), p_holm 0.006","+0.012 (+0.003 to +0.021), p_holm 0.022"
+NHANES,t1,"i0 (post hoc, pairs with A1)",rf,i0,,"+0.063 (+0.029 to +0.098), p_holm 0.003","+0.020 (-0.000 to +0.041), p_holm 0.159","+0.022 (+0.014 to +0.031), p_holm 0.003","+0.029 (+0.013 to +0.046), p_holm 0.006","+0.017 (+0.008 to +0.028), p_holm 0.003"
+NHANES,t1,"i0 (post hoc, pairs with A1)",xgb,i0,,"+0.061 (+0.029 to +0.099), p_holm 0.003","+0.009 (-0.009 to +0.029), p_holm 0.561","+0.019 (+0.011 to +0.028), p_holm 0.003","+0.027 (+0.012 to +0.044), p_holm 0.003","+0.013 (+0.003 to +0.023), p_holm 0.022"
+NHANES,t2,final config (planned imbalance),lr,i0,"+0.045 (+0.012 to +0.082), p_holm 0.011",,,"+0.023 (+0.006 to +0.040), p_holm 0.010",,
+NHANES,t2,final config (planned imbalance),rf,i0,"+0.049 (+0.016 to +0.085), p_holm 0.010",,,"+0.025 (+0.005 to +0.047), p_holm 0.013",,
+NHANES,t2,final config (planned imbalance),tabpfn,i0,"+0.062 (+0.028 to +0.103), p_holm 0.004",,,"+0.030 (+0.015 to +0.047), p_holm 0.004",,
+NHANES,t2,final config (planned imbalance),xgb,i0,"+0.072 (+0.035 to +0.110), p_holm 0.004",,,"+0.028 (+0.014 to +0.045), p_holm 0.004",,
+Shanghai,t1,final config (planned imbalance),lr,i0,,"+0.164 (+0.070 to +0.247), p_holm 0.009","+0.000 (-0.021 to +0.025), p_holm 1.000","+0.013 (-0.005 to +0.030), p_holm 0.405","+0.041 (+0.010 to +0.073), p_holm 0.044","-0.008 (-0.029 to +0.015), p_holm 1.000"
+Shanghai,t1,final config (planned imbalance),rf,i1,,"+0.112 (+0.020 to +0.213), p_holm 0.010","+0.035 (+0.008 to +0.064), p_holm 0.052","+0.023 (+0.002 to +0.044), p_holm 0.132","+0.008 (-0.029 to +0.044), p_holm 0.688","+0.034 (+0.006 to +0.062), p_holm 0.076"
+Shanghai,t1,final config (planned imbalance),tabpfn,i0,,"+0.126 (+0.039 to +0.220), p_holm 0.010","+0.006 (-0.024 to +0.037), p_holm 1.000","+0.011 (-0.007 to +0.029), p_holm 0.405","+0.019 (-0.014 to +0.052), p_holm 0.529","+0.003 (-0.017 to +0.027), p_holm 1.000"
+Shanghai,t1,final config (planned imbalance),xgb,i0,,"+0.143 (+0.054 to +0.234), p_holm 0.004","-0.004 (-0.026 to +0.018), p_holm 1.000","+0.007 (-0.010 to +0.023), p_holm 0.463","+0.023 (-0.008 to +0.054), p_holm 0.465","-0.007 (-0.028 to +0.016), p_holm 1.000"
+Shanghai,t2,final config (planned imbalance),lr,i0,"+0.157 (+0.064 to +0.243), p_holm 0.012",,,"+0.029 (-0.000 to +0.059), p_holm 0.212",,
+Shanghai,t2,final config (planned imbalance),rf,i0,"+0.135 (+0.047 to +0.219), p_holm 0.012",,,"-0.010 (-0.055 to +0.031), p_holm 1.000",,
+Shanghai,t2,final config (planned imbalance),tabpfn,i0,"+0.128 (+0.034 to +0.218), p_holm 0.012",,,"+0.018 (-0.014 to +0.050), p_holm 0.920",,
+Shanghai,t2,final config (planned imbalance),xgb,i1,"+0.125 (+0.027 to +0.227), p_holm 0.012",,,"+0.018 (-0.037 to +0.073), p_holm 1.000",,

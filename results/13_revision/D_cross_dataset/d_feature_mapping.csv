@@ -1,0 +1,48 @@
+analysis,feature,set,shanghai_column,nhanes_column,unit,nhanes_factor,note
+post hoc,age,f1,Age,age,years,1.0,NHANES top-codes age at 80 (85 in 2005-2006)
+post hoc,male,f1,male,male,1 = male,1.0,
+post hoc,height,f1,Height,height,cm,1.0,
+post hoc,weight,f1,Weight,weight,kg,1.0,
+post hoc,bmi,f1,BMI,bmi,kg/m2,1.0,
+post hoc,waist,f1,waist1,waist,cm,1.0,"Shanghai waist1 ('classic' waist circumference, site not documented); NHANES BMXWAIST is measured just above the iliac crest, so the measurement site differs. Waist2 (umbilical) is not used"
+post hoc,sbp,f1,Bpsys,sbp,mmHg,1.0,"Shanghai recorded in steps of 10 mmHg, NHANES mean of readings"
+post hoc,dbp,f1,Bpdia,dbp,mmHg,1.0,"Shanghai recorded in steps of 10 mmHg, NHANES mean of readings"
+post hoc,pulse,f1,HR,pulse,beats/min,1.0,
+post hoc,current_smoker,f1,"Smoking in {2, 3}",smoker_now,1 = smokes occasionally or regularly,1.0,Shanghai occasionally/regularly vs NHANES some days/every day
+post hoc,family_diabetes,f1,DMfamilyHistory,family_diabetes,1 = yes,1.0,"Shanghai parent, sibling or child; NHANES close blood relative"
+post hoc,hypertension_history,f1,HypertenHis,hypertension_history,1 = yes,1.0,Shanghai blank read as 0 (flag column); NHANES 'ever told'
+post hoc,cholesterol_history,f1,DyslipideHis,cholesterol_history,1 = yes,1.0,FLAG: Shanghai history of dyslipidaemia vs NHANES ever told high cholesterol
+post hoc,heart_failure,f1,HF,heart_failure,1 = yes,1.0,
+post hoc,angina,f1,Angina,angina,1 = yes,1.0,
+post hoc,heart_attack,f1,MI,heart_attack,1 = yes,1.0,
+post hoc,stroke,f1,CerebralHe or CerebralIn,stroke,1 = yes,1.0,"Shanghai: 1 if haemorrhage or infarction, 0 if both 0, else missing"
+post hoc,alt,f2,ALT,alt,U/L,1.0,
+post hoc,ast,f2,AST,ast,U/L,1.0,
+post hoc,ggt,f2,GGT,ggt,U/L,1.0,
+post hoc,alp,f2,ALP,alp,U/L,1.0,
+post hoc,total_bilirubin,f2,TBIL,total_bilirubin,umol/L,17.1,mg/dL -> umol/L
+post hoc,total_protein,f2,TP,total_protein,g/L,10.0,g/dL -> g/L
+post hoc,albumin,f2,ALB,albumin,g/L,10.0,g/dL -> g/L
+post hoc,total_cholesterol,f2,CHOL,total_cholesterol,mmol/L,0.02586,mg/dL -> mmol/L
+post hoc,triglycerides,f2,TG,triglycerides,mmol/L,0.01129,mg/dL -> mmol/L
+post hoc,hdl,f2,HDL,hdl,mmol/L,0.02586,mg/dL -> mmol/L
+post hoc,ldl,f2,LDL,ldl,mmol/L,0.02586,mg/dL -> mmol/L
+post hoc,urea,f2,BUN,bun,mmol/L urea,0.357,NHANES urea nitrogen mg/dL -> urea mmol/L
+post hoc,creatinine,f2,SCRE,creatinine,umol/L,88.4,mg/dL -> umol/L
+post hoc,uric_acid,f2,SUA,uric_acid,umol/L,59.48,mg/dL -> umol/L
+post hoc,urine_albumin,f2,UmALB,urine_albumin,mg/L,1.0,ug/mL = mg/L; Shanghai unit inferred from its HighUmALB flag (cut-off 30)
+post hoc,wbc,f2,WBC,wbc,10^9/L,1.0,1000 cells/uL = 10^9/L
+post hoc,lymph_pct,f2,LYMPH,lymph_pct,%,1.0,
+post hoc,mono_pct,f2,MONO,mono_pct,%,1.0,
+post hoc,neut_pct,f2,NEUT,neut_pct,%,1.0,
+post hoc,eos_pct,f2,EO,eos_pct,%,1.0,"Shanghai median about twice NHANES (population, not unit)"
+post hoc,baso_pct,f2,BASO,baso_pct,%,1.0,
+post hoc,rbc,f2,RBC,rbc,10^12/L,1.0,million cells/uL = 10^12/L
+post hoc,hgb,f2,HGB,hgb,g/L,10.0,g/dL -> g/L
+post hoc,hct,f2,HCT,hct,%,1.0,
+post hoc,mcv,f2,MCV,mcv,fL,1.0,
+post hoc,mch,f2,MCH,mch,pg,1.0,
+post hoc,mchc,f2,MCHC,mchc,g/L,10.0,g/dL -> g/L
+post hoc,rdw,f2,RDWCV,rdw,%,1.0,RDW-CV
+post hoc,platelets,f2,PLT,platelets,10^9/L,1.0,1000 cells/uL = 10^9/L
+post hoc,mpv,f2,MPV,mpv,fL,1.0,

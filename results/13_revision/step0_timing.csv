@@ -1,0 +1,21 @@
+dataset,task,features,model,tuning,n_train,seconds,status,analysis
+Shanghai,t1,f2,lr,tuned,500,7.492133855819702,ok,post hoc
+Shanghai,t1,f2,rf,tuned,500,75.78726720809937,ok,post hoc
+Shanghai,t1,f2,xgb,tuned,500,44.836689710617065,ok,post hoc
+Shanghai,t1,f2,lr,tuned,2000,54.47048830986023,ok,post hoc
+Shanghai,t1,f2,rf,tuned,2000,181.2715401649475,ok,post hoc
+Shanghai,t1,f2,xgb,tuned,2000,105.4756064414978,ok,post hoc
+Shanghai,t1,f2,lr,tuned,3288,83.39995694160461,ok,post hoc
+Shanghai,t1,f2,rf,tuned,3288,354.395973443985,ok,post hoc
+Shanghai,t1,f2,xgb,tuned,3288,159.4966585636139,ok,post hoc
+Shanghai,t1,f1,tabpfn,default,4111,5.167778491973877,ok,post hoc
+NHANES,t1,f2,lr,tuned,500,10.152470350265503,ok,post hoc
+NHANES,t1,f2,rf,tuned,500,37.090415477752686,ok,post hoc
+NHANES,t1,f2,xgb,tuned,500,26.13457155227661,ok,post hoc
+NHANES,t1,f2,lr,tuned,2000,33.487293004989624,ok,post hoc
+NHANES,t1,f2,rf,tuned,2000,157.21784806251526,ok,post hoc
+NHANES,t1,f2,xgb,tuned,2000,87.87782669067383,ok,post hoc
+NHANES,t1,f2,lr,tuned,6171,111.71394896507263,ok,post hoc
+NHANES,t1,f2,rf,tuned,6171,609.750919342041,ok,post hoc
+NHANES,t1,f2,xgb,tuned,6171,146.5496187210083,ok,post hoc
+NHANES,t1,f1,tabpfn,default,7714,9.430471897125244,ok,post hoc

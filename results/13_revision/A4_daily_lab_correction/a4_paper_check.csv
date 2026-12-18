@@ -1,0 +1,6 @@
+analysis,quantity,paper,reproduced,matches_paper_3dp
+post hoc,macro AUROC before (saved final LR),0.69,0.6896183833216777,True
+post hoc,macro AUROC after day correction,0.7,0.7002677376736793,True
+post hoc,difference after - before,0.010000000000000009,0.01064935435200165,False
+post hoc,difference 95% CI low,0.001,0.0013910330679342275,True
+post hoc,difference 95% CI high,0.019,0.01956117697093245,False

@@ -1,0 +1,9 @@
+analysis,dataset,run_id,n_test,macro_auroc_csv,macro_auroc_checkpoint,max_abs_diff_csv_vs_checkpoint,paper_value,matches_paper_3dp
+post hoc,Shanghai,t1__f2__lr__i0__tuned,1762,0.6896183833216777,0.6896183833216777,0.0,0.69,True
+post hoc,Shanghai,t1__f2__rf__i1__tuned,1762,0.6883217874728035,0.6883217874728035,0.0,,
+post hoc,Shanghai,t1__f2__tabpfn__i0__tuned,1762,0.6927215374056047,0.6927215374056047,0.0,0.693,True
+post hoc,Shanghai,t1__f2__xgb__i0__tuned,1762,0.6863468590757097,0.6863468590757097,0.0,,
+post hoc,NHANES,t1__f2__lr__i3__tuned,3717,0.7474612759338443,0.7474612759338443,0.0,0.747,True
+post hoc,NHANES,t1__f2__rf__i3__tuned,3717,0.7509547587911416,0.7509547587911416,0.0,,
+post hoc,NHANES,t1__f2__tabpfn__i0__tuned,3717,0.7758168344401991,0.7758168344401991,0.0,0.776,True
+post hoc,NHANES,t1__f2__xgb__i3__tuned,3717,0.7541754283797301,0.7541754283797301,0.0,,

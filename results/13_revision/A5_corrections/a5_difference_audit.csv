@@ -1,0 +1,55 @@
+analysis,statement,source,stated,a,b,value_a,value_b,diff_unrounded,diff_of_rounded,diff_3dp,diff_of_rounded_3dp,rounding_changes_3dp,stated_differs_from_unrounded
+post hoc,"Shanghai f2 - f1 LR (dev, t1)",result.md s6,0.024,f2,f1,0.7189663784290415,0.6945486745150941,0.024417703913947486,0.02400000000000002,0.024,0.024,False,False
+post hoc,"Shanghai f2 - f1 RF (dev, t1)",result.md s6,,f2,f1,0.7216825224806453,0.6828310471556389,0.038851475325006435,0.038999999999999924,0.039,0.039,False,False
+post hoc,"Shanghai f2 - f1 XGBoost (dev, t1)",result.md s6,,f2,f1,0.7158189645551014,0.659862397941707,0.05595656661339443,0.05599999999999994,0.056,0.056,False,False
+post hoc,"Shanghai f2 - f1 TabPFN (dev, t1)",result.md s6,,f2,f1,0.7502386203982045,0.7123910704981756,0.03784754990002892,0.038000000000000034,0.038,0.038,False,False
+post hoc,"NHANES f2 - f1 LR (dev, t1)",result.md s6,,f2,f1,0.8006831325098157,0.7749530714247546,0.02573006108506115,0.026000000000000023,0.026,0.026,False,False
+post hoc,"NHANES f2 - f1 RF (dev, t1)",result.md s6,,f2,f1,0.7888193840827551,0.763160092379815,0.025659291702940124,0.026000000000000023,0.026,0.026,False,False
+post hoc,"NHANES f2 - f1 XGBoost (dev, t1)",result.md s6,,f2,f1,0.7760725795896019,0.740122101346968,0.035950478242633865,0.03600000000000003,0.036,0.036,False,False
+post hoc,"NHANES f2 - f1 TabPFN (dev, t1)",result.md s6,,f2,f1,0.8083461566460087,0.7793859627705159,0.028960193875492868,0.029000000000000026,0.029,0.029,False,False
+post hoc,"NHANES LR i0 - i3 (dev, t1, default)",result.md s7,0.017,i0,i3,0.8006831325098157,0.781052316460639,0.019630816049176714,0.020000000000000018,0.02,0.02,False,True
+post hoc,"NHANES RF i0 - i3 (dev, t1, default)",result.md s7,,i0,i3,0.7888193840827551,0.7873230410422524,0.0014963430405027234,0.0020000000000000018,0.001,0.002,True,False
+post hoc,"NHANES XGBoost i0 - i3 (dev, t1, default)",result.md s7,,i0,i3,0.7760725795896019,0.769758574722839,0.006314004866762812,0.006000000000000005,0.006,0.006,False,False
+post hoc,"Shanghai threshold gain F1 LR (dev, t1, default i0)",result.md s8 summary,,tuned rule,argmax,0.4665770346753559,0.412096866401988,0.05448016827336788,0.05500000000000005,0.054,0.055,True,False
+post hoc,"Shanghai threshold gain F1 RF (dev, t1, default i0)",result.md s8 summary,,tuned rule,argmax,0.4540665237696314,0.32406965081500766,0.12999687295462375,0.13,0.13,0.13,False,False
+post hoc,"Shanghai threshold gain F1 XGBoost (dev, t1, default i0)",result.md s8 summary,,tuned rule,argmax,0.45506881707682856,0.402138585032615,0.05293023204421354,0.05299999999999999,0.053,0.053,False,False
+post hoc,"Shanghai threshold gain F1 TabPFN (dev, t1, default i0)",result.md s8 summary,,tuned rule,argmax,0.49706624771131563,0.39820509805294196,0.09886114965837367,0.09899999999999998,0.099,0.099,False,False
+post hoc,"NHANES threshold gain F1 LR (dev, t1, default i0)",result.md s8 summary,,tuned rule,argmax,0.5204419216604411,0.4618695223545685,0.0585723993058726,0.057999999999999996,0.059,0.058,True,False
+post hoc,"NHANES threshold gain F1 RF (dev, t1, default i0)",result.md s8 summary,,tuned rule,argmax,0.5032282548817809,0.3552736529271068,0.14795460195467414,0.14800000000000002,0.148,0.148,False,False
+post hoc,"NHANES threshold gain F1 XGBoost (dev, t1, default i0)",result.md s8 summary,,tuned rule,argmax,0.49293862614982825,0.4414000843450231,0.05153854180480516,0.05199999999999999,0.052,0.052,False,False
+post hoc,"NHANES threshold gain F1 TabPFN (dev, t1, default i0)",result.md s8 summary,,tuned rule,argmax,0.5339221257448015,0.46266121432350704,0.07126091142129443,0.07100000000000001,0.071,0.071,False,False
+post hoc,"Shanghai XGBoost tuned - default (dev, t1)",result.md s8,0.02,tuned,default,0.7357905764567538,0.7158189645551014,0.01997161190165242,0.020000000000000018,0.02,0.02,False,False
+post hoc,"NHANES XGBoost tuned - default (dev, t1)",result.md s8,0.02,tuned,default,0.7866763291019421,0.769758574722839,0.016917754379103034,0.017000000000000015,0.017,0.017,False,False
+post hoc,"Shanghai TabPFN - LR at n=250 (dev, t1)",result.md s10,0.08,TabPFN,LR,0.7019738294684913,0.6244679248970475,0.0775059045714438,0.07799999999999996,0.078,0.078,False,False
+post hoc,"Shanghai TabPFN - LR at n=full (dev, t1)",result.md s10,,TabPFN,LR,0.7492603015508893,0.720797494874473,0.02846280667641632,0.028000000000000025,0.028,0.028,False,False
+post hoc,"Shanghai TabPFN n=500 - LR n=2000 (dev, t1)","result.md s10 ('matches', a claim, checked in Part B)",,TabPFN 500,LR 2000,0.7155147670392241,0.7108316641697122,0.0046831028695119015,0.0050000000000000044,0.005,0.005,False,False
+post hoc,"NHANES TabPFN - LR at n=250 (dev, t1)",result.md s10,0.08,TabPFN,LR,0.7741026933892009,0.6904695627189893,0.08363313067021161,0.08400000000000007,0.084,0.084,False,False
+post hoc,"NHANES TabPFN - LR at n=full (dev, t1)",result.md s10,0.007,TabPFN,LR,0.8081820918414356,0.8010993212171524,0.007082770624283197,0.007000000000000006,0.007,0.007,False,False
+post hoc,"NHANES TabPFN n=500 - LR n=2000 (dev, t1)","result.md s10 ('matches', a claim, checked in Part B)",,TabPFN 500,LR 2000,0.78629027440449,0.7863072403748994,-1.696597040945491e-05,0.0,-0.0,0.0,False,False
+post hoc,Shanghai test t1 RF - LR (macro AUROC),paper test section,,t1__f2__rf__i1__tuned,t1__f2__lr__i0__tuned,0.6883217874728035,0.6896183833216777,-0.0012965958488742046,-0.0020000000000000018,-0.001,-0.002,True,False
+post hoc,Shanghai test t1 XGBoost - LR (macro AUROC),paper test section,,t1__f2__xgb__i0__tuned,t1__f2__lr__i0__tuned,0.6863468590757097,0.6896183833216777,-0.003271524245967994,-0.0039999999999998925,-0.003,-0.004,True,False
+post hoc,Shanghai test t1 TabPFN - LR (macro AUROC),paper test section,,t1__f2__tabpfn__i0__tuned,t1__f2__lr__i0__tuned,0.6927215374056047,0.6896183833216777,0.003103154083927029,0.0030000000000000027,0.003,0.003,False,False
+post hoc,Shanghai test t2 RF - LR (macro AUROC),paper test section,,t2__f2__rf__i0__tuned,t2__f2__lr__i0__tuned,0.7532122893072071,0.78806166910638,-0.03484937979917291,-0.03500000000000003,-0.035,-0.035,False,False
+post hoc,Shanghai test t2 XGBoost - LR (macro AUROC),paper test section,,t2__f2__xgb__i1__tuned,t2__f2__lr__i0__tuned,0.7380004622614859,0.78806166910638,-0.050061206844894124,-0.050000000000000044,-0.05,-0.05,False,False
+post hoc,Shanghai test t2 TabPFN - LR (macro AUROC),paper test section,,t2__f2__tabpfn__i0__tuned,t2__f2__lr__i0__tuned,0.7904072181274985,0.78806166910638,0.002345549021118498,0.0020000000000000018,0.002,0.002,False,False
+post hoc,Shanghai test t2 LR - CDRS,paper test section,,t2__f2__lr__i0__tuned,cdrs,0.78806166910638,0.7122764666101681,0.0757852024962119,0.07600000000000007,0.076,0.076,False,False
+post hoc,Shanghai test t2 RF - CDRS,paper test section,,t2__f2__rf__i0__tuned,cdrs,0.7532122893072071,0.7122764666101681,0.04093582269703899,0.041000000000000036,0.041,0.041,False,False
+post hoc,Shanghai test t2 XGBoost - CDRS,paper test section,,t2__f2__xgb__i1__tuned,cdrs,0.7380004622614859,0.7122764666101681,0.025723995651317777,0.026000000000000023,0.026,0.026,False,False
+post hoc,Shanghai test t2 TabPFN - CDRS,paper test section,,t2__f2__tabpfn__i0__tuned,cdrs,0.7904072181274985,0.7122764666101681,0.0781307515173304,0.07800000000000007,0.078,0.078,False,False
+post hoc,NHANES test t1 RF - LR (macro AUROC),paper test section,,t1__f2__rf__i3__tuned,t1__f2__lr__i3__tuned,0.7509547587911416,0.7474612759338443,0.0034934828572973364,0.0040000000000000036,0.003,0.004,True,False
+post hoc,NHANES test t1 XGBoost - LR (macro AUROC),paper test section,,t1__f2__xgb__i3__tuned,t1__f2__lr__i3__tuned,0.7541754283797301,0.7474612759338443,0.0067141524458858015,0.007000000000000006,0.007,0.007,False,False
+post hoc,NHANES test t1 TabPFN - LR (macro AUROC),paper test section,0.029,t1__f2__tabpfn__i0__tuned,t1__f2__lr__i3__tuned,0.7758168344401991,0.7474612759338443,0.02835555850635485,0.029000000000000026,0.028,0.029,True,True
+post hoc,NHANES test t2 RF - LR (macro AUROC),paper test section,,t2__f2__rf__i0__tuned,t2__f2__lr__i0__tuned,0.7838698431144684,0.8032423009877978,-0.01937245787332942,-0.019000000000000017,-0.019,-0.019,False,False
+post hoc,NHANES test t2 XGBoost - LR (macro AUROC),paper test section,,t2__f2__xgb__i0__tuned,t2__f2__lr__i0__tuned,0.802386561724156,0.8032423009877978,-0.0008557392636417971,-0.0010000000000000009,-0.001,-0.001,False,False
+post hoc,NHANES test t2 TabPFN - LR (macro AUROC),paper test section,,t2__f2__tabpfn__i0__tuned,t2__f2__lr__i0__tuned,0.808764460408853,0.8032423009877978,0.005522159421055162,0.006000000000000005,0.006,0.006,False,False
+post hoc,NHANES test t2 LR - CDRS,paper test section,,t2__f2__lr__i0__tuned,cdrs,0.8032423009877978,0.7481675558607574,0.05507474512704036,0.05500000000000005,0.055,0.055,False,False
+post hoc,NHANES test t2 RF - CDRS,paper test section,,t2__f2__rf__i0__tuned,cdrs,0.7838698431144684,0.7481675558607574,0.03570228725371094,0.03600000000000003,0.036,0.036,False,False
+post hoc,NHANES test t2 XGBoost - CDRS,paper test section,,t2__f2__xgb__i0__tuned,cdrs,0.802386561724156,0.7481675558607574,0.05421900586339856,0.05400000000000005,0.054,0.054,False,False
+post hoc,NHANES test t2 TabPFN - CDRS,paper test section,,t2__f2__tabpfn__i0__tuned,cdrs,0.808764460408853,0.7481675558607574,0.06059690454809552,0.061000000000000054,0.061,0.061,False,False
+post hoc,NHANES test t1 TabPFN - LR i3 (planned) (macro AUROC),revision A1,,,,,,0.02835555850635485,,0.028,,,False
+post hoc,NHANES test t1 TabPFN - RF i3 (planned) (macro AUROC),revision A1,,,,,,0.024862075649057513,,0.025,,,False
+post hoc,NHANES test t1 TabPFN - XGBoost i3 (planned) (macro AUROC),revision A1,,,,,,0.02164140606046905,,0.022,,,False
+post hoc,NHANES test t1 TabPFN - LR i0 (post hoc) (macro AUROC),revision A1,0.007,,,,,0.0071335751137648895,,0.007,,,False
+post hoc,NHANES test t1 TabPFN - RF i0 (post hoc) (macro AUROC),revision A1,,,,,,0.016897900622720563,,0.017,,,False
+post hoc,NHANES test t1 TabPFN - XGBoost i0 (post hoc) (macro AUROC),revision A1,,,,,,0.012270671205274253,,0.012,,,False
+post hoc,Shanghai test t1 LR day-corrected - uncorrected (macro AUROC),revision A4,0.01,,,0.7002677376736793,0.6896183833216777,0.01064935435200165,0.010000000000000009,0.011,0.01,True,True
