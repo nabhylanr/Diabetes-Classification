@@ -1,0 +1,21 @@
+analysis,split,column,value,n,share,missing_share_column,n_NGR,n_Prediabetes,n_DM
+post hoc,dev,VAR00001,1,3673,0.8934565799075651,0.0,3020.0,499.0,154.0
+post hoc,dev,VAR00001,9,438,0.10654342009243493,0.0,0.0,353.0,85.0
+post hoc,dev,VAR00001,missing,0,0.0,0.0,0.0,0.0,0.0
+post hoc,dev,ThalussemiaAND,0.0,3789,0.9216735587448309,0.0017027487229384578,3019.0,600.0,170.0
+post hoc,dev,ThalussemiaAND,1.0,315,0.0766236925322306,0.0017027487229384578,1.0,245.0,69.0
+post hoc,dev,ThalussemiaAND,missing,7,0.0017027487229384578,0.0017027487229384578,0.0,7.0,0.0
+post hoc,dev,ThalussemiaAND,1 among abnormal glucose,314,0.28780934922089824,,,,
+post hoc,dev,MCV,< 80 fL,1069,0.26003405497445875,,,,
+post hoc,dev,VAR00001,9 among FPG >= 6.1,438,0.6707503828483921,,,,
+post hoc,dev,VAR00001,9 with FPG < 6.1,0,,,,,
+post hoc,test,VAR00001,1,1605,0.9108967082860386,0.0,1424.0,138.0,43.0
+post hoc,test,VAR00001,9,157,0.0891032917139614,0.0,0.0,131.0,26.0
+post hoc,test,VAR00001,missing,0,0.0,0.0,0.0,0.0,0.0
+post hoc,test,ThalussemiaAND,0.0,1706,0.9682179341657208,0.0011350737797956867,1423.0,222.0,61.0
+post hoc,test,ThalussemiaAND,1.0,54,0.03064699205448354,0.0011350737797956867,1.0,45.0,8.0
+post hoc,test,ThalussemiaAND,missing,2,0.0011350737797956867,0.0011350737797956867,0.0,2.0,0.0
+post hoc,test,ThalussemiaAND,1 among abnormal glucose,53,0.15680473372781065,,,,
+post hoc,test,MCV,< 80 fL,333,0.18898978433598185,,,,
+post hoc,test,VAR00001,9 among FPG >= 6.1,157,0.7511961722488039,,,,
+post hoc,test,VAR00001,9 with FPG < 6.1,0,,,,,
