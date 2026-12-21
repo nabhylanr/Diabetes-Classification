@@ -1,0 +1,15 @@
+analysis,quantity,recomputed_sklearn,reported,abs_diff,reported_in
+post hoc,E1 t1 clean LR macro AUROC,0.6896183833216777,0.6896183833216777,0.0,e1_leaked_minus_clean.csv
+post hoc,E1 t1 var lr: leaked - clean macro AUROC,0.15894750897512167,0.15894750897512167,0.0,e1_leaked_minus_clean.csv
+post hoc,E1 t1 thal tabpfn: leaked - clean macro AUROC,0.09241635623185074,0.09241635623185074,0.0,e1_leaked_minus_clean.csv
+post hoc,E1 t1 both xgb: leaked - clean macro AUROC,0.20084554535418286,0.20084554535418286,0.0,e1_leaked_minus_clean.csv
+post hoc,E1 t1 thal RF: leaked - clean DM AUPRC,-0.021863751491710798,-0.021863751491710798,0.0,e1_leaked_minus_clean.csv
+post hoc,E1 t2 var XGBoost: leaked - clean AUROC,0.11220113510875984,0.11220113510875984,0.0,e1_leaked_minus_clean.csv
+post hoc,"E1 dev single-feature AUROC VAR00001, abnormal vs NGR",0.7007332722273144,0.7007332722273144,0.0,e1_single_feature_auroc.csv
+post hoc,E2 Shanghai test t1 f2 lr: external - internal AUROC (mean of 5 seeds),-0.00915830996481437,-0.009158309964814326,4.5102810375396984e-17,e2_external_minus_internal.csv
+post hoc,E2 NHANES test t2 f2 tabpfn: external - internal AUROC (mean of 5 seeds),-0.04621044847076228,-0.04621044847076232,4.163336342344337e-17,e2_external_minus_internal.csv
+post hoc,E3 NHANES lr: sensitivity at 20% capacity,0.5745454545454546,0.5745454545454546,0.0,e3_capacity.csv
+post hoc,E3 Shanghai tabpfn: sensitivity at 20% capacity,0.5507246376811594,0.5507246376811594,0.0,e3_capacity.csv
+post hoc,"E3 Shanghai CDRS: sensitivity at 20% (random tie-breaking, 20,000 simulations)",0.4610601449275362,0.4608695652173913,0.00019057971014491137,e3_capacity.csv
+post hoc,E3 Shanghai tabpfn: net benefit at 5%,0.013471533544417227,0.013471533544417227,0.0,e3_decision_curve.csv
+post hoc,E3 NHANES xgb: net benefit at 10%,0.027680626550683048,0.027680626550683048,0.0,e3_decision_curve.csv

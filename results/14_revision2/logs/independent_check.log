@@ -1,0 +1,15 @@
+    analysis                                                                        quantity  recomputed_sklearn  reported      abs_diff                     reported_in
+0   post hoc                                                      E1 t1 clean LR macro AUROC            0.689618  0.689618  0.000000e+00       e1_leaked_minus_clean.csv
+1   post hoc                                        E1 t1 var lr: leaked - clean macro AUROC            0.158948  0.158948  0.000000e+00       e1_leaked_minus_clean.csv
+2   post hoc                                   E1 t1 thal tabpfn: leaked - clean macro AUROC            0.092416  0.092416  0.000000e+00       e1_leaked_minus_clean.csv
+3   post hoc                                      E1 t1 both xgb: leaked - clean macro AUROC            0.200846  0.200846  0.000000e+00       e1_leaked_minus_clean.csv
+4   post hoc                                          E1 t1 thal RF: leaked - clean DM AUPRC           -0.021864 -0.021864  0.000000e+00       e1_leaked_minus_clean.csv
+5   post hoc                                         E1 t2 var XGBoost: leaked - clean AUROC            0.112201  0.112201  0.000000e+00       e1_leaked_minus_clean.csv
+6   post hoc                           E1 dev single-feature AUROC VAR00001, abnormal vs NGR            0.700733  0.700733  0.000000e+00     e1_single_feature_auroc.csv
+7   post hoc          E2 Shanghai test t1 f2 lr: external - internal AUROC (mean of 5 seeds)           -0.009158 -0.009158  4.510281e-17  e2_external_minus_internal.csv
+8   post hoc        E2 NHANES test t2 f2 tabpfn: external - internal AUROC (mean of 5 seeds)           -0.046210 -0.046210  4.163336e-17  e2_external_minus_internal.csv
+9   post hoc                                       E3 NHANES lr: sensitivity at 20% capacity            0.574545  0.574545  0.000000e+00                 e3_capacity.csv
+10  post hoc                                 E3 Shanghai tabpfn: sensitivity at 20% capacity            0.550725  0.550725  0.000000e+00                 e3_capacity.csv
+11  post hoc  E3 Shanghai CDRS: sensitivity at 20% (random tie-breaking, 20,000 simulations)            0.461060  0.460870  1.905797e-04                 e3_capacity.csv
+12  post hoc                                           E3 Shanghai tabpfn: net benefit at 5%            0.013472  0.013472  0.000000e+00           e3_decision_curve.csv
+13  post hoc                                               E3 NHANES xgb: net benefit at 10%            0.027681  0.027681  0.000000e+00           e3_decision_curve.csv
