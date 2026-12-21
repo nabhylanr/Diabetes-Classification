@@ -163,7 +163,7 @@ def analyze(n_jobs=4):
                                       "metric": "auroc", "external": o_ext, "internal": o_int, "diff": so["estimate"],
                                       **{c: so[c] for c in ["ci_low", "ci_high", "p", "n_boot_used"]}})
             for (st, m, who), v in vec.items():
-                if who.startswith("s"):
+                if who in {f"s{s}" for s in SEEDS}:
                     f = fits[(int(who[1:]), st, t, m)]
                     preds.append(R.predictions_frame(f["run_id"], t, data[te]["test"][1]["NO"], y, v, f["rule_tuned"],
                                                      f["rule_default"]).assign(train=f"NHANES matched {who}", test=te))
