@@ -1,0 +1,3 @@
+analysis,dataset,n,dm_cases,prevalence,n_boot_used,cdrs_distinct_values,run_cdrs,run_lr,run_rf,run_tabpfn,run_xgb
+post hoc,Shanghai,1762,69,0.03916004540295119,10000,43,t2__cdrs__cdrs__i0__default,t2__f2__lr__i0__tuned,t2__f2__rf__i0__tuned,t2__f2__tabpfn__i0__tuned,t2__f2__xgb__i1__tuned
+post hoc,NHANES,3717,275,0.07398439601829432,10000,50,t2__cdrs__cdrs__i0__default,t2__f2__lr__i0__tuned,t2__f2__rf__i0__tuned,t2__f2__tabpfn__i0__tuned,t2__f2__xgb__i0__tuned
