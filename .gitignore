@@ -16,3 +16,6 @@ data/raw/
 .env
 
 results/checkpoints/
+
+# manuscript drafts (never commit)
+paper-hiss/
