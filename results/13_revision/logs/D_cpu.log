@@ -1,0 +1,5 @@
+cpu: 84 fits
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done  44 tasks      | elapsed:  5.6min
+[Parallel(n_jobs=14)]: Done  74 out of  84 | elapsed: 10.9min remaining:  1.5min
+[Parallel(n_jobs=14)]: Done  84 out of  84 | elapsed: 19.6min finished

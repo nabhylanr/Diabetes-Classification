@@ -1,0 +1,189 @@
+size                                     100            250            500           1000           2000           full
+dataset  task arm                                                                                                      
+NHANES   t1   LR default       0.663 (0.023)  0.690 (0.019)  0.727 (0.014)  0.766 (0.007)  0.786 (0.009)  0.801 (0.010)
+              LR tuned         0.726 (0.028)  0.757 (0.014)  0.774 (0.013)  0.787 (0.010)  0.795 (0.010)  0.803 (0.010)
+              RF default       0.713 (0.021)  0.748 (0.015)  0.765 (0.011)  0.774 (0.009)  0.783 (0.008)  0.788 (0.007)
+              RF tuned         0.711 (0.032)  0.751 (0.016)  0.767 (0.013)  0.777 (0.011)  0.784 (0.008)  0.791 (0.008)
+              XGBoost default  0.691 (0.021)  0.730 (0.016)  0.748 (0.010)  0.761 (0.013)  0.770 (0.011)  0.774 (0.012)
+              XGBoost tuned    0.702 (0.034)  0.747 (0.013)  0.764 (0.013)  0.780 (0.011)  0.788 (0.009)  0.797 (0.008)
+              tabpfn default   0.739 (0.023)  0.774 (0.013)  0.786 (0.011)  0.795 (0.009)  0.802 (0.008)  0.808 (0.009)
+         t2   LR default       0.691 (0.048)  0.717 (0.035)  0.757 (0.021)  0.805 (0.009)  0.830 (0.014)  0.850 (0.011)
+              LR tuned         0.733 (0.049)  0.780 (0.024)  0.808 (0.017)  0.829 (0.010)  0.840 (0.012)  0.853 (0.011)
+              RF default       0.717 (0.024)  0.759 (0.027)  0.789 (0.019)  0.804 (0.017)  0.818 (0.013)  0.832 (0.014)
+              RF tuned         0.725 (0.026)  0.772 (0.028)  0.804 (0.023)  0.817 (0.018)  0.828 (0.015)  0.839 (0.015)
+              XGBoost default  0.701 (0.046)  0.754 (0.031)  0.775 (0.021)  0.796 (0.015)  0.811 (0.018)  0.815 (0.011)
+              XGBoost tuned    0.690 (0.087)  0.759 (0.076)  0.808 (0.019)  0.820 (0.021)  0.836 (0.015)  0.848 (0.014)
+              tabpfn default   0.753 (0.042)  0.802 (0.018)  0.824 (0.016)  0.838 (0.011)  0.848 (0.010)  0.860 (0.012)
+Shanghai t1   LR default       0.601 (0.038)  0.624 (0.034)  0.652 (0.023)  0.684 (0.022)  0.711 (0.019)  0.721 (0.022)
+              LR tuned         0.663 (0.031)  0.693 (0.031)  0.706 (0.026)  0.714 (0.026)  0.727 (0.021)  0.731 (0.023)
+              RF default       0.659 (0.044)  0.682 (0.039)  0.690 (0.031)  0.705 (0.029)  0.715 (0.028)  0.720 (0.028)
+              RF tuned         0.655 (0.049)  0.686 (0.033)  0.699 (0.028)  0.711 (0.031)  0.726 (0.027)  0.733 (0.027)
+              XGBoost default  0.627 (0.044)  0.658 (0.038)  0.676 (0.026)  0.688 (0.022)  0.703 (0.015)  0.715 (0.006)
+              XGBoost tuned    0.616 (0.070)  0.676 (0.029)  0.692 (0.030)  0.714 (0.026)  0.728 (0.022)  0.733 (0.026)
+              tabpfn default   0.673 (0.041)  0.702 (0.035)  0.716 (0.031)  0.731 (0.030)  0.743 (0.024)  0.749 (0.024)
+         t2   LR default       0.660 (0.083)  0.672 (0.063)  0.710 (0.048)  0.744 (0.032)  0.778 (0.028)  0.785 (0.030)
+              LR tuned         0.714 (0.048)  0.746 (0.060)  0.780 (0.036)  0.791 (0.031)  0.804 (0.027)  0.803 (0.030)
+              RF default       0.723 (0.059)  0.742 (0.052)  0.764 (0.033)  0.789 (0.028)  0.802 (0.029)  0.810 (0.022)
+              RF tuned         0.695 (0.097)  0.752 (0.059)  0.771 (0.032)  0.796 (0.027)  0.807 (0.028)  0.816 (0.026)
+              XGBoost default  0.675 (0.047)  0.720 (0.067)  0.746 (0.051)  0.772 (0.024)  0.789 (0.022)  0.788 (0.019)
+              XGBoost tuned    0.627 (0.093)  0.719 (0.086)  0.773 (0.045)  0.803 (0.031)  0.817 (0.025)  0.825 (0.021)
+              tabpfn default   0.738 (0.048)  0.767 (0.045)  0.790 (0.039)  0.813 (0.031)  0.830 (0.030)  0.836 (0.031)
+     analysis   dataset task metric                comparison  size  n_pairs  mean_diff  sd_diff  wins_a  ties  wins_b
+6    post hoc    NHANES   t1  auroc       TabPFN - LR default   100       15     0.0754   0.0187      15     0       0
+9    post hoc    NHANES   t1  auroc       TabPFN - LR default   250       15     0.0836   0.0164      15     0       0
+10   post hoc    NHANES   t1  auroc       TabPFN - LR default   500       15     0.0589   0.0102      15     0       0
+7    post hoc    NHANES   t1  auroc       TabPFN - LR default  1000       15     0.0295   0.0053      15     0       0
+8    post hoc    NHANES   t1  auroc       TabPFN - LR default  2000       15     0.0153   0.0048      15     0       0
+11   post hoc    NHANES   t1  auroc       TabPFN - LR default  full        5     0.0071   0.0037       5     0       0
+0    post hoc    NHANES   t1  auroc         TabPFN - LR tuned   100       15     0.0127   0.0179      11     0       4
+3    post hoc    NHANES   t1  auroc         TabPFN - LR tuned   250       15     0.0173   0.0112      14     0       1
+4    post hoc    NHANES   t1  auroc         TabPFN - LR tuned   500       15     0.0121   0.0057      15     0       0
+1    post hoc    NHANES   t1  auroc         TabPFN - LR tuned  1000       15     0.0078   0.0052      14     0       1
+2    post hoc    NHANES   t1  auroc         TabPFN - LR tuned  2000       15     0.0062   0.0041      14     0       1
+5    post hoc    NHANES   t1  auroc         TabPFN - LR tuned  full        5     0.0049   0.0030       5     0       0
+24   post hoc    NHANES   t1  auroc       TabPFN - RF default   100       15     0.0261   0.0113      15     0       0
+27   post hoc    NHANES   t1  auroc       TabPFN - RF default   250       15     0.0257   0.0124      15     0       0
+28   post hoc    NHANES   t1  auroc       TabPFN - RF default   500       15     0.0211   0.0092      15     0       0
+25   post hoc    NHANES   t1  auroc       TabPFN - RF default  1000       15     0.0209   0.0048      15     0       0
+26   post hoc    NHANES   t1  auroc       TabPFN - RF default  2000       15     0.0190   0.0047      15     0       0
+29   post hoc    NHANES   t1  auroc       TabPFN - RF default  full        5     0.0198   0.0024       5     0       0
+18   post hoc    NHANES   t1  auroc         TabPFN - RF tuned   100       15     0.0279   0.0142      15     0       0
+21   post hoc    NHANES   t1  auroc         TabPFN - RF tuned   250       15     0.0229   0.0119      15     0       0
+22   post hoc    NHANES   t1  auroc         TabPFN - RF tuned   500       15     0.0197   0.0075      15     0       0
+19   post hoc    NHANES   t1  auroc         TabPFN - RF tuned  1000       15     0.0181   0.0049      15     0       0
+20   post hoc    NHANES   t1  auroc         TabPFN - RF tuned  2000       15     0.0179   0.0042      15     0       0
+23   post hoc    NHANES   t1  auroc         TabPFN - RF tuned  full        5     0.0173   0.0040       5     0       0
+42   post hoc    NHANES   t1  auroc  TabPFN - XGBoost default   100       15     0.0480   0.0079      15     0       0
+45   post hoc    NHANES   t1  auroc  TabPFN - XGBoost default   250       15     0.0444   0.0093      15     0       0
+46   post hoc    NHANES   t1  auroc  TabPFN - XGBoost default   500       15     0.0387   0.0070      15     0       0
+43   post hoc    NHANES   t1  auroc  TabPFN - XGBoost default  1000       15     0.0340   0.0070      15     0       0
+44   post hoc    NHANES   t1  auroc  TabPFN - XGBoost default  2000       15     0.0314   0.0061      15     0       0
+47   post hoc    NHANES   t1  auroc  TabPFN - XGBoost default  full        5     0.0338   0.0098       5     0       0
+36   post hoc    NHANES   t1  auroc    TabPFN - XGBoost tuned   100       15     0.0368   0.0174      15     0       0
+39   post hoc    NHANES   t1  auroc    TabPFN - XGBoost tuned   250       15     0.0269   0.0083      15     0       0
+40   post hoc    NHANES   t1  auroc    TabPFN - XGBoost tuned   500       15     0.0224   0.0114      15     0       0
+37   post hoc    NHANES   t1  auroc    TabPFN - XGBoost tuned  1000       15     0.0149   0.0054      15     0       0
+38   post hoc    NHANES   t1  auroc    TabPFN - XGBoost tuned  2000       15     0.0134   0.0046      15     0       0
+41   post hoc    NHANES   t1  auroc    TabPFN - XGBoost tuned  full        5     0.0110   0.0023       5     0       0
+114  post hoc    NHANES   t2  auroc       TabPFN - LR default   100       15     0.0615   0.0359      14     0       1
+117  post hoc    NHANES   t2  auroc       TabPFN - LR default   250       15     0.0850   0.0290      15     0       0
+118  post hoc    NHANES   t2  auroc       TabPFN - LR default   500       15     0.0676   0.0178      15     0       0
+115  post hoc    NHANES   t2  auroc       TabPFN - LR default  1000       15     0.0333   0.0130      15     0       0
+116  post hoc    NHANES   t2  auroc       TabPFN - LR default  2000       15     0.0183   0.0101      15     0       0
+119  post hoc    NHANES   t2  auroc       TabPFN - LR default  full        5     0.0095   0.0096       4     0       1
+108  post hoc    NHANES   t2  auroc         TabPFN - LR tuned   100       15     0.0196   0.0209      12     0       3
+111  post hoc    NHANES   t2  auroc         TabPFN - LR tuned   250       15     0.0224   0.0170      14     0       1
+112  post hoc    NHANES   t2  auroc         TabPFN - LR tuned   500       15     0.0164   0.0099      14     0       1
+109  post hoc    NHANES   t2  auroc         TabPFN - LR tuned  1000       15     0.0092   0.0056      15     0       0
+110  post hoc    NHANES   t2  auroc         TabPFN - LR tuned  2000       15     0.0080   0.0067      13     0       2
+113  post hoc    NHANES   t2  auroc         TabPFN - LR tuned  full        5     0.0070   0.0085       4     0       1
+132  post hoc    NHANES   t2  auroc       TabPFN - RF default   100       15     0.0355   0.0317      13     0       2
+135  post hoc    NHANES   t2  auroc       TabPFN - RF default   250       15     0.0438   0.0150      15     0       0
+136  post hoc    NHANES   t2  auroc       TabPFN - RF default   500       15     0.0351   0.0125      15     0       0
+133  post hoc    NHANES   t2  auroc       TabPFN - RF default  1000       15     0.0342   0.0113      15     0       0
+134  post hoc    NHANES   t2  auroc       TabPFN - RF default  2000       15     0.0298   0.0086      15     0       0
+137  post hoc    NHANES   t2  auroc       TabPFN - RF default  full        5     0.0275   0.0104       5     0       0
+126  post hoc    NHANES   t2  auroc         TabPFN - RF tuned   100       15     0.0272   0.0285      13     0       2
+129  post hoc    NHANES   t2  auroc         TabPFN - RF tuned   250       15     0.0306   0.0217      14     0       1
+130  post hoc    NHANES   t2  auroc         TabPFN - RF tuned   500       15     0.0204   0.0153      13     0       2
+127  post hoc    NHANES   t2  auroc         TabPFN - RF tuned  1000       15     0.0214   0.0117      15     0       0
+128  post hoc    NHANES   t2  auroc         TabPFN - RF tuned  2000       15     0.0200   0.0089      15     0       0
+131  post hoc    NHANES   t2  auroc         TabPFN - RF tuned  full        5     0.0210   0.0112       5     0       0
+150  post hoc    NHANES   t2  auroc  TabPFN - XGBoost default   100       15     0.0515   0.0373      13     0       2
+153  post hoc    NHANES   t2  auroc  TabPFN - XGBoost default   250       15     0.0480   0.0226      15     0       0
+154  post hoc    NHANES   t2  auroc  TabPFN - XGBoost default   500       15     0.0492   0.0190      15     0       0
+151  post hoc    NHANES   t2  auroc  TabPFN - XGBoost default  1000       15     0.0421   0.0141      15     0       0
+152  post hoc    NHANES   t2  auroc  TabPFN - XGBoost default  2000       15     0.0375   0.0108      15     0       0
+155  post hoc    NHANES   t2  auroc  TabPFN - XGBoost default  full        5     0.0442   0.0086       5     0       0
+144  post hoc    NHANES   t2  auroc    TabPFN - XGBoost tuned   100       15     0.0622   0.0885      12     0       3
+147  post hoc    NHANES   t2  auroc    TabPFN - XGBoost tuned   250       15     0.0433   0.0721      13     0       2
+148  post hoc    NHANES   t2  auroc    TabPFN - XGBoost tuned   500       15     0.0163   0.0141      14     0       1
+145  post hoc    NHANES   t2  auroc    TabPFN - XGBoost tuned  1000       15     0.0179   0.0146      14     0       1
+146  post hoc    NHANES   t2  auroc    TabPFN - XGBoost tuned  2000       15     0.0122   0.0100      14     0       1
+149  post hoc    NHANES   t2  auroc    TabPFN - XGBoost tuned  full        5     0.0117   0.0108       5     0       0
+222  post hoc  Shanghai   t1  auroc       TabPFN - LR default   100       15     0.0728   0.0234      15     0       0
+225  post hoc  Shanghai   t1  auroc       TabPFN - LR default   250       15     0.0775   0.0181      15     0       0
+226  post hoc  Shanghai   t1  auroc       TabPFN - LR default   500       15     0.0639   0.0260      15     0       0
+223  post hoc  Shanghai   t1  auroc       TabPFN - LR default  1000       15     0.0469   0.0146      15     0       0
+224  post hoc  Shanghai   t1  auroc       TabPFN - LR default  2000       15     0.0323   0.0102      15     0       0
+227  post hoc  Shanghai   t1  auroc       TabPFN - LR default  full        5     0.0285   0.0091       5     0       0
+216  post hoc  Shanghai   t1  auroc         TabPFN - LR tuned   100       15     0.0105   0.0314       8     0       7
+219  post hoc  Shanghai   t1  auroc         TabPFN - LR tuned   250       15     0.0090   0.0137      10     0       5
+220  post hoc  Shanghai   t1  auroc         TabPFN - LR tuned   500       15     0.0099   0.0091      14     0       1
+217  post hoc  Shanghai   t1  auroc         TabPFN - LR tuned  1000       15     0.0168   0.0060      15     0       0
+218  post hoc  Shanghai   t1  auroc         TabPFN - LR tuned  2000       15     0.0157   0.0064      15     0       0
+221  post hoc  Shanghai   t1  auroc         TabPFN - LR tuned  full        5     0.0182   0.0073       5     0       0
+240  post hoc  Shanghai   t1  auroc       TabPFN - RF default   100       15     0.0145   0.0168      11     0       4
+243  post hoc  Shanghai   t1  auroc       TabPFN - RF default   250       15     0.0202   0.0132      15     0       0
+244  post hoc  Shanghai   t1  auroc       TabPFN - RF default   500       15     0.0255   0.0127      14     0       1
+241  post hoc  Shanghai   t1  auroc       TabPFN - RF default  1000       15     0.0256   0.0130      14     0       1
+242  post hoc  Shanghai   t1  auroc       TabPFN - RF default  2000       15     0.0280   0.0093      15     0       0
+245  post hoc  Shanghai   t1  auroc       TabPFN - RF default  full        5     0.0290   0.0092       5     0       0
+234  post hoc  Shanghai   t1  auroc         TabPFN - RF tuned   100       15     0.0189   0.0202      13     0       2
+237  post hoc  Shanghai   t1  auroc         TabPFN - RF tuned   250       15     0.0156   0.0102      15     0       0
+238  post hoc  Shanghai   t1  auroc         TabPFN - RF tuned   500       15     0.0168   0.0135      13     0       2
+235  post hoc  Shanghai   t1  auroc         TabPFN - RF tuned  1000       15     0.0198   0.0159      12     0       3
+236  post hoc  Shanghai   t1  auroc         TabPFN - RF tuned  2000       15     0.0173   0.0090      15     0       0
+239  post hoc  Shanghai   t1  auroc         TabPFN - RF tuned  full        5     0.0161   0.0063       5     0       0
+258  post hoc  Shanghai   t1  auroc  TabPFN - XGBoost default   100       15     0.0464   0.0276      15     0       0
+261  post hoc  Shanghai   t1  auroc  TabPFN - XGBoost default   250       15     0.0435   0.0223      14     0       1
+262  post hoc  Shanghai   t1  auroc  TabPFN - XGBoost default   500       15     0.0395   0.0129      15     0       0
+259  post hoc  Shanghai   t1  auroc  TabPFN - XGBoost default  1000       15     0.0424   0.0194      15     0       0
+260  post hoc  Shanghai   t1  auroc  TabPFN - XGBoost default  2000       15     0.0396   0.0186      15     0       0
+263  post hoc  Shanghai   t1  auroc  TabPFN - XGBoost default  full        5     0.0341   0.0223       5     0       0
+252  post hoc  Shanghai   t1  auroc    TabPFN - XGBoost tuned   100       15     0.0576   0.0542      14     0       1
+255  post hoc  Shanghai   t1  auroc    TabPFN - XGBoost tuned   250       15     0.0262   0.0181      14     0       1
+256  post hoc  Shanghai   t1  auroc    TabPFN - XGBoost tuned   500       15     0.0239   0.0088      15     0       0
+253  post hoc  Shanghai   t1  auroc    TabPFN - XGBoost tuned  1000       15     0.0161   0.0110      14     0       1
+254  post hoc  Shanghai   t1  auroc    TabPFN - XGBoost tuned  2000       15     0.0149   0.0075      15     0       0
+257  post hoc  Shanghai   t1  auroc    TabPFN - XGBoost tuned  full        5     0.0160   0.0077       5     0       0
+330  post hoc  Shanghai   t2  auroc       TabPFN - LR default   100       15     0.0783   0.0643      13     0       2
+333  post hoc  Shanghai   t2  auroc       TabPFN - LR default   250       15     0.0959   0.0469      15     0       0
+334  post hoc  Shanghai   t2  auroc       TabPFN - LR default   500       15     0.0797   0.0388      15     0       0
+331  post hoc  Shanghai   t2  auroc       TabPFN - LR default  1000       15     0.0692   0.0157      15     0       0
+332  post hoc  Shanghai   t2  auroc       TabPFN - LR default  2000       15     0.0520   0.0119      15     0       0
+335  post hoc  Shanghai   t2  auroc       TabPFN - LR default  full        5     0.0504   0.0116       5     0       0
+324  post hoc  Shanghai   t2  auroc         TabPFN - LR tuned   100       15     0.0241   0.0404      11     0       4
+327  post hoc  Shanghai   t2  auroc         TabPFN - LR tuned   250       15     0.0212   0.0445      10     0       5
+328  post hoc  Shanghai   t2  auroc         TabPFN - LR tuned   500       15     0.0102   0.0165      11     0       4
+325  post hoc  Shanghai   t2  auroc         TabPFN - LR tuned  1000       15     0.0223   0.0123      14     0       1
+326  post hoc  Shanghai   t2  auroc         TabPFN - LR tuned  2000       15     0.0262   0.0102      15     0       0
+329  post hoc  Shanghai   t2  auroc         TabPFN - LR tuned  full        5     0.0325   0.0114       5     0       0
+348  post hoc  Shanghai   t2  auroc       TabPFN - RF default   100       15     0.0148   0.0465      10     0       5
+351  post hoc  Shanghai   t2  auroc       TabPFN - RF default   250       15     0.0251   0.0284      13     0       2
+352  post hoc  Shanghai   t2  auroc       TabPFN - RF default   500       15     0.0255   0.0217      14     0       1
+349  post hoc  Shanghai   t2  auroc       TabPFN - RF default  1000       15     0.0242   0.0251      13     0       2
+350  post hoc  Shanghai   t2  auroc       TabPFN - RF default  2000       15     0.0284   0.0188      15     0       0
+353  post hoc  Shanghai   t2  auroc       TabPFN - RF default  full        5     0.0252   0.0179       5     0       0
+342  post hoc  Shanghai   t2  auroc         TabPFN - RF tuned   100       15     0.0427   0.0714      11     0       4
+345  post hoc  Shanghai   t2  auroc         TabPFN - RF tuned   250       15     0.0156   0.0335      10     0       5
+346  post hoc  Shanghai   t2  auroc         TabPFN - RF tuned   500       15     0.0186   0.0278      11     0       4
+343  post hoc  Shanghai   t2  auroc         TabPFN - RF tuned  1000       15     0.0173   0.0183      14     0       1
+344  post hoc  Shanghai   t2  auroc         TabPFN - RF tuned  2000       15     0.0230   0.0137      14     0       1
+347  post hoc  Shanghai   t2  auroc         TabPFN - RF tuned  full        5     0.0199   0.0143       4     0       1
+366  post hoc  Shanghai   t2  auroc  TabPFN - XGBoost default   100       15     0.0636   0.0346      15     0       0
+369  post hoc  Shanghai   t2  auroc  TabPFN - XGBoost default   250       15     0.0478   0.0445      13     0       2
+370  post hoc  Shanghai   t2  auroc  TabPFN - XGBoost default   500       15     0.0440   0.0251      14     0       1
+367  post hoc  Shanghai   t2  auroc  TabPFN - XGBoost default  1000       15     0.0407   0.0168      15     0       0
+368  post hoc  Shanghai   t2  auroc  TabPFN - XGBoost default  2000       15     0.0415   0.0232      15     0       0
+371  post hoc  Shanghai   t2  auroc  TabPFN - XGBoost default  full        5     0.0481   0.0338       5     0       0
+360  post hoc  Shanghai   t2  auroc    TabPFN - XGBoost tuned   100       15     0.1112   0.0810      15     0       0
+363  post hoc  Shanghai   t2  auroc    TabPFN - XGBoost tuned   250       15     0.0482   0.0656      13     0       2
+364  post hoc  Shanghai   t2  auroc    TabPFN - XGBoost tuned   500       15     0.0164   0.0228      11     0       4
+361  post hoc  Shanghai   t2  auroc    TabPFN - XGBoost tuned  1000       15     0.0101   0.0125      12     0       3
+362  post hoc  Shanghai   t2  auroc    TabPFN - XGBoost tuned  2000       15     0.0135   0.0134      14     0       1
+365  post hoc  Shanghai   t2  auroc    TabPFN - XGBoost tuned  full        5     0.0102   0.0118       4     0       1
+    analysis   dataset size_label  NGR_min  NGR_max  Prediabetes_min  Prediabetes_max  DM_min  DM_max
+0   post hoc    NHANES        100       70       70               22               22       8       8
+1   post hoc    NHANES       1000      703      703              215              215      82      82
+2   post hoc    NHANES       2000     1405     1406              430              431     164     164
+3   post hoc    NHANES        250      176      176               54               54      20      20
+4   post hoc    NHANES        500      351      351              108              108      41      41
+5   post hoc    NHANES       full     4336     4337             1328             1329     505     506
+6   post hoc  Shanghai        100       73       73               21               21       6       6
+7   post hoc  Shanghai       1000      735      735              207              207      58      58
+8   post hoc  Shanghai       2000     1469     1470              414              415     116     117
+9   post hoc  Shanghai        250      184      184               52               52      14      14
+10  post hoc  Shanghai        500      367      367              104              104      29      29
+11  post hoc  Shanghai       full     2416     2416              681              682     191     192
+saved b_learning_curves_tuned_vs_default.png + pdf

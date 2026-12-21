@@ -1,0 +1,16 @@
+Shanghai: 480 fold jobs to run with n_jobs=14
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done  44 tasks      | elapsed: 10.8min
+[Parallel(n_jobs=14)]: Done 134 tasks      | elapsed: 22.6min
+[Parallel(n_jobs=14)]: Done 260 tasks      | elapsed: 29.8min
+[Parallel(n_jobs=14)]: Done 422 tasks      | elapsed: 34.5min
+[Parallel(n_jobs=14)]: Done 480 out of 480 | elapsed: 35.6min finished
+Shanghai: done in 2134 s, 0 failures
+NHANES: 480 fold jobs to run with n_jobs=14
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done  44 tasks      | elapsed: 15.7min
+[Parallel(n_jobs=14)]: Done 134 tasks      | elapsed: 25.7min
+[Parallel(n_jobs=14)]: Done 260 tasks      | elapsed: 32.5min
+[Parallel(n_jobs=14)]: Done 422 tasks      | elapsed: 36.6min
+[Parallel(n_jobs=14)]: Done 480 out of 480 | elapsed: 37.7min finished
+NHANES: done in 2260 s, 0 failures

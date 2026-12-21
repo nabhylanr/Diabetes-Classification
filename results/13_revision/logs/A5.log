@@ -1,0 +1,171 @@
+    analysis   dataset task   model imbalance           config  brier_model  brier_constant  diff_model_minus_constant  ci_low  ci_high                         conclusion
+8   post hoc    NHANES   t1      lr        i3  final (planned)       0.5037          0.4575                     0.0461  0.0292   0.0645                worse than constant
+9   post hoc    NHANES   t1      rf        i3  final (planned)       0.4297          0.4575                    -0.0279 -0.0413  -0.0141               better than constant
+10  post hoc    NHANES   t1  tabpfn        i0  final (planned)       0.3846          0.4575                    -0.0730 -0.0830  -0.0628               better than constant
+11  post hoc    NHANES   t1     xgb        i3  final (planned)       0.4142          0.4575                    -0.0434 -0.0567  -0.0299               better than constant
+16  post hoc    NHANES   t1      lr        i0    i0 (post hoc)       0.3887          0.4575                    -0.0688 -0.0788  -0.0583               better than constant
+17  post hoc    NHANES   t1      rf        i0    i0 (post hoc)       0.3932          0.4575                    -0.0643 -0.0728  -0.0560               better than constant
+18  post hoc    NHANES   t1     xgb        i0    i0 (post hoc)       0.3915          0.4575                    -0.0660 -0.0758  -0.0565               better than constant
+12  post hoc    NHANES   t2      lr        i0  final (planned)       0.0625          0.0686                    -0.0061 -0.0089  -0.0032               better than constant
+13  post hoc    NHANES   t2      rf        i0  final (planned)       0.0629          0.0686                    -0.0057 -0.0078  -0.0037               better than constant
+14  post hoc    NHANES   t2  tabpfn        i0  final (planned)       0.0617          0.0686                    -0.0069 -0.0096  -0.0044               better than constant
+15  post hoc    NHANES   t2     xgb        i0  final (planned)       0.0614          0.0686                    -0.0072 -0.0097  -0.0047               better than constant
+1   post hoc  Shanghai   t1      rf        i1  final (planned)       0.3328          0.3308                     0.0020 -0.0089   0.0111  not distinguishable from constant
+2   post hoc  Shanghai   t1  tabpfn        i0  final (planned)       0.3115          0.3308                    -0.0193 -0.0301  -0.0098               better than constant
+0   post hoc  Shanghai   t1      lr        i0    i0 (post hoc)       0.3097          0.3308                    -0.0211 -0.0314  -0.0120               better than constant
+3   post hoc  Shanghai   t1     xgb        i0    i0 (post hoc)       0.3145          0.3308                    -0.0162 -0.0266  -0.0065               better than constant
+4   post hoc  Shanghai   t2      lr        i0  final (planned)       0.0332          0.0380                    -0.0048 -0.0081  -0.0018               better than constant
+5   post hoc  Shanghai   t2      rf        i0  final (planned)       0.0345          0.0380                    -0.0035 -0.0062  -0.0012               better than constant
+6   post hoc  Shanghai   t2  tabpfn        i0  final (planned)       0.0344          0.0380                    -0.0036 -0.0072  -0.0004               better than constant
+7   post hoc  Shanghai   t2     xgb        i1  final (planned)       0.0374          0.0380                    -0.0005 -0.0053   0.0037  not distinguishable from constant
+     dataset task           config   model class      statistic  estimate  ci_low  ci_high                                         reading
+0   Shanghai   t1  final (planned)      lr   ngr      cal_slope      0.73    0.59     0.88         predictions too extreme (ci excludes 1)
+1   Shanghai   t1  final (planned)      lr   ngr  cal_intercept      0.24    0.11     0.37  underestimates risk on average (ci excludes 0)
+2   Shanghai   t1  final (planned)      lr   pre      cal_slope      0.58    0.38     0.80         predictions too extreme (ci excludes 1)
+3   Shanghai   t1  final (planned)      lr   pre  cal_intercept     -0.23   -0.38    -0.09   overestimates risk on average (ci excludes 0)
+4   Shanghai   t1  final (planned)      lr    dm      cal_slope      0.99    0.81     1.19       consistent with ideal (ci includes ideal)
+5   Shanghai   t1  final (planned)      lr    dm  cal_intercept     -0.13   -0.40     0.10       consistent with ideal (ci includes ideal)
+6   Shanghai   t1  final (planned)      rf   ngr      cal_slope      0.95    0.76     1.17       consistent with ideal (ci includes ideal)
+7   Shanghai   t1  final (planned)      rf   ngr  cal_intercept      0.71    0.59     0.84  underestimates risk on average (ci excludes 0)
+8   Shanghai   t1  final (planned)      rf   pre      cal_slope      0.85    0.57     1.15       consistent with ideal (ci includes ideal)
+9   Shanghai   t1  final (planned)      rf   pre  cal_intercept     -0.62   -0.76    -0.49   overestimates risk on average (ci excludes 0)
+10  Shanghai   t1  final (planned)      rf    dm      cal_slope      1.14    0.86     1.48       consistent with ideal (ci includes ideal)
+11  Shanghai   t1  final (planned)      rf    dm  cal_intercept     -0.58   -0.83    -0.35   overestimates risk on average (ci excludes 0)
+12  Shanghai   t1  final (planned)  tabpfn   ngr      cal_slope      0.68    0.56     0.82         predictions too extreme (ci excludes 1)
+13  Shanghai   t1  final (planned)  tabpfn   ngr  cal_intercept      0.27    0.14     0.41  underestimates risk on average (ci excludes 0)
+14  Shanghai   t1  final (planned)  tabpfn   pre      cal_slope      0.62    0.44     0.84         predictions too extreme (ci excludes 1)
+15  Shanghai   t1  final (planned)  tabpfn   pre  cal_intercept     -0.22   -0.36    -0.08   overestimates risk on average (ci excludes 0)
+16  Shanghai   t1  final (planned)  tabpfn    dm      cal_slope      0.79    0.61     0.99         predictions too extreme (ci excludes 1)
+17  Shanghai   t1  final (planned)  tabpfn    dm  cal_intercept     -0.27   -0.55    -0.03   overestimates risk on average (ci excludes 0)
+18  Shanghai   t1  final (planned)     xgb   ngr      cal_slope      0.69    0.56     0.83         predictions too extreme (ci excludes 1)
+19  Shanghai   t1  final (planned)     xgb   ngr  cal_intercept      0.27    0.14     0.41  underestimates risk on average (ci excludes 0)
+20  Shanghai   t1  final (planned)     xgb   pre      cal_slope      0.54    0.35     0.74         predictions too extreme (ci excludes 1)
+21  Shanghai   t1  final (planned)     xgb   pre  cal_intercept     -0.24   -0.39    -0.10   overestimates risk on average (ci excludes 0)
+22  Shanghai   t1  final (planned)     xgb    dm      cal_slope      0.97    0.78     1.18       consistent with ideal (ci includes ideal)
+23  Shanghai   t1  final (planned)     xgb    dm  cal_intercept     -0.23   -0.49     0.01       consistent with ideal (ci includes ideal)
+24  Shanghai   t2  final (planned)      lr    dm      cal_slope      0.92    0.76     1.11       consistent with ideal (ci includes ideal)
+25  Shanghai   t2  final (planned)      lr    dm  cal_intercept     -0.19   -0.46     0.05       consistent with ideal (ci includes ideal)
+26  Shanghai   t2  final (planned)      rf    dm      cal_slope      0.92    0.67     1.20       consistent with ideal (ci includes ideal)
+27  Shanghai   t2  final (planned)      rf    dm  cal_intercept     -0.38   -0.64    -0.16   overestimates risk on average (ci excludes 0)
+28  Shanghai   t2  final (planned)  tabpfn    dm      cal_slope      0.80    0.64     0.99         predictions too extreme (ci excludes 1)
+29  Shanghai   t2  final (planned)  tabpfn    dm  cal_intercept     -0.34   -0.60    -0.09   overestimates risk on average (ci excludes 0)
+30  Shanghai   t2  final (planned)     xgb    dm      cal_slope      0.53    0.41     0.66         predictions too extreme (ci excludes 1)
+31  Shanghai   t2  final (planned)     xgb    dm  cal_intercept     -0.32   -0.65    -0.02   overestimates risk on average (ci excludes 0)
+32    NHANES   t1  final (planned)      lr   ngr      cal_slope      0.75    0.70     0.82         predictions too extreme (ci excludes 1)
+33    NHANES   t1  final (planned)      lr   ngr  cal_intercept      1.44    1.36     1.55  underestimates risk on average (ci excludes 0)
+34    NHANES   t1  final (planned)      lr   pre      cal_slope      0.99    0.87     1.13       consistent with ideal (ci includes ideal)
+35    NHANES   t1  final (planned)      lr   pre  cal_intercept     -0.47   -0.55    -0.39   overestimates risk on average (ci excludes 0)
+36    NHANES   t1  final (planned)      lr    dm      cal_slope      0.89    0.78     1.02       consistent with ideal (ci includes ideal)
+37    NHANES   t1  final (planned)      lr    dm  cal_intercept     -1.54   -1.66    -1.41   overestimates risk on average (ci excludes 0)
+38    NHANES   t1  final (planned)      rf   ngr      cal_slope      1.04    0.96     1.14       consistent with ideal (ci includes ideal)
+39    NHANES   t1  final (planned)      rf   ngr  cal_intercept      0.72    0.64     0.80  underestimates risk on average (ci excludes 0)
+40    NHANES   t1  final (planned)      rf   pre      cal_slope      1.12    0.97     1.29       consistent with ideal (ci includes ideal)
+41    NHANES   t1  final (planned)      rf   pre  cal_intercept     -0.44   -0.52    -0.37   overestimates risk on average (ci excludes 0)
+42    NHANES   t1  final (planned)      rf    dm      cal_slope      1.08    0.94     1.24       consistent with ideal (ci includes ideal)
+43    NHANES   t1  final (planned)      rf    dm  cal_intercept     -0.68   -0.81    -0.57   overestimates risk on average (ci excludes 0)
+44    NHANES   t1  final (planned)  tabpfn   ngr      cal_slope      0.88    0.82     0.95         predictions too extreme (ci excludes 1)
+45    NHANES   t1  final (planned)  tabpfn   ngr  cal_intercept     -0.02   -0.11     0.07       consistent with ideal (ci includes ideal)
+46    NHANES   t1  final (planned)  tabpfn   pre      cal_slope      0.92    0.82     1.02       consistent with ideal (ci includes ideal)
+47    NHANES   t1  final (planned)  tabpfn   pre  cal_intercept      0.07   -0.02     0.15       consistent with ideal (ci includes ideal)
+48    NHANES   t1  final (planned)  tabpfn    dm      cal_slope      0.82    0.73     0.94         predictions too extreme (ci excludes 1)
+49    NHANES   t1  final (planned)  tabpfn    dm  cal_intercept     -0.12   -0.25     0.01       consistent with ideal (ci includes ideal)
+50    NHANES   t1  final (planned)     xgb   ngr      cal_slope      0.73    0.67     0.79         predictions too extreme (ci excludes 1)
+51    NHANES   t1  final (planned)     xgb   ngr  cal_intercept      0.42    0.33     0.52  underestimates risk on average (ci excludes 0)
+52    NHANES   t1  final (planned)     xgb   pre      cal_slope      0.68    0.61     0.77         predictions too extreme (ci excludes 1)
+53    NHANES   t1  final (planned)     xgb   pre  cal_intercept     -0.27   -0.36    -0.19   overestimates risk on average (ci excludes 0)
+54    NHANES   t1  final (planned)     xgb    dm      cal_slope      0.72    0.64     0.81         predictions too extreme (ci excludes 1)
+55    NHANES   t1  final (planned)     xgb    dm  cal_intercept     -0.34   -0.48    -0.21   overestimates risk on average (ci excludes 0)
+56    NHANES   t2  final (planned)      lr    dm      cal_slope      0.82    0.73     0.93         predictions too extreme (ci excludes 1)
+57    NHANES   t2  final (planned)      lr    dm  cal_intercept     -0.10   -0.23     0.04       consistent with ideal (ci includes ideal)
+58    NHANES   t2  final (planned)      rf    dm      cal_slope      0.84    0.72     0.99         predictions too extreme (ci excludes 1)
+59    NHANES   t2  final (planned)      rf    dm  cal_intercept     -0.13   -0.26    -0.01   overestimates risk on average (ci excludes 0)
+60    NHANES   t2  final (planned)  tabpfn    dm      cal_slope      0.81    0.71     0.91         predictions too extreme (ci excludes 1)
+61    NHANES   t2  final (planned)  tabpfn    dm  cal_intercept     -0.09   -0.22     0.04       consistent with ideal (ci includes ideal)
+62    NHANES   t2  final (planned)     xgb    dm      cal_slope      0.90    0.80     1.01       consistent with ideal (ci includes ideal)
+63    NHANES   t2  final (planned)     xgb    dm  cal_intercept     -0.01   -0.13     0.12       consistent with ideal (ci includes ideal)
+64    NHANES   t1    i0 (post hoc)      lr   ngr      cal_slope      0.85    0.79     0.92         predictions too extreme (ci excludes 1)
+65    NHANES   t1    i0 (post hoc)      lr   ngr  cal_intercept     -0.02   -0.10     0.07       consistent with ideal (ci includes ideal)
+66    NHANES   t1    i0 (post hoc)      lr   pre      cal_slope      0.84    0.76     0.93         predictions too extreme (ci excludes 1)
+67    NHANES   t1    i0 (post hoc)      lr   pre  cal_intercept      0.05   -0.04     0.13       consistent with ideal (ci includes ideal)
+68    NHANES   t1    i0 (post hoc)      lr    dm      cal_slope      0.84    0.74     0.95         predictions too extreme (ci excludes 1)
+69    NHANES   t1    i0 (post hoc)      lr    dm  cal_intercept     -0.07   -0.20     0.06       consistent with ideal (ci includes ideal)
+70    NHANES   t1    i0 (post hoc)      rf   ngr      cal_slope      0.98    0.90     1.08       consistent with ideal (ci includes ideal)
+71    NHANES   t1    i0 (post hoc)      rf   ngr  cal_intercept     -0.05   -0.13     0.03       consistent with ideal (ci includes ideal)
+72    NHANES   t1    i0 (post hoc)      rf   pre      cal_slope      0.91    0.81     1.03       consistent with ideal (ci includes ideal)
+73    NHANES   t1    i0 (post hoc)      rf   pre  cal_intercept      0.09   -0.00     0.16       consistent with ideal (ci includes ideal)
+74    NHANES   t1    i0 (post hoc)      rf    dm      cal_slope      1.09    0.93     1.26       consistent with ideal (ci includes ideal)
+75    NHANES   t1    i0 (post hoc)      rf    dm  cal_intercept     -0.07   -0.20     0.04       consistent with ideal (ci includes ideal)
+76    NHANES   t1    i0 (post hoc)     xgb   ngr      cal_slope      0.87    0.81     0.94         predictions too extreme (ci excludes 1)
+77    NHANES   t1    i0 (post hoc)     xgb   ngr  cal_intercept     -0.08   -0.17     0.01       consistent with ideal (ci includes ideal)
+78    NHANES   t1    i0 (post hoc)     xgb   pre      cal_slope      0.82    0.73     0.91         predictions too extreme (ci excludes 1)
+79    NHANES   t1    i0 (post hoc)     xgb   pre  cal_intercept      0.10    0.01     0.18  underestimates risk on average (ci excludes 0)
+80    NHANES   t1    i0 (post hoc)     xgb    dm      cal_slope      0.86    0.76     0.97         predictions too extreme (ci excludes 1)
+81    NHANES   t1    i0 (post hoc)     xgb    dm  cal_intercept     -0.03   -0.16     0.09       consistent with ideal (ci includes ideal)
+                                                        statement  stated  diff_unrounded  diff_of_rounded_3dp  rounding_changes_3dp  stated_differs_from_unrounded
+0                                   Shanghai f2 - f1 LR (dev, t1)   0.024          0.0244                0.024                 False                          False
+1                                   Shanghai f2 - f1 RF (dev, t1)     NaN          0.0389                0.039                 False                          False
+2                              Shanghai f2 - f1 XGBoost (dev, t1)     NaN          0.0560                0.056                 False                          False
+3                               Shanghai f2 - f1 TabPFN (dev, t1)     NaN          0.0378                0.038                 False                          False
+4                                     NHANES f2 - f1 LR (dev, t1)     NaN          0.0257                0.026                 False                          False
+5                                     NHANES f2 - f1 RF (dev, t1)     NaN          0.0257                0.026                 False                          False
+6                                NHANES f2 - f1 XGBoost (dev, t1)     NaN          0.0360                0.036                 False                          False
+7                                 NHANES f2 - f1 TabPFN (dev, t1)     NaN          0.0290                0.029                 False                          False
+8                            NHANES LR i0 - i3 (dev, t1, default)   0.017          0.0196                0.020                 False                           True
+9                            NHANES RF i0 - i3 (dev, t1, default)     NaN          0.0015                0.002                  True                          False
+10                      NHANES XGBoost i0 - i3 (dev, t1, default)     NaN          0.0063                0.006                 False                          False
+11            Shanghai threshold gain F1 LR (dev, t1, default i0)     NaN          0.0545                0.055                  True                          False
+12            Shanghai threshold gain F1 RF (dev, t1, default i0)     NaN          0.1300                0.130                 False                          False
+13       Shanghai threshold gain F1 XGBoost (dev, t1, default i0)     NaN          0.0529                0.053                 False                          False
+14        Shanghai threshold gain F1 TabPFN (dev, t1, default i0)     NaN          0.0989                0.099                 False                          False
+15              NHANES threshold gain F1 LR (dev, t1, default i0)     NaN          0.0586                0.058                  True                          False
+16              NHANES threshold gain F1 RF (dev, t1, default i0)     NaN          0.1480                0.148                 False                          False
+17         NHANES threshold gain F1 XGBoost (dev, t1, default i0)     NaN          0.0515                0.052                 False                          False
+18          NHANES threshold gain F1 TabPFN (dev, t1, default i0)     NaN          0.0713                0.071                 False                          False
+19                     Shanghai XGBoost tuned - default (dev, t1)   0.020          0.0200                0.020                 False                          False
+20                       NHANES XGBoost tuned - default (dev, t1)   0.020          0.0169                0.017                 False                          False
+21                        Shanghai TabPFN - LR at n=250 (dev, t1)   0.080          0.0775                0.078                 False                          False
+22                       Shanghai TabPFN - LR at n=full (dev, t1)     NaN          0.0285                0.028                 False                          False
+23                    Shanghai TabPFN n=500 - LR n=2000 (dev, t1)   0.000          0.0047                0.005                 False                          False
+24                          NHANES TabPFN - LR at n=250 (dev, t1)   0.080          0.0836                0.084                 False                          False
+25                         NHANES TabPFN - LR at n=full (dev, t1)   0.007          0.0071                0.007                 False                          False
+26                      NHANES TabPFN n=500 - LR n=2000 (dev, t1)   0.000         -0.0000                0.000                 False                          False
+27                         Shanghai test t1 RF - LR (macro AUROC)     NaN         -0.0013               -0.002                  True                          False
+28                    Shanghai test t1 XGBoost - LR (macro AUROC)     NaN         -0.0033               -0.004                  True                          False
+29                     Shanghai test t1 TabPFN - LR (macro AUROC)     NaN          0.0031                0.003                 False                          False
+30                         Shanghai test t2 RF - LR (macro AUROC)     NaN         -0.0348               -0.035                 False                          False
+31                    Shanghai test t2 XGBoost - LR (macro AUROC)     NaN         -0.0501               -0.050                 False                          False
+32                     Shanghai test t2 TabPFN - LR (macro AUROC)     NaN          0.0023                0.002                 False                          False
+33                                     Shanghai test t2 LR - CDRS     NaN          0.0758                0.076                 False                          False
+34                                     Shanghai test t2 RF - CDRS     NaN          0.0409                0.041                 False                          False
+35                                Shanghai test t2 XGBoost - CDRS     NaN          0.0257                0.026                 False                          False
+36                                 Shanghai test t2 TabPFN - CDRS     NaN          0.0781                0.078                 False                          False
+37                           NHANES test t1 RF - LR (macro AUROC)     NaN          0.0035                0.004                  True                          False
+38                      NHANES test t1 XGBoost - LR (macro AUROC)     NaN          0.0067                0.007                 False                          False
+39                       NHANES test t1 TabPFN - LR (macro AUROC)   0.029          0.0284                0.029                  True                           True
+40                           NHANES test t2 RF - LR (macro AUROC)     NaN         -0.0194               -0.019                 False                          False
+41                      NHANES test t2 XGBoost - LR (macro AUROC)     NaN         -0.0009               -0.001                 False                          False
+42                       NHANES test t2 TabPFN - LR (macro AUROC)     NaN          0.0055                0.006                 False                          False
+43                                       NHANES test t2 LR - CDRS     NaN          0.0551                0.055                 False                          False
+44                                       NHANES test t2 RF - CDRS     NaN          0.0357                0.036                 False                          False
+45                                  NHANES test t2 XGBoost - CDRS     NaN          0.0542                0.054                 False                          False
+46                                   NHANES test t2 TabPFN - CDRS     NaN          0.0606                0.061                 False                          False
+47          NHANES test t1 TabPFN - LR i3 (planned) (macro AUROC)     NaN          0.0284                  NaN                  True                          False
+48          NHANES test t1 TabPFN - RF i3 (planned) (macro AUROC)     NaN          0.0249                  NaN                  True                          False
+49     NHANES test t1 TabPFN - XGBoost i3 (planned) (macro AUROC)     NaN          0.0216                  NaN                  True                          False
+50         NHANES test t1 TabPFN - LR i0 (post hoc) (macro AUROC)   0.007          0.0071                  NaN                  True                          False
+51         NHANES test t1 TabPFN - RF i0 (post hoc) (macro AUROC)     NaN          0.0169                  NaN                  True                          False
+52    NHANES test t1 TabPFN - XGBoost i0 (post hoc) (macro AUROC)     NaN          0.0123                  NaN                  True                          False
+53  Shanghai test t1 LR day-corrected - uncorrected (macro AUROC)   0.010          0.0106                0.010                  True                           True
+    analysis                            setting model     metric      i0      i3  diff_i0_minus_i3  ci_low  ci_high       p  abs_diff_below_0.010
+0   post hoc           test, final tuned models    lr      auroc  0.7687  0.7475            0.0212  0.0158   0.0263  0.0000                 False
+1   post hoc           test, final tuned models    lr  auroc_pre  0.7175  0.6591            0.0583  0.0431   0.0728  0.0000                 False
+2   post hoc           test, final tuned models    lr   auroc_dm  0.8049  0.7993            0.0056  0.0023   0.0093  0.0060                  True
+3   post hoc           test, final tuned models    rf      auroc  0.7589  0.7510            0.0080  0.0028   0.0128  0.0000                  True
+4   post hoc           test, final tuned models    rf  auroc_pre  0.7086  0.6897            0.0189  0.0090   0.0289  0.0000                 False
+5   post hoc           test, final tuned models    rf   auroc_dm  0.7964  0.7948            0.0017 -0.0069   0.0103  0.6680                  True
+6   post hoc           test, final tuned models   xgb      auroc  0.7635  0.7542            0.0094  0.0049   0.0142  0.0000                  True
+7   post hoc           test, final tuned models   xgb  auroc_pre  0.7117  0.6973            0.0144  0.0064   0.0221  0.0000                 False
+8   post hoc           test, final tuned models   xgb   auroc_dm  0.8008  0.7925            0.0083  0.0007   0.0159  0.0280                  True
+9   post hoc  dev cv, default models (15 folds)    lr      auroc  0.8007  0.7811            0.0196     NaN      NaN  0.0000                 False
+10  post hoc  dev cv, default models (15 folds)    rf      auroc  0.7888  0.7873            0.0015     NaN      NaN  0.6537                  True
+11  post hoc  dev cv, default models (15 folds)   xgb      auroc  0.7761  0.7698            0.0063     NaN      NaN  0.1923                  True
