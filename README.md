@@ -12,6 +12,8 @@ terms and are not redistributed here:
 | --- | --- | --- |
 | Main ("Shanghai") dataset | "Diabetes and its complications research dataset", Li, Zheng, Zhou and Jiang, Zenodo, [doi:10.5281/zenodo.18270337](https://zenodo.org/records/18270337) | Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode)), as stated on the Zenodo record |
 | NHANES 2005-2016 | National Center for Health Statistics, [NHANES](https://wwwn.cdc.gov/nchs/nhanes/default.aspx) | [NCHS Data User Agreement](https://www.cdc.gov/nchs/data_access/restrictions.htm): use for statistical reporting and analysis only, no attempt to identify any person, no linking with individually identifiable data, no research on re-identification |
+| Chen cohort (further dataset) | Chen, Zhang, Yuan et al., "Data from: Association of body mass index and age with incident diabetes in Chinese adults: a population-based cohort study", Dryad, [doi:10.5061/dryad.ft8750v](https://doi.org/10.5061/dryad.ft8750v) | CC0 public domain dedication, which Dryad applies to all published datasets ([Dryad terms](https://datadryad.org/terms)); the record itself names no licence |
+| Iraqi dataset (IPDD, further dataset) | Rashid, "Diabetes Dataset", Mendeley Data, V1, [doi:10.17632/wj9rwkp9c2.1](https://doi.org/10.17632/wj9rwkp9c2.1) | Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode)), as stated on the Mendeley Data record |
 
 ## Structure
 
