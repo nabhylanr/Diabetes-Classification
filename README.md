@@ -3,6 +3,16 @@
 Three-class classification (NGR / prediabetes / DM) of undiagnosed people from routine non-glycemic data, following
 `research design.md`. Data: Li et al., *Scientific Data* 13, 652 (2026), [Zenodo 18270337](https://zenodo.org/records/18270337) (CC BY 4.0).
 
+## Licences
+
+The code is released under the MIT licence (`LICENSE`). The licence does not cover the data, which keep their own
+terms and are not redistributed here:
+
+| Dataset | Source | Terms |
+| --- | --- | --- |
+| Main ("Shanghai") dataset | "Diabetes and its complications research dataset", Li, Zheng, Zhou and Jiang, Zenodo, [doi:10.5281/zenodo.18270337](https://zenodo.org/records/18270337) | Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode)), as stated on the Zenodo record |
+| NHANES 2005-2016 | National Center for Health Statistics, [NHANES](https://wwwn.cdc.gov/nchs/nhanes/default.aspx) | [NCHS Data User Agreement](https://www.cdc.gov/nchs/data_access/restrictions.htm): use for statistical reporting and analysis only, no attempt to identify any person, no linking with individually identifiable data, no research on re-identification |
+
 ## Structure
 
 | Path | Content |
@@ -12,6 +22,9 @@ Three-class classification (NGR / prediabetes / DM) of undiagnosed people from r
 | `src/evaluation.py` | metrics, threshold rules, corrected resampled t-test, Holm, DeLong, bootstrap |
 | `src/plots.py` | shared figure style |
 | `src/nhanes.py` | second dataset: NHANES 2005-2016 OGTT subsample (download, WHO 1999 label, groups A/B/C, cycle split) |
+| `src/revision.py`, `src/revision2.py` | helpers of the post hoc revision experiments (final-fit wrapper, calibration, bootstrap p, shared resample indices, testing capacity, net benefit) |
+| `notebooks/13_revision_*.py` | revision experiments A to E (post hoc), summary in `results/13_revision/SUMMARY.md` |
+| `notebooks/14_revision2_*.py` | revision 2 experiments 1 to 3 (post hoc), plan and summary in `results/14_revision2/` |
 | `notebooks/01_eda.ipynb` ... `08_final_evaluation.ipynb` | one notebook per experiment stage |
 | `data/processed/` | prepared dataset with split and targets, feature settings, fold assignment (from notebook 02) |
 | `data/processed/nhanes*` | prepared NHANES data and feature settings (`python -c "from src import nhanes; nhanes.build()"`); raw XPT files in `data/raw/nhanes/` (git-ignored) |
@@ -29,6 +42,8 @@ Three-class classification (NGR / prediabetes / DM) of undiagnosed people from r
 | 7 | `07_explainability` | SHAP per class, permutation importance, fold stability, model agreement |
 | 8 | `08_final_evaluation` | locked test block, bootstrap ci, DeLong, calibration, confusion, dev vs test |
 | 9 | `09_nhanes` | stages 3, 5, 6 and 8 on NHANES 2005-2016 (dev 2005-2012, test 2013-2016); imbalance i0 vs i3 chosen from stage 3; `RUN_TABPFN=0` skips TabPFN |
+| 13 | `13_revision_00_setup.py`, `_A5_corrections`, `_A_test_metrics`, `_B_learning_curves`, `_C_f1_vs_f2`, `_D_cross_dataset`, `_D2_comparisons`, `_E_bootstrap_p`, `_Z_summary`, `_Z_summary_d` | post hoc revision: test metrics and calibration (A), learning curves against tuned baselines (B), f1 vs f2 on test (C), cross-dataset Shanghai <-> NHANES (D); `results/13_revision/` (`SUMMARY.md`, `D_cross_dataset/d_analysis_plan.md`) |
+| 14 | `14_revision2_1_leakage_test.py`, `_2_size_matched.py`, `_3_utility.py` | post hoc revision 2: leakage effect on the Shanghai test set, transfer with equal training size and case numbers, testing capacity and decision curves; `results/14_revision2/` (`analysis_plan.md`, `SUMMARY.md`) |
 
 ## Setup and run
 
@@ -40,6 +55,12 @@ for n in 0*.ipynb; do jupyter nbconvert --to notebook --execute --inplace --Exec
 
 Finished folds are loaded from `results/checkpoints/`, so a rerun only computes what is missing. Stage 5 takes about
 1.5 hours on a 10-core laptop with `N_TRIALS = 30`.
+
+**Pinned versions and GPU.** `requirements.txt` pins the versions of `results/13_revision/environment.txt` (Python
+3.12.2). The PyPI `torch` wheel is the CPU build. The TabPFN runs used the CUDA 13.2 build on an RTX 3060; install it
+after the requirements with `uv pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu132`, then
+check `python -c "import torch; print(torch.cuda.is_available())"`. Without a GPU TabPFN runs on the CPU, much more
+slowly.
 
 **TabPFN.** The weights need a one-time licence: accept it at <https://ux.priorlabs.ai>, then
 `export TABPFN_TOKEN=<api key>` and rerun notebooks 03 to 08. Without the token every TabPFN run is skipped with a
@@ -99,6 +120,10 @@ Configurations in the other stages:
 | 8 final evaluation | f2, f3 | final configuration | tuned, refit on the whole development set |
 
 ## Results so far
+
+> **Superseded by `results/13_revision/` part B.** This section describes learning curves against *default*
+> baselines; part B repeats them against tuned baselines (`results/13_revision/SUMMARY.md`). The post hoc revision
+> results are in `results/13_revision/SUMMARY.md` and `results/14_revision2/SUMMARY.md`.
 
 TabPFN was added after the other models had already been evaluated on the locked test block. The configurations of
 CDRS, LR, RF and XGBoost were not changed (their checkpoints were reused, and their development and test numbers
