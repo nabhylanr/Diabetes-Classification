@@ -1,0 +1,8 @@
+analysis,training_set,seed,n,n_NGR,n_Prediabetes,n_DM
+post hoc,Shanghai dev (Part D),,4111,3020,852,239
+post hoc,"NHANES dev, full (Part D)",,7714,5421,1661,632
+post hoc,"NHANES dev, size and case matched",0,4111,3020,852,239
+post hoc,"NHANES dev, size and case matched",1,4111,3020,852,239
+post hoc,"NHANES dev, size and case matched",2,4111,3020,852,239
+post hoc,"NHANES dev, size and case matched",3,4111,3020,852,239
+post hoc,"NHANES dev, size and case matched",4,4111,3020,852,239

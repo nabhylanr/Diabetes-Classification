@@ -1,0 +1,227 @@
+experiment 2 cpu: 60 fits
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+[W 2026-12-21 11:41:33,324] Trial 0 failed with parameters: {'n_estimators': 500, 'max_depth': 20, 'min_samples_leaf': 1, 'max_features': 0.1} because of the following error: MemoryError('could not allocate 131072 bytes').
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\ensemble\_forest.py", line 468, in fit
+    trees = Parallel(
+            ^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\parallel.py", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 2012, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 1940, in _get_sequential_output
+    res = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\parallel.py", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\ensemble\_forest.py", line 163, in _parallel_build_trees
+    tree._fit(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\tree\_classes.py", line 467, in _fit
+    builder.build(self.tree_, X, y, sample_weight, missing_values_in_feature_mask)
+  File "sklearn/tree/_tree.pyx", line 139, in sklearn.tree._tree.DepthFirstTreeBuilder.build
+  File "sklearn/tree/_tree.pyx", line 254, in sklearn.tree._tree.DepthFirstTreeBuilder.build
+  File "sklearn/tree/_tree.pyx", line 909, in sklearn.tree._tree.Tree._add_node
+  File "sklearn/tree/_tree.pyx", line 877, in sklearn.tree._tree.Tree._resize_c
+  File "sklearn/tree/_utils.pyx", line 28, in sklearn.tree._utils.safe_realloc
+MemoryError: could not allocate 131072 bytes
+[W 2026-12-21 11:41:33,356] Trial 0 failed with value None.
+[W 2026-12-21 11:41:33,351] Trial 0 failed with parameters: {'learning_rate': 0.3, 'max_depth': 6, 'n_estimators': 100, 'subsample': 1.0, 'colsample_bytree': 1.0, 'min_child_weight': 1, 'reg_lambda': 1.0} because of the following error: XGBoostError('bad allocation').
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\sklearn.py", line 1838, in fit
+    train_dmatrix, evals = _wrap_evaluation_matrices(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\sklearn.py", line 766, in _wrap_evaluation_matrices
+    train_dmatrix = create_dmatrix(
+                    ^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\sklearn.py", line 1319, in _create_dmatrix
+    return QuantileDMatrix(
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 1556, in __init__
+    self._init(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 1617, in _init
+    _check_call(ret)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\_c_api.py", line 190, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost._c_api.XGBoostError: bad allocation
+[W 2026-12-21 11:41:33,370] Trial 0 failed with value None.
+[W 2026-12-21 11:41:33,322] Trial 0 failed with parameters: {'n_estimators': 500, 'max_depth': 20, 'min_samples_leaf': 1, 'max_features': 0.1} because of the following error: MemoryError((38, 2740), dtype('float64')).
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\ensemble\_forest.py", line 334, in fit
+    X, y = validate_data(
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\validation.py", line 3058, in validate_data
+    X, y = check_X_y(X, y, **check_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1330, in check_X_y
+    X = check_array(
+        ^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1038, in check_array
+    array = _asarray_with_order(array, order=order, dtype=dtype, xp=xp)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\_array_api.py", line 983, in _asarray_with_order
+    array = numpy.asarray(array, order=order, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\generic.py", line 1982, in __array__
+    values = self._values
+             ^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\frame.py", line 888, in _values
+    return ensure_wrapped_if_datetimelike(self.values)
+                                          ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\frame.py", line 20320, in values
+    return self._mgr.as_array()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\internals\managers.py", line 1908, in as_array
+    arr = self._interleave(dtype=dtype, na_value=na_value)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\internals\managers.py", line 1943, in _interleave
+    result = np.empty(self.shape, dtype=dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 813. KiB for an array with shape (38, 2740) and data type float64
+[W 2026-12-21 11:41:33,371] Trial 0 failed with value None.
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 490, in _process_worker
+    r = call_item()
+        ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "<dynamic-code>", line 62, in fit_one
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 396, in train_predict
+    params, oof, _ = tune(run, x_tr, y_tr, seed, n_trials)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 364, in tune
+    study.optimize(objective, n_trials=n_trials)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\study.py", line 503, in optimize
+    _optimize(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 68, in _optimize
+    _optimize_sequential(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 169, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 267, in _run_trial
+    raise func_err
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\ensemble\_forest.py", line 468, in fit
+    trees = Parallel(
+            ^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\parallel.py", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 2012, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 1940, in _get_sequential_output
+    res = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\parallel.py", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\ensemble\_forest.py", line 163, in _parallel_build_trees
+    tree._fit(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\tree\_classes.py", line 467, in _fit
+    builder.build(self.tree_, X, y, sample_weight, missing_values_in_feature_mask)
+  File "sklearn/tree/_tree.pyx", line 139, in sklearn.tree._tree.DepthFirstTreeBuilder.build
+  File "sklearn/tree/_tree.pyx", line 254, in sklearn.tree._tree.DepthFirstTreeBuilder.build
+  File "sklearn/tree/_tree.pyx", line 909, in sklearn.tree._tree.Tree._add_node
+  File "sklearn/tree/_tree.pyx", line 877, in sklearn.tree._tree.Tree._resize_c
+  File "sklearn/tree/_utils.pyx", line 28, in sklearn.tree._utils.safe_realloc
+MemoryError: could not allocate 131072 bytes
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\notebooks\14_revision2_2_size_matched.py", line 99, in <module>
+    fit("cpu", int(sys.argv[2]) if len(sys.argv) > 2 else 12)
+  File "C:\Users\s2\Documents\Diabetes-Classification\notebooks\14_revision2_2_size_matched.py", line 93, in fit
+    joblib.Parallel(n_jobs=n_jobs, verbose=5)(joblib.delayed(fit_one)(*j, data) for j in todo)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 795, in _return_or_raise
+    raise self._result
+MemoryError: could not allocate 131072 bytes
