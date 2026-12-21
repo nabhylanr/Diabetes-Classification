@@ -1,0 +1,10 @@
+experiment 1 tabpfn: 8 fits
+t1__f2__tabpfn__i0__tuned thal
+t1__f2__tabpfn__i0__tuned var
+t1__f2__tabpfn__i0__tuned both
+t1__f2__tabpfn__i0__tuned glucose
+t2__f2__tabpfn__i0__tuned thal
+t2__f2__tabpfn__i0__tuned var
+t2__f2__tabpfn__i0__tuned both
+t2__f2__tabpfn__i0__tuned glucose
+32 fits; added columns dropped by the Cleaner: 0

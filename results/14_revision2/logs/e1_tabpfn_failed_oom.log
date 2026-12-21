@@ -1,0 +1,149 @@
+experiment 1 tabpfn: 8 fits
+t1__f2__tabpfn__i0__tuned thal
+t1__f2__tabpfn__i0__tuned var
+[W 2026-12-21 11:45:43,095] Trial 18 failed with parameters: {'n_estimators': 4, 'softmax_temperature': 1.0341044014548186} because of the following error: RuntimeError('[enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 4194304 bytes.').
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\classifier.py", line 1161, in fit
+    byte_size = self._initialize_model_variables()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\classifier.py", line 817, in _initialize_model_variables
+    byte_size = initialize_model_variables_helper(self, self.estimator_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\base.py", line 598, in initialize_model_variables_helper
+    initialize_tabpfn_model(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\base.py", line 210, in initialize_tabpfn_model
+    load_model_criterion_config(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\model_loading.py", line 765, in load_model_criterion_config
+    loaded_model, criterion, architecture_config, inference_config = load_model(
+                                                                     ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\model_loading.py", line 1078, in load_model
+    result = _build_model(
+             ^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\model_loading.py", line 1216, in _build_model
+    model = architecture.get_architecture(model_config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 3032, in get_architecture
+    return TabPFNV3p5(config=config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 2179, in __init__
+    self.icl_blocks = nn.ModuleList(
+                      ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\torch\nn\modules\container.py", line 370, in __init__
+    self += modules
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\torch\nn\modules\container.py", line 419, in __iadd__
+    return self.extend(modules)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\torch\nn\modules\container.py", line 504, in extend
+    for i, module in enumerate(modules):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 2180, in <genexpr>
+    ICLTransformerBlock(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 1545, in __init__
+    self.icl_attention = ICLAttention(
+                         ^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 1204, in __init__
+    self.out_projection = nn.Linear(head_dim * num_heads, embedding_size, **kw)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 109, in __init__
+    torch.empty((out_features, in_features), **factory_kwargs)
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 4194304 bytes.
+[W 2026-12-21 11:45:43,131] Trial 18 failed with value None.
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\notebooks\14_revision2_1_leakage_test.py", line 145, in <module>
+    fit("tabpfn")
+  File "C:\Users\s2\Documents\Diabetes-Classification\notebooks\14_revision2_1_leakage_test.py", line 110, in fit
+    fit_one(r, s, dev, test, settings, extra)
+  File "C:\Users\s2\Documents\Diabetes-Classification\notebooks\14_revision2_1_leakage_test.py", line 96, in fit_one
+    out = R.fit_final(run, dev, test, settings, CK, x_dev=xd, x_test=xt, tag=sname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\revision.py", line 65, in fit_final
+    out = M.train_predict(run, xd, dev[run.task].to_numpy(), xt, seed=seed, n_trials=n_trials)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 396, in train_predict
+    params, oof, _ = tune(run, x_tr, y_tr, seed, n_trials)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 364, in tune
+    study.optimize(objective, n_trials=n_trials)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\study.py", line 503, in optimize
+    _optimize(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 68, in _optimize
+    _optimize_sequential(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 169, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 267, in _run_trial
+    raise func_err
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\classifier.py", line 1161, in fit
+    byte_size = self._initialize_model_variables()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\classifier.py", line 817, in _initialize_model_variables
+    byte_size = initialize_model_variables_helper(self, self.estimator_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\base.py", line 598, in initialize_model_variables_helper
+    initialize_tabpfn_model(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\base.py", line 210, in initialize_tabpfn_model
+    load_model_criterion_config(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\model_loading.py", line 765, in load_model_criterion_config
+    loaded_model, criterion, architecture_config, inference_config = load_model(
+                                                                     ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\model_loading.py", line 1078, in load_model
+    result = _build_model(
+             ^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\model_loading.py", line 1216, in _build_model
+    model = architecture.get_architecture(model_config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 3032, in get_architecture
+    return TabPFNV3p5(config=config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 2179, in __init__
+    self.icl_blocks = nn.ModuleList(
+                      ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\torch\nn\modules\container.py", line 370, in __init__
+    self += modules
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\torch\nn\modules\container.py", line 419, in __iadd__
+    return self.extend(modules)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\torch\nn\modules\container.py", line 504, in extend
+    for i, module in enumerate(modules):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 2180, in <genexpr>
+    ICLTransformerBlock(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 1545, in __init__
+    self.icl_attention = ICLAttention(
+                         ^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\tabpfn\architectures\tabpfn_v3_5.py", line 1204, in __init__
+    self.out_projection = nn.Linear(head_dim * num_heads, embedding_size, **kw)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 109, in __init__
+    torch.empty((out_features, in_features), **factory_kwargs)
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 4194304 bytes.

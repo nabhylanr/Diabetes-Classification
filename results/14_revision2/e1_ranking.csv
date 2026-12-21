@@ -1,0 +1,41 @@
+analysis,task,set,set_label,metric,model,auroc,rank,share_resamples_first
+post hoc,t1,clean,f2,auroc,lr,0.6896183833216777,2,0.2082
+post hoc,t1,clean,f2,auroc,rf,0.6883217874728035,3,0.2356
+post hoc,t1,clean,f2,auroc,xgb,0.6863468590757097,4,0.0505
+post hoc,t1,clean,f2,auroc,tabpfn,0.6927215374056047,1,0.5057
+post hoc,t1,thal,f2 + ThalussemiaAND,auroc,lr,0.769804349443583,4,0.0045
+post hoc,t1,thal,f2 + ThalussemiaAND,auroc,rf,0.7707594905660091,3,0.0401
+post hoc,t1,thal,f2 + ThalussemiaAND,auroc,xgb,0.7817713812888267,2,0.2151
+post hoc,t1,thal,f2 + ThalussemiaAND,auroc,tabpfn,0.7851378936374555,1,0.7403
+post hoc,t1,var,f2 + VAR00001,auroc,lr,0.8485658922967994,2,0.3919
+post hoc,t1,var,f2 + VAR00001,auroc,rf,0.8314757379671636,4,0.0029
+post hoc,t1,var,f2 + VAR00001,auroc,xgb,0.8417573490330931,3,0.023
+post hoc,t1,var,f2 + VAR00001,auroc,tabpfn,0.8496489568708222,1,0.5822
+post hoc,t1,both,f2 + both,auroc,lr,0.8812968874534753,3,0.0655
+post hoc,t1,both,f2 + both,auroc,rf,0.8721511543492187,4,0.0024
+post hoc,t1,both,f2 + both,auroc,xgb,0.8871924044298926,1,0.5908
+post hoc,t1,both,f2 + both,auroc,tabpfn,0.886017057419985,2,0.3413
+post hoc,t1,glucose,f2 + FPG + PG2h (upper reference),auroc,lr,0.9650486077702323,4,0.0
+post hoc,t1,glucose,f2 + FPG + PG2h (upper reference),auroc,rf,1.0,1,0.9999
+post hoc,t1,glucose,f2 + FPG + PG2h (upper reference),auroc,xgb,1.0,1,0.0
+post hoc,t1,glucose,f2 + FPG + PG2h (upper reference),auroc,tabpfn,1.0,1,0.0001
+post hoc,t2,clean,f2,auroc,lr,0.78806166910638,2,0.4343
+post hoc,t2,clean,f2,auroc,rf,0.7532122893072071,3,0.0117
+post hoc,t2,clean,f2,auroc,xgb,0.7380004622614859,4,0.0002
+post hoc,t2,clean,f2,auroc,tabpfn,0.7904072181274985,1,0.5538
+post hoc,t2,thal,f2 + ThalussemiaAND,auroc,lr,0.8153778987647345,1,0.5563
+post hoc,t2,thal,f2 + ThalussemiaAND,auroc,rf,0.7758117397296627,4,0.0076
+post hoc,t2,thal,f2 + ThalussemiaAND,auroc,xgb,0.7802460258352808,3,0.0034
+post hoc,t2,thal,f2 + ThalussemiaAND,auroc,tabpfn,0.8136658191872758,2,0.4327
+post hoc,t2,var,f2 + VAR00001,auroc,lr,0.8419065718174581,3,0.0492
+post hoc,t2,var,f2 + VAR00001,auroc,rf,0.8291943809548268,4,0.0083
+post hoc,t2,var,f2 + VAR00001,auroc,xgb,0.8502015973702457,2,0.1228
+post hoc,t2,var,f2 + VAR00001,auroc,tabpfn,0.8611161046765454,1,0.8197
+post hoc,t2,both,f2 + both,auroc,lr,0.8594040250990865,3,0.0609
+post hoc,t2,both,f2 + both,auroc,rf,0.845155242815686,4,0.01
+post hoc,t2,both,f2 + both,auroc,xgb,0.8686321340215893,2,0.123
+post hoc,t2,both,f2 + both,auroc,tabpfn,0.8785536351729629,1,0.8061
+post hoc,t2,glucose,f2 + FPG + PG2h (upper reference),auroc,lr,0.9886917143908849,4,0.0
+post hoc,t2,glucose,f2 + FPG + PG2h (upper reference),auroc,rf,1.0,1,0.9508
+post hoc,t2,glucose,f2 + FPG + PG2h (upper reference),auroc,xgb,1.0,1,0.0224
+post hoc,t2,glucose,f2 + FPG + PG2h (upper reference),auroc,tabpfn,1.0,1,0.0268

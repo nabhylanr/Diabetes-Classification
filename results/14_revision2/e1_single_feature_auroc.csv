@@ -1,0 +1,5 @@
+analysis,column,role,missing_%,auroc_t2_dm,auroc_t3_abnormal,flagged_by_0.75_rule
+post hoc,VAR00001,leaked column,0.0,0.6322405900964764,0.7007332722273144,False
+post hoc,ThalussemiaAND,leaked column,0.17027487229384577,0.6125849355095266,0.6437391116965417,False
+post hoc,FPG,upper reference,0.0,0.8651308395864311,0.8269990469889098,True
+post hoc,PG2h,upper reference,0.0,0.9045739825028529,0.8797550397290291,True

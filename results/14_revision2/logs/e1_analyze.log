@@ -1,0 +1,82 @@
+32 fits found (expected 32)
+32 fits; added columns dropped by the Cleaner: 0
+model                                                         lr                                        rf                                    tabpfn                                       xgb
+task metric    set                                                                                                                                                                            
+t1   auprc_dm  both       +0.040 (-0.012 to +0.092) p_holm 0.388    +0.025 (-0.052 to +0.098) p_holm 0.507    +0.082 (+0.040 to +0.126) p_holm 0.001    +0.034 (-0.015 to +0.088) p_holm 0.388
+               glucose  +0.558 (+0.436 to +0.664) p_holm < 0.001  +0.743 (+0.625 to +0.838) p_holm < 0.001  +0.748 (+0.633 to +0.841) p_holm < 0.001  +0.730 (+0.612 to +0.827) p_holm < 0.001
+               thal       +0.011 (-0.020 to +0.044) p_holm 1.000    -0.022 (-0.072 to +0.023) p_holm 1.000    +0.012 (-0.016 to +0.044) p_holm 1.000    +0.019 (-0.015 to +0.050) p_holm 1.000
+               var        +0.036 (-0.005 to +0.076) p_holm 0.183    +0.024 (-0.046 to +0.097) p_holm 0.505    +0.052 (+0.015 to +0.092) p_holm 0.033    +0.043 (-0.002 to +0.090) p_holm 0.183
+     auroc     both     +0.192 (+0.165 to +0.220) p_holm < 0.001  +0.184 (+0.157 to +0.211) p_holm < 0.001  +0.193 (+0.167 to +0.221) p_holm < 0.001  +0.201 (+0.174 to +0.229) p_holm < 0.001
+               glucose  +0.275 (+0.246 to +0.306) p_holm < 0.001  +0.312 (+0.281 to +0.343) p_holm < 0.001  +0.307 (+0.276 to +0.339) p_holm < 0.001  +0.314 (+0.283 to +0.345) p_holm < 0.001
+               thal     +0.080 (+0.061 to +0.100) p_holm < 0.001  +0.082 (+0.065 to +0.100) p_holm < 0.001  +0.092 (+0.075 to +0.110) p_holm < 0.001  +0.095 (+0.079 to +0.113) p_holm < 0.001
+               var      +0.159 (+0.133 to +0.187) p_holm < 0.001  +0.143 (+0.117 to +0.170) p_holm < 0.001  +0.157 (+0.131 to +0.185) p_holm < 0.001  +0.155 (+0.130 to +0.182) p_holm < 0.001
+     auroc_dm  both     +0.091 (+0.049 to +0.138) p_holm < 0.001  +0.073 (+0.031 to +0.118) p_holm < 0.001  +0.099 (+0.055 to +0.149) p_holm < 0.001  +0.093 (+0.046 to +0.143) p_holm < 0.001
+               glucose  +0.188 (+0.138 to +0.243) p_holm < 0.001  +0.220 (+0.166 to +0.277) p_holm < 0.001  +0.211 (+0.156 to +0.270) p_holm < 0.001  +0.212 (+0.156 to +0.270) p_holm < 0.001
+               thal       +0.034 (+0.009 to +0.065) p_holm 0.011    +0.010 (-0.014 to +0.035) p_holm 0.450  +0.045 (+0.021 to +0.074) p_holm < 0.001  +0.035 (+0.012 to +0.064) p_holm < 0.001
+               var        +0.067 (+0.028 to +0.113) p_holm 0.001    +0.059 (+0.022 to +0.099) p_holm 0.003    +0.076 (+0.033 to +0.126) p_holm 0.001    +0.068 (+0.025 to +0.115) p_holm 0.003
+     auroc_pre both     +0.254 (+0.218 to +0.292) p_holm < 0.001  +0.253 (+0.217 to +0.289) p_holm < 0.001  +0.252 (+0.216 to +0.287) p_holm < 0.001  +0.267 (+0.233 to +0.302) p_holm < 0.001
+               glucose  +0.334 (+0.297 to +0.371) p_holm < 0.001  +0.384 (+0.348 to +0.421) p_holm < 0.001  +0.381 (+0.345 to +0.416) p_holm < 0.001  +0.391 (+0.355 to +0.427) p_holm < 0.001
+               thal     +0.108 (+0.081 to +0.136) p_holm < 0.001  +0.128 (+0.103 to +0.153) p_holm < 0.001  +0.122 (+0.099 to +0.145) p_holm < 0.001  +0.129 (+0.106 to +0.153) p_holm < 0.001
+               var      +0.216 (+0.182 to +0.254) p_holm < 0.001  +0.197 (+0.160 to +0.236) p_holm < 0.001  +0.207 (+0.173 to +0.243) p_holm < 0.001  +0.210 (+0.175 to +0.246) p_holm < 0.001
+t2   auprc     both       +0.030 (-0.007 to +0.066) p_holm 0.103    +0.053 (+0.001 to +0.108) p_holm 0.089  +0.078 (+0.039 to +0.119) p_holm < 0.001  +0.101 (+0.050 to +0.149) p_holm < 0.001
+               glucose  +0.566 (+0.442 to +0.671) p_holm < 0.001  +0.740 (+0.629 to +0.835) p_holm < 0.001  +0.744 (+0.631 to +0.837) p_holm < 0.001  +0.761 (+0.646 to +0.851) p_holm < 0.001
+               thal       +0.004 (-0.017 to +0.025) p_holm 1.000    -0.004 (-0.028 to +0.018) p_holm 1.000    +0.028 (+0.011 to +0.048) p_holm 0.004    +0.026 (+0.001 to +0.055) p_holm 0.123
+               var        +0.026 (-0.010 to +0.062) p_holm 0.163    +0.055 (+0.020 to +0.094) p_holm 0.003    +0.056 (+0.025 to +0.092) p_holm 0.002    +0.074 (+0.034 to +0.119) p_holm 0.002
+     auroc     both     +0.071 (+0.043 to +0.103) p_holm < 0.001  +0.092 (+0.039 to +0.149) p_holm < 0.001  +0.088 (+0.050 to +0.131) p_holm < 0.001  +0.131 (+0.087 to +0.178) p_holm < 0.001
+               glucose  +0.201 (+0.148 to +0.257) p_holm < 0.001  +0.247 (+0.182 to +0.315) p_holm < 0.001  +0.210 (+0.157 to +0.266) p_holm < 0.001  +0.262 (+0.200 to +0.329) p_holm < 0.001
+               thal     +0.027 (+0.012 to +0.046) p_holm < 0.001    +0.023 (-0.004 to +0.055) p_holm 0.112    +0.023 (+0.008 to +0.042) p_holm 0.003    +0.042 (+0.018 to +0.068) p_holm 0.002
+               var      +0.054 (+0.026 to +0.084) p_holm < 0.001  +0.076 (+0.028 to +0.129) p_holm < 0.001  +0.071 (+0.034 to +0.112) p_holm < 0.001  +0.112 (+0.073 to +0.154) p_holm < 0.001
+   analysis           column_set                           statistic  estimate  ci_low  ci_high  n_boot_used       role       p  p_holm                                                                                                      note
+0  post hoc         clean models               b: spread (max - min)    0.0064  0.0036   0.0226        10000        NaN     NaN     NaN  max - min of four noisy AUROCs is biased upwards under resampling: the test of a - b > 0 is conservative
+1  post hoc  f2 + ThalussemiaAND  a: mean leakage gain over 4 models    0.0876  0.0717   0.1043        10000    primary  0.0001     NaN                                                                                                          
+2  post hoc  f2 + ThalussemiaAND                               a - b    0.0812  0.0564   0.0948        10000    primary  0.0001  0.0002                                                                                                          
+3  post hoc        f2 + VAR00001  a: mean leakage gain over 4 models    0.1536  0.1287   0.1798        10000    primary  0.0001     NaN                                                                                                          
+4  post hoc        f2 + VAR00001                               a - b    0.1472  0.1146   0.1702        10000    primary  0.0001  0.0002                                                                                                          
+5  post hoc            f2 + both  a: mean leakage gain over 4 models    0.1924  0.1672   0.2194        10000  secondary  0.0001     NaN                                                                                                          
+6  post hoc            f2 + both                               a - b    0.1860  0.1530   0.2090        10000  secondary  0.0001     NaN                                                                                                          
+    analysis task      set                          set_label metric   model  auroc  rank  share_resamples_first
+0   post hoc   t1    clean                                 f2  auroc      lr  0.690     2                  0.208
+1   post hoc   t1    clean                                 f2  auroc      rf  0.688     3                  0.236
+2   post hoc   t1    clean                                 f2  auroc     xgb  0.686     4                  0.050
+3   post hoc   t1    clean                                 f2  auroc  tabpfn  0.693     1                  0.506
+4   post hoc   t1     thal                f2 + ThalussemiaAND  auroc      lr  0.770     4                  0.004
+5   post hoc   t1     thal                f2 + ThalussemiaAND  auroc      rf  0.771     3                  0.040
+6   post hoc   t1     thal                f2 + ThalussemiaAND  auroc     xgb  0.782     2                  0.215
+7   post hoc   t1     thal                f2 + ThalussemiaAND  auroc  tabpfn  0.785     1                  0.740
+8   post hoc   t1      var                      f2 + VAR00001  auroc      lr  0.849     2                  0.392
+9   post hoc   t1      var                      f2 + VAR00001  auroc      rf  0.831     4                  0.003
+10  post hoc   t1      var                      f2 + VAR00001  auroc     xgb  0.842     3                  0.023
+11  post hoc   t1      var                      f2 + VAR00001  auroc  tabpfn  0.850     1                  0.582
+12  post hoc   t1     both                          f2 + both  auroc      lr  0.881     3                  0.066
+13  post hoc   t1     both                          f2 + both  auroc      rf  0.872     4                  0.002
+14  post hoc   t1     both                          f2 + both  auroc     xgb  0.887     1                  0.591
+15  post hoc   t1     both                          f2 + both  auroc  tabpfn  0.886     2                  0.341
+16  post hoc   t1  glucose  f2 + FPG + PG2h (upper reference)  auroc      lr  0.965     4                  0.000
+17  post hoc   t1  glucose  f2 + FPG + PG2h (upper reference)  auroc      rf  1.000     1                  1.000
+18  post hoc   t1  glucose  f2 + FPG + PG2h (upper reference)  auroc     xgb  1.000     1                  0.000
+19  post hoc   t1  glucose  f2 + FPG + PG2h (upper reference)  auroc  tabpfn  1.000     1                  0.000
+20  post hoc   t2    clean                                 f2  auroc      lr  0.788     2                  0.434
+21  post hoc   t2    clean                                 f2  auroc      rf  0.753     3                  0.012
+22  post hoc   t2    clean                                 f2  auroc     xgb  0.738     4                  0.000
+23  post hoc   t2    clean                                 f2  auroc  tabpfn  0.790     1                  0.554
+24  post hoc   t2     thal                f2 + ThalussemiaAND  auroc      lr  0.815     1                  0.556
+25  post hoc   t2     thal                f2 + ThalussemiaAND  auroc      rf  0.776     4                  0.008
+26  post hoc   t2     thal                f2 + ThalussemiaAND  auroc     xgb  0.780     3                  0.003
+27  post hoc   t2     thal                f2 + ThalussemiaAND  auroc  tabpfn  0.814     2                  0.433
+28  post hoc   t2      var                      f2 + VAR00001  auroc      lr  0.842     3                  0.049
+29  post hoc   t2      var                      f2 + VAR00001  auroc      rf  0.829     4                  0.008
+30  post hoc   t2      var                      f2 + VAR00001  auroc     xgb  0.850     2                  0.123
+31  post hoc   t2      var                      f2 + VAR00001  auroc  tabpfn  0.861     1                  0.820
+32  post hoc   t2     both                          f2 + both  auroc      lr  0.859     3                  0.061
+33  post hoc   t2     both                          f2 + both  auroc      rf  0.845     4                  0.010
+34  post hoc   t2     both                          f2 + both  auroc     xgb  0.869     2                  0.123
+35  post hoc   t2     both                          f2 + both  auroc  tabpfn  0.879     1                  0.806
+36  post hoc   t2  glucose  f2 + FPG + PG2h (upper reference)  auroc      lr  0.989     4                  0.000
+37  post hoc   t2  glucose  f2 + FPG + PG2h (upper reference)  auroc      rf  1.000     1                  0.951
+38  post hoc   t2  glucose  f2 + FPG + PG2h (upper reference)  auroc     xgb  1.000     1                  0.022
+39  post hoc   t2  glucose  f2 + FPG + PG2h (upper reference)  auroc  tabpfn  1.000     1                  0.027
+   analysis          column             role  missing_%  auroc_t2_dm  auroc_t3_abnormal  flagged_by_0.75_rule
+0  post hoc        VAR00001    leaked column       0.00        0.632              0.701                 False
+1  post hoc  ThalussemiaAND    leaked column       0.17        0.613              0.644                 False
+2  post hoc             FPG  upper reference       0.00        0.865              0.827                  True
+3  post hoc            PG2h  upper reference       0.00        0.905              0.880                  True

@@ -1,0 +1,444 @@
+experiment 1 cpu: 24 fits
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[W 2026-12-21 11:41:19,508] Trial 4 failed with parameters: {'C': 0.0070689749506246055, 'penalty': 'elasticnet', 'l1_ratio': 0.5198051453057903} because of the following error: MemoryError((2741, 71), dtype('float64')).
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 514, in fit
+    Xt, yt = self._fit(X, y, routed_params, raw_params=params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 426, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\memory.py", line 331, in __call__
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 1379, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\_set_output.py", line 327, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 972, in fit_transform
+    return self.fit(X, y, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\preprocessing\_data.py", line 928, in fit
+    return self.partial_fit(X, y, sample_weight)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\preprocessing\_data.py", line 1056, in partial_fit
+    self.mean_, self.var_, self.n_samples_seen_ = _incremental_mean_and_var(
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\extmath.py", line 1206, in _incremental_mean_and_var
+    sum_op, xp.astype(X_nan_mask, X.dtype), axis=0
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\externals\array_api_compat\numpy\_aliases.py", line 106, in astype
+    return x.astype(dtype=dtype, copy=copy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.48 MiB for an array with shape (2741, 71) and data type float64
+[W 2026-12-21 11:41:20,420] Trial 0 failed with parameters: {'learning_rate': 0.3, 'max_depth': 6, 'n_estimators': 100, 'subsample': 1.0, 'colsample_bytree': 1.0, 'min_child_weight': 1, 'reg_lambda': 1.0} because of the following error: XGBoostError('[11:41:20] C:\\actions-runner\\_work\\xgboost\\xgboost\\src\\common\\io.h:362: bad_malloc: Failed to allocate 6989840 bytes.').
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\sklearn.py", line 1857, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\training.py", line 200, in train
+    bst.update(dtrain, iteration=i, fobj=obj)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 2223, in update
+    _check_call(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\_c_api.py", line 190, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost._c_api.XGBoostError: [11:41:20] C:\actions-runner\_work\xgboost\xgboost\src\common\io.h:362: bad_malloc: Failed to allocate 6989840 bytes.
+[W 2026-12-21 11:41:20,404] Trial 0 failed with parameters: {'learning_rate': 0.3, 'max_depth': 6, 'n_estimators': 100, 'subsample': 1.0, 'colsample_bytree': 1.0, 'min_child_weight': 1, 'reg_lambda': 1.0} because of the following error: XGBoostError('[11:41:20] C:\\actions-runner\\_work\\xgboost\\xgboost\\src\\common\\io.h:362: bad_malloc: Failed to allocate 8477040 bytes.').
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\sklearn.py", line 1857, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\training.py", line 200, in train
+    bst.update(dtrain, iteration=i, fobj=obj)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 2223, in update
+    _check_call(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\_c_api.py", line 190, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost._c_api.XGBoostError: [11:41:20] C:\actions-runner\_work\xgboost\xgboost\src\common\io.h:362: bad_malloc: Failed to allocate 8477040 bytes.
+[W 2026-12-21 11:41:20,404] Trial 0 failed with parameters: {'learning_rate': 0.3, 'max_depth': 6, 'n_estimators': 100, 'subsample': 1.0, 'colsample_bytree': 1.0, 'min_child_weight': 1, 'reg_lambda': 1.0} because of the following error: XGBoostError('[11:41:20] C:\\actions-runner\\_work\\xgboost\\xgboost\\src\\common\\io.h:362: bad_malloc: Failed to allocate 8181360 bytes.').
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\sklearn.py", line 1857, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\training.py", line 200, in train
+    bst.update(dtrain, iteration=i, fobj=obj)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 2223, in update
+    _check_call(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\_c_api.py", line 190, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost._c_api.XGBoostError: [11:41:20] C:\actions-runner\_work\xgboost\xgboost\src\common\io.h:362: bad_malloc: Failed to allocate 8181360 bytes.
+[W 2026-12-21 11:41:19,998] Trial 1 failed with parameters: {'learning_rate': 0.03574712922600244, 'max_depth': 8, 'n_estimators': 450, 'subsample': 0.7993292420985183, 'colsample_bytree': 0.40921304830970556, 'min_child_weight': 1.8408992080552518, 'reg_lambda': 0.1434715951720141} because of the following error: XGBoostError('[11:41:19] C:\\actions-runner\\_work\\xgboost\\xgboost\\src\\common\\io.h:362: bad_malloc: Failed to allocate 19019264 bytes.').
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\sklearn.py", line 1857, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\training.py", line 200, in train
+    bst.update(dtrain, iteration=i, fobj=obj)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 2223, in update
+    _check_call(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\_c_api.py", line 190, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost._c_api.XGBoostError: [11:41:19] C:\actions-runner\_work\xgboost\xgboost\src\common\io.h:362: bad_malloc: Failed to allocate 19019264 bytes.
+[W 2026-12-21 11:41:21,189] Trial 4 failed with value None.
+[W 2026-12-21 11:41:21,201] Trial 0 failed with value None.
+[W 2026-12-21 11:41:21,201] Trial 0 failed with value None.
+[W 2026-12-21 11:41:21,201] Trial 0 failed with value None.
+[W 2026-12-21 11:41:21,201] Trial 1 failed with value None.
+[W 2026-12-21 11:41:19,476] Trial 3 failed with parameters: {'C': 0.679657809075816, 'penalty': 'l2'} because of the following error: MemoryError((75, 2741), dtype('float64')).
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 514, in fit
+    Xt, yt = self._fit(X, y, routed_params, raw_params=params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 426, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\memory.py", line 331, in __call__
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 1379, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\_set_output.py", line 327, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 972, in fit_transform
+    return self.fit(X, y, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\_set_output.py", line 327, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\preprocessing\_data.py", line 1111, in transform
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1100, in check_array
+    if np.may_share_memory(array, array_orig):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\generic.py", line 1982, in __array__
+    values = self._values
+             ^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\frame.py", line 888, in _values
+    return ensure_wrapped_if_datetimelike(self.values)
+                                          ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\frame.py", line 20320, in values
+    return self._mgr.as_array()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\internals\managers.py", line 1908, in as_array
+    arr = self._interleave(dtype=dtype, na_value=na_value)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\internals\managers.py", line 1943, in _interleave
+    result = np.empty(self.shape, dtype=dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.57 MiB for an array with shape (75, 2741) and data type float64
+[W 2026-12-21 11:41:21,414] Trial 3 failed with value None.
+[W 2026-12-21 11:41:19,476] Trial 2 failed with parameters: {'C': 0.004207988669606638, 'penalty': 'elasticnet', 'l1_ratio': 0.5808920093945671} because of the following error: MemoryError((75, 2741), dtype('float64')).
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 514, in fit
+    Xt, yt = self._fit(X, y, routed_params, raw_params=params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 426, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\memory.py", line 331, in __call__
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 1379, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\_set_output.py", line 327, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 972, in fit_transform
+    return self.fit(X, y, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\_set_output.py", line 327, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\preprocessing\_data.py", line 1111, in transform
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1100, in check_array
+    if np.may_share_memory(array, array_orig):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\generic.py", line 1982, in __array__
+    values = self._values
+             ^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\frame.py", line 888, in _values
+    return ensure_wrapped_if_datetimelike(self.values)
+                                          ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\frame.py", line 20320, in values
+    return self._mgr.as_array()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\internals\managers.py", line 1908, in as_array
+    arr = self._interleave(dtype=dtype, na_value=na_value)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\internals\managers.py", line 1943, in _interleave
+    result = np.empty(self.shape, dtype=dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.57 MiB for an array with shape (75, 2741) and data type float64
+[W 2026-12-21 11:41:21,416] Trial 2 failed with value None.
+[W 2026-12-21 11:41:19,476] Trial 3 failed with parameters: {'C': 0.679657809075816, 'penalty': 'l2'} because of the following error: MemoryError((74, 2741), dtype('float64')).
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 514, in fit
+    Xt, yt = self._fit(X, y, routed_params, raw_params=params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 426, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\memory.py", line 331, in __call__
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 1379, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\_set_output.py", line 327, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 972, in fit_transform
+    return self.fit(X, y, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\_set_output.py", line 327, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\preprocessing\_data.py", line 1111, in transform
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1038, in check_array
+    array = _asarray_with_order(array, order=order, dtype=dtype, xp=xp)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\utils\_array_api.py", line 983, in _asarray_with_order
+    array = numpy.asarray(array, order=order, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\generic.py", line 1982, in __array__
+    values = self._values
+             ^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\frame.py", line 888, in _values
+    return ensure_wrapped_if_datetimelike(self.values)
+                                          ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\frame.py", line 20320, in values
+    return self._mgr.as_array()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\internals\managers.py", line 1908, in as_array
+    arr = self._interleave(dtype=dtype, na_value=na_value)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\pandas\core\internals\managers.py", line 1943, in _interleave
+    result = np.empty(self.shape, dtype=dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.55 MiB for an array with shape (74, 2741) and data type float64
+[W 2026-12-21 11:41:21,416] Trial 3 failed with value None.
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 490, in _process_worker
+    r = call_item()
+        ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "<dynamic-code>", line 96, in fit_one
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\revision.py", line 65, in fit_final
+    out = M.train_predict(run, xd, dev[run.task].to_numpy(), xt, seed=seed, n_trials=n_trials)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 396, in train_predict
+    params, oof, _ = tune(run, x_tr, y_tr, seed, n_trials)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 364, in tune
+    study.optimize(objective, n_trials=n_trials)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\study.py", line 503, in optimize
+    _optimize(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 68, in _optimize
+    _optimize_sequential(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 169, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 267, in _run_trial
+    raise func_err
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\optuna\study\_optimize.py", line 210, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 357, in objective
+    fit_pipeline(pipe, run.model, run.imbalance, xtr, ytr)
+  File "C:\Users\s2\Documents\Diabetes-Classification\src\modeling.py", line 287, in fit_pipeline
+    return pipe.fit(x, y)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\imblearn\pipeline.py", line 522, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\sklearn.py", line 1857, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\training.py", line 200, in train
+    bst.update(dtrain, iteration=i, fobj=obj)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\core.py", line 2223, in update
+    _check_call(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\xgboost\_c_api.py", line 190, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost._c_api.XGBoostError: [11:41:20] C:\actions-runner\_work\xgboost\xgboost\src\common\io.h:362: bad_malloc: Failed to allocate 8477040 bytes.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\Diabetes-Classification\notebooks\14_revision2_1_leakage_test.py", line 143, in <module>
+    fit("cpu", int(sys.argv[2]) if len(sys.argv) > 2 else 12)
+  File "C:\Users\s2\Documents\Diabetes-Classification\notebooks\14_revision2_1_leakage_test.py", line 112, in fit
+    joblib.Parallel(n_jobs=n_jobs, verbose=5)(
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\Diabetes-Classification\.venv\Lib\site-packages\joblib\parallel.py", line 795, in _return_or_raise
+    raise self._result
+xgboost._c_api.XGBoostError: [11:41:20] C:\actions-runner\_work\xgboost\xgboost\src\common\io.h:362: bad_malloc: Failed to allocate 8477040 bytes.
